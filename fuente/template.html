@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="es" data-brand="aids" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel del lead · nuevo funnel</title>
+<meta name="claude:search" content="Panel interactivo del lead para el nuevo funnel de Ventas Digitales en Kommo. Un asesor cambia la etapa, edita los campos del asesor y consulta los del sistema en pestañas, con marcas de campo existente, nuevo o modificado, filtros, buscador, archivo con motivos y guardado con historial. Formulario tipo CRM con identidad Auto Insights o Gran Auto y tema claro u oscuro.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;500;600&family=Montserrat:wght@400;500;600;700&family=Saira:wdth,wght@125,600;125,700;125,800&display=swap" rel="stylesheet">
+<style>
+:root,[data-brand=aids][data-theme=light]{color-scheme:light;--bg:#F5F5F2;--surface:#FFFFFF;--line:#E2E2DD;--ink:#1C1C19;--ink-2:#52524E;--muted:#6F6F6A;--primary:#493F91;--on-primary:#FFFFFF;--primary-soft:#F4F2FA;--highlight:#BFC761;--nav-bg:linear-gradient(90deg,#321D5C,#51368D);--nav-line:transparent;--nav-ink:#FFFFFF;--nav-muted:rgba(255,255,255,.72);--font-ui:"Maven Pro",system-ui,sans-serif;--font-display:"Maven Pro",system-ui,sans-serif;--warn-bg:#FDF3E1;--warn:#8A5300;--err-bg:#FDECEA;--err:#B42318;--ok-bg:#E8F4EC;--ok:#1E7044;--hover:#F0F0EC;--input:#FFFFFF;--link:#493F91;--fill:#493F91;--nav-chip:rgba(255,255,255,.14);--nav-chip-line:rgba(255,255,255,.3);--nav-hover:rgba(255,255,255,.12);--nav-track:rgba(255,255,255,.18);--nav-seg:rgba(255,255,255,.14);--shadow:rgba(0,0,0,.16)}
+[data-brand=aids][data-theme=dark]{color-scheme:dark;--bg:#121210;--surface:#1C1C19;--line:#33332F;--ink:#F2F2EE;--ink-2:#CACAC4;--muted:#A3A39D;--primary:#7D70D6;--on-primary:#FFFFFF;--primary-soft:#26223F;--warn-bg:#2E2310;--warn:#F2B65A;--err-bg:#33150F;--err:#F19A8F;--ok-bg:#14281C;--ok:#6FCF97;--hover:#26261F;--input:#161613;--link:#ADA4D8;--fill:#5A4FAA}
+[data-brand=gaa][data-theme=light]{color-scheme:light;--bg:#FFFFFF;--surface:#F5F5F5;--line:#E5E5E5;--ink:#0A0A0A;--ink-2:#3A3A3A;--muted:#6B6B6B;--primary:#E10600;--on-primary:#FFFFFF;--primary-soft:rgba(225,6,0,.10);--highlight:#E10600;--nav-bg:#0A0A0A;--nav-line:#E10600;--font-ui:"Montserrat",system-ui,sans-serif;--font-display:"Saira",system-ui,sans-serif;--hover:#ECECEC;--input:#FFFFFF;--link:#B80500;--fill:#C70500}
+[data-brand=gaa][data-theme=dark]{color-scheme:dark;--bg:#0A0A0A;--surface:#161616;--line:#2D2D2D;--ink:#F2F2F2;--ink-2:#CFCFCF;--muted:#9A9A9A;--primary:#FF2B20;--on-primary:#FFFFFF;--primary-soft:rgba(255,43,32,.15);--highlight:#FF2B20;--nav-bg:#0A0A0A;--nav-line:#FF2B20;--font-ui:"Montserrat",system-ui,sans-serif;--font-display:"Saira",system-ui,sans-serif;--warn-bg:#2E2310;--warn:#F2B65A;--err-bg:#33150F;--err:#F19A8F;--ok-bg:#14281C;--ok:#6FCF97;--hover:#222;--input:#101010;--link:#FF6A61;--fill:#C70500}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-padding-bottom:180px}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--font-ui);overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.disp{font-family:var(--font-display)}
+[data-brand=gaa] .disp{text-transform:uppercase;font-stretch:125%;letter-spacing:.02em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;height:64px;display:flex;align-items:center;gap:14px;padding:0 20px;background:var(--surface);border-bottom:1px solid var(--line)}
+.top img{height:30px;width:auto}
+.top .t{display:flex;flex-direction:column;line-height:1.2}
+.top .t b{font-size:16px;font-weight:600}
+.top .t span{font-size:12px;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;background:var(--warn-bg);color:var(--warn)}
+.top .sp{flex:1}
+.seg{display:inline-flex;height:36px;padding:3px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.seg button{white-space:nowrap;border:0;background:transparent;padding:0 12px;border-radius:6px;cursor:pointer;font-size:13px;color:var(--ink-2)}
+.seg button[aria-checked=true]{background:var(--surface);color:var(--link);font-weight:600;box-shadow:0 0 0 1px var(--line)}
+.ib{display:inline-grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--surface);cursor:pointer;color:var(--ink-2)}
+.ib:hover{background:var(--hover)}
+@media(max-width:720px){.top{padding:0 12px;gap:8px}.top .t span,.top .badge{display:none}.top .t b{font-size:14px;white-space:nowrap}}
+@media(max-width:480px){.top .t{display:none}.seg button{padding:0 8px}.top img{height:22px}.seg button{padding:0 8px;font-size:12px}}
+</style>
+<header class="top">
+  <img data-logo alt="Auto Insights" src="{{LOGO_aids_light}}" data-logo-aids-light="{{LOGO_aids_light}}" data-logo-aids-dark="{{LOGO_aids_dark}}" data-logo-gaa-light="{{LOGO_gaa_light}}" data-logo-gaa-dark="{{LOGO_gaa_dark}}">
+  <div class="t"><b class="disp">Panel del lead</b><span>Nuevo funnel · embudo Oportunidad digital</span></div>
+  <span class="badge" title="Nada de lo que hagas aquí se envía a Kommo">Simulación · no escribe en Kommo</span>
+  <span class="sp"></span>
+  <div class="seg" role="radiogroup" aria-label="Identidad">
+    <button role="radio" data-set-brand="aids" aria-checked="true">AI DS</button>
+    <button role="radio" data-set-brand="gaa" aria-checked="false" tabindex="-1">Gran Auto</button>
+  </div>
+  <button class="ib" data-toggle-theme aria-label="Cambiar a tema oscuro" title="Cambiar a tema oscuro"><svg class="ic" viewBox="0 0 24 24" id="themeIc"></svg></button>
+</header>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:20px;max-width:1240px;margin:0 auto;padding:20px 16px 48px;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:clip;position:relative}
+.lh{background:var(--nav-bg);color:var(--nav-ink,#fff);padding:14px 18px 0;border-bottom:3px solid var(--nav-line)}
+.lh .r1{display:flex;align-items:center;gap:8px}
+.lh .nb{display:inline-grid;place-items:center;width:32px;height:32px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+.lh .nb:hover{background:var(--nav-hover)}
+.lh .nb[disabled]{opacity:.45;cursor:not-allowed}
+.lname{flex:1;font-size:22px;font-weight:600;background:transparent;border:1px solid transparent;border-radius:6px;color:var(--nav-ink);padding:2px 6px;width:100%}
+.lname::placeholder{color:var(--nav-ink);opacity:1}
+.lname:hover{border-color:var(--nav-chip-line)}
+.lname:focus{background:var(--nav-hover);outline:none;border-color:var(--nav-ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0 40px}
+.tag{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 4px 0 10px;border-radius:4px;background:var(--nav-chip);border:1px solid var(--nav-chip-line);font-size:13px}
+.tag button{display:inline-grid;place-items:center;width:20px;height:20px;border:0;background:transparent;color:inherit;cursor:pointer;border-radius:3px;opacity:.8}
+.tag button:hover{background:var(--nav-hover);opacity:1}
+.tag .ic{width:14px;height:14px}
+.addtag{height:26px;padding:0 10px;border:1px dashed var(--nav-chip-line);border-radius:4px;background:transparent;color:var(--nav-muted);font-size:13px;cursor:pointer}
+.stage{margin:14px 0 0 40px}
+.stage small{display:block;font-size:12px;color:var(--nav-muted)}
+.stbtn{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;color:var(--nav-ink);padding:2px 0;cursor:pointer;text-align:left;font-size:15px;font-weight:600}
+.stbtn em{font-style:normal;font-weight:400;color:var(--nav-muted)}
+.stbtn .ic{margin-left:auto}
+.lossline{font-size:12px;color:var(--nav-muted);margin-top:2px}
+.prog{display:flex;gap:2px;height:4px;margin:8px 0 0;border-radius:2px;overflow:hidden;background:var(--nav-track)}
+.prog i{flex:1;background:var(--nav-seg)}
+.prog i.on{background:var(--highlight)}
+.tabbar{display:flex;align-items:flex-end;margin:12px -18px 0;padding:0 10px}
+.tabs{flex:1;display:flex;align-items:flex-end;gap:2px;overflow-x:auto;scrollbar-width:none}
+#moreTabs{flex:none}
+.tab{flex:none;height:44px;padding:0 9px;border:0;background:transparent;color:var(--nav-muted);font-size:14px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tab[aria-selected=true]{color:var(--nav-ink);font-weight:600;border-bottom-color:var(--nav-ink)}
+[data-brand=gaa] .tab[aria-selected=true]{border-bottom-color:var(--primary)}
+.tab:hover{color:var(--nav-ink)}
+.pend{display:inline-block;margin-left:6px;padding:0 6px;border-radius:4px;background:var(--nav-chip);font-size:11px;font-weight:500;color:var(--nav-ink)}
+@media(max-width:480px){.tags,.stage{margin-left:0}.lname{font-size:18px}.lh{padding:12px 12px 0}.tabbar{margin:12px -12px 0}}
+</style>
+<main class="wrap">
+<section class="panel" aria-label="Panel del lead">
+  <div class="lh">
+    <div class="r1">
+      <button class="nb" disabled title="Volver a la lista de leads (fuera del alcance de esta réplica)" aria-label="Volver a la lista de leads (no disponible)"><svg class="ic" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+      <label class="sr" for="lname">Nombre del lead</label>
+      <input id="lname" class="lname disp" autocomplete="off">
+      <button class="nb" id="kebab" aria-haspopup="menu" aria-label="Más acciones del lead" title="Más acciones"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+    </div>
+    <div class="tags" id="tags" aria-label="Etiquetas"></div>
+    <div class="stage">
+      <small id="pipeName"></small>
+      <button class="stbtn" id="stbtn" aria-haspopup="listbox"></button>
+      <div class="lossline" id="lossline" hidden></div>
+      <div class="prog" id="prog" aria-hidden="true"></div>
+      <div class="ind" id="ind" aria-label="Estado del lead en el modelo"></div>
+    </div>
+    <div class="tabbar"><div class="tabs" role="tablist" id="tabs" aria-label="Secciones del lead"></div><button class="tab" id="moreTabs" aria-haspopup="menu" aria-label="Todas las pestañas" title="Todas las pestañas"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></div>
+  </div>
+
+<style>
+.lb{padding:10px 18px 24px}
+.row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);align-items:center;gap:10px;min-height:34px}
+.lab{color:var(--muted);font-size:14px;line-height:1.25;padding:6px 0}
+.row.req .lab::after{content:" *";color:var(--err)}
+.row.bad .lab{color:var(--err)}
+.in,.pick,.ro{width:100%;min-height:32px;border:1px solid transparent;border-radius:6px;background:transparent;padding:5px 8px;font-size:14px;text-align:left}
+.in::placeholder{color:var(--muted)}
+.in:hover,.pick:hover{border-color:var(--line);background:var(--input)}
+.in:focus{border-color:var(--primary);background:var(--input);outline:none;box-shadow:0 0 0 3px var(--primary-soft)}
+textarea.in{resize:vertical;min-height:32px;field-sizing:content;max-height:240px}
+.pick{display:flex;align-items:center;gap:6px;cursor:pointer}
+.pick span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pick .ph{color:var(--muted)}
+.pick .ic{width:14px;height:14px;color:var(--muted)}
+.ro{display:flex;align-items:center;gap:6px;color:var(--muted);cursor:not-allowed}
+.ro .v{color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ro .ic{width:13px;height:13px;margin-left:auto;opacity:.7}
+.ro a{color:var(--link)}
+.money{display:flex;align-items:center}
+.money b{font-weight:400;color:var(--ink-2);padding-left:8px}
+.sw{position:relative;width:36px;height:20px;border-radius:999px;border:1.5px solid var(--muted);background:transparent;cursor:pointer;margin:6px 8px;flex:none}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:var(--muted);transition:left .15s}
+.sw[aria-checked=true]{background:var(--fill);border-color:var(--fill)}
+.sw[aria-checked=true]::after{left:18px;background:var(--on-primary)}
+.sw[disabled]{opacity:.55;cursor:not-allowed}
+input[type=date].in,input[type=datetime-local].in{color-scheme:inherit}
+.dirty .lab{color:var(--link);font-weight:500}
+.dt{display:flex;align-items:center;gap:2px;position:relative}
+.dt .natv{position:absolute;right:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0}
+.cal{display:inline-grid;place-items:center;width:32px;height:32px;flex:none;border:0;border-radius:6px;background:transparent;color:var(--muted);cursor:pointer}
+.cal:hover{background:var(--hover);color:var(--ink)}
+.help{grid-column:2;font-size:12px;color:var(--err);margin:-2px 0 4px 8px}
+.alert{display:flex;gap:10px;align-items:flex-start;margin:6px 0 10px;padding:10px 12px;border-radius:8px;background:var(--primary-soft);color:var(--ink-2);font-size:13px}
+.alert .ic{color:var(--link);margin-top:1px}
+.state{display:grid;justify-items:center;gap:6px;padding:36px 12px;text-align:center}
+.state .ic{width:28px;height:28px;color:var(--muted)}
+.state b{font-size:15px}
+.state p{margin:0;color:var(--muted);font-size:13px}
+.sect{margin:18px 0 6px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.empty{padding:30px 0;color:var(--muted);text-align:center}
+@media(max-width:420px){.row{grid-template-columns:minmax(0,1fr);gap:0}.lab{padding:8px 0 0}.help{grid-column:1}}
+.help:empty{display:none}
+.tipline{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.finfo{display:block;overflow-y:auto;overscroll-behavior:contain;height:calc(4.2em + 16px);margin:0;padding:8px 18px;background:var(--bg);border-top:1px solid var(--line);font-size:12px;line-height:1.4;color:var(--ink-2)}
+.finfo.idle{color:var(--muted)}
+.finfo b{color:var(--ink)}
+.est{display:inline-block;margin-left:6px;padding:0 6px;border-radius:4px;font-size:10.5px;font-weight:600;line-height:17px;vertical-align:1px;white-space:nowrap}
+.est-existe{background:var(--hover);color:var(--ink-2)}
+.est-nuevo{background:var(--primary-soft);color:var(--link)}
+.est-modificar,.est-renombrar{background:var(--warn-bg);color:var(--warn)}
+.est-nativo{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.est-fuera{background:var(--err-bg);color:var(--err)}
+.tools{display:grid;gap:10px;margin:6px 0 12px}
+.lvl{display:flex;height:40px;padding:3px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.lvl button{flex:1;border:0;border-radius:6px;background:transparent;cursor:pointer;font-size:13px;color:var(--ink-2);white-space:nowrap}
+.lvl button[aria-checked=true]{background:var(--surface);color:var(--link);font-weight:600;box-shadow:0 0 0 1px var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:12.5px;color:var(--ink-2)}
+.chip[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:var(--on-primary)}
+.srch{display:flex;align-items:center;gap:6px;height:36px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--input)}
+.srch input{flex:1;border:0;background:transparent;outline:none;font-size:16px}
+.srch .ic{color:var(--muted);width:16px;height:16px}
+.tabdesc{margin:0 0 6px;font-size:12.5px;color:var(--muted)}
+.cnt{font-size:12px;color:var(--muted);margin:2px 0 4px}
+.blk{margin:14px 0 2px;font-size:12px;font-weight:600;color:var(--ink-2)}
+.ind{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ind span{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:4px;background:var(--nav-chip);border:1px solid var(--nav-chip-line);font-size:12px;color:var(--nav-ink)}
+.ind span b{font-weight:600;margin-left:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 10px;margin:10px 0 0;font-size:12px;color:var(--ink-2)}
+</style>
+  <div class="lb" id="lb" role="tabpanel" tabindex="0"></div>
+
+<style>
+.foot{position:sticky;bottom:0;z-index:5}
+.save{position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 16px var(--shadow)}
+.save[hidden]{display:none}
+.save p{margin:0;flex:1;font-size:13px;color:var(--ink-2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;min-width:112px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:500}
+.btn:hover{background:var(--hover)}
+.btn.pri{background:var(--fill);border-color:var(--fill);color:var(--on-primary)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn[disabled]{opacity:.7;cursor:progress}
+</style>
+  <div class="foot">
+  <p class="finfo idle" id="finfo" aria-hidden="true">Detalle del campo: entra a un campo para ver quién lo escribe y qué cambia.</p>
+  <div class="save" id="save" hidden>
+    <p id="saveTxt" aria-live="polite"></p>
+    <button class="btn" id="cancelBtn">Cancelar</button>
+    <button class="btn pri" id="saveBtn">Guardar</button>
+  </div>
+  </div>
+</section>
+
+<style>
+.side{display:grid;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.card h2{margin:0 0 10px;font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px}
+.card h2 .ic{color:var(--link)}
+.hist{list-style:none;margin:0;padding:0;display:grid;gap:0;max-height:520px;overflow:auto}
+.hist li{padding:10px 0;border-top:1px solid var(--line);font-size:13px}
+.hist li:first-child{border-top:0}
+.hist time{display:block;color:var(--muted);font-size:12px}
+.hist s{color:var(--muted)}
+.hist b{font-weight:600}
+.note{margin:0;padding-left:18px;color:var(--ink-2);font-size:13px;display:grid;gap:6px}
+.kv{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 12px}
+.kv div{display:flex;flex-direction:column}
+.kv strong{font-size:26px;font-weight:600;line-height:1.1;color:var(--ink)}
+.kv span{font-size:12px;color:var(--muted)}
+.src{margin:12px 0 0;font-size:12px;color:var(--muted)}
+</style>
+<aside class="side">
+  <section class="card" aria-labelledby="hTitle">
+    <h2 id="hTitle" class="disp"><svg class="ic" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>Historial de cambios</h2>
+    <ul class="hist" id="hist" aria-live="polite"></ul>
+  </section>
+  <section class="card" aria-labelledby="aTitle">
+    <h2 id="aTitle" class="disp"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Acerca de este panel</h2>
+    <div class="kv" id="kv"></div>
+    <ul class="note">
+      <li>Campos del <b>nuevo funnel</b>: el plan de implementación en Kommo (r5.1) y el Customer Journey aprobado. Si el campo ya existe en Kommo, usa sus opciones reales.</li>
+      <li><b>A · Asesor</b>: lo que el EBDC captura y consulta. <b>B · Sistema</b>: lo que escriben el motor, los robots o Auto Insights IA (solo lectura).</li>
+      <li>Cada campo lleva su marca. Al entrar a un campo, la franja «detalle» al pie del panel dice quién lo escribe y qué cambia.</li>
+      <li>Etapas del <b>nuevo funnel</b>: 1 Totales · 2 Contactados · 3 Perfilados · 4 Asignados · 5 Asistidos · 6 Solicitud · 7 Autorizados · 8 Cierre, y las salidas Reportado y Base cerrada. Gestionable es un estado, no una etapa.</li>
+      <li>El cambio de etapa queda pendiente y se confirma con <b>Guardar</b>, que valida los obligatorios (<b style="color:var(--err)">*</b>) de la etapa y de las que se brincan (R131). Para Asignados se exige perfil completo (R120). No se regresa de etapa (R50); una base cerrada se reabre en Contactados (R87).</li>
+      <li>Al guardar, el motor (simulado) actualiza Etapa máxima, Perfil comercial y subestatus.</li>
+      <li>El cliente es ficticio. Nada se envía a Kommo; lo guardado vive solo en este navegador.</li>
+    </ul>
+    <div class="legend"><span class="est est-existe">Existe</span><span class="est est-modificar">Modificar</span><span class="est est-nuevo">Nuevo</span><span class="est est-renombrar">Renombrar</span><span class="est est-nativo">Nativo</span><span class="est est-fuera">Fuera del plan</span></div>
+    <p class="src" id="src"></p>
+    <p style="margin:12px 0 0"><button class="btn" id="resetBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Restablecer ejemplo</button></p>
+  </section>
+</aside>
+</main>
+
+<style>
+.pop{position:fixed;z-index:50;min-width:240px;max-width:min(360px,calc(100vw - 16px));max-height:min(380px,70vh);display:flex;flex-direction:column;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 32px var(--shadow);overflow:hidden}
+.pop[hidden]{display:none}
+.pop .sch{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line)}
+.pop .sch input{flex:1;border:0;background:transparent;outline:none;font-size:16px;padding:4px 0}
+.pop .sch .ic{color:var(--muted)}
+.pop ul{list-style:none;margin:0;padding:4px;overflow:auto}
+.pop li{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:6px;cursor:pointer;font-size:14px}
+.pop li[aria-selected=true]{color:var(--link);font-weight:600}
+.pop li.act{background:var(--primary-soft)}
+.pop li[aria-disabled=true]{opacity:.5;cursor:not-allowed}
+.pop li .dot{width:10px;height:10px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.15)}
+.pop li .ck{margin-left:auto;width:16px;height:16px}
+.pop li.blank{color:var(--muted)}
+.pop .hd{padding:8px 14px 4px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pop .ft{display:flex;justify-content:flex-end;gap:8px;padding:8px;border-top:1px solid var(--line)}
+.pop .ft .btn{height:32px;min-width:90px}
+.pop .cb{width:16px;height:16px;border:1.5px solid var(--muted);border-radius:3px;display:grid;place-items:center;flex:none}
+.pop li[aria-selected=true] .cb{background:var(--fill);border-color:var(--fill);color:var(--on-primary)}
+.pop .none{padding:14px;color:var(--muted);font-size:13px}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:0;width:min(440px,calc(100vw - 24px))}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog form{padding:20px}
+dialog h3{margin:0 0 6px;font-size:18px}
+dialog p{margin:0 0 14px;color:var(--ink-2);font-size:13px}
+dialog label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
+dialog .pick,dialog textarea{border:1px solid var(--line);background:var(--input)}
+dialog textarea{width:100%;min-height:64px;border-radius:6px;padding:8px;font-size:14px}
+dialog .err{color:var(--err);font-size:12px;margin-top:4px}
+dialog .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.toast{position:fixed;top:76px;right:16px;z-index:60;display:flex;gap:10px;align-items:flex-start;max-width:340px;padding:12px 14px;border-radius:8px;background:var(--surface);border:1px solid var(--line);box-shadow:0 10px 24px var(--shadow);font-size:13px}
+.toast[hidden]{display:none}
+.toast.ok .ic{color:var(--ok)}.toast.err .ic{color:var(--err)}
+</style>
+<div class="pop" id="pop" hidden></div>
+<dialog id="lossDlg" aria-labelledby="lossT">
+  <form method="dialog" id="lossForm">
+    <h3 id="lossT" class="disp">Archivar lead</h3>
+    <p>Elige el motivo de cierre (catálogo v8). El motor copia el motivo nativo y el subestatus de la base cerrada. Descarte solo aplica antes del proceso comercial: lead en Totales o Contactados que nunca pasó de ahí y que no es gestionable.</p>
+    <label for="lossPick">Motivo de cierre <span style="color:var(--err)">*</span></label>
+    <button type="button" class="pick" id="lossPick" aria-haspopup="listbox"><span class="ph">Elegir</span></button>
+    <div id="lossBase" class="cnt"></div>
+    <div id="lossEspera" hidden><label for="lossDe">En espera de <span style="color:var(--err)">*</span></label>
+    <input class="in" id="lossDe" style="border:1px solid var(--line);background:var(--input)" placeholder="Qué estamos esperando (R138)">
+    <label for="lossRet">Retomar el <span style="color:var(--err)">*</span></label>
+    <input class="in" id="lossRet" inputmode="numeric" style="border:1px solid var(--line);background:var(--input)" placeholder="dd/mm/aaaa (hh:mm; sin hora = 9:00)"></div>
+    <label for="lossNote">Comentario</label>
+    <textarea id="lossNote" placeholder="Opcional"></textarea>
+    <div class="err" id="lossErr" role="alert"></div>
+    <div class="acts"><button type="button" class="btn" id="lossCancel">Cancelar</button><button type="submit" class="btn pri" id="lossOk">Archivar</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+{
+const DATA = {{DATA}};
+const ICON = {
+  down:'<path d="m6 9 6 6 6-6"/>', lock:'<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',
+  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>', check:'<path d="M20 6 9 17l-5-5"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+  moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>', more:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
+  chat:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>', userplus:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/>',
+  building:'<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>',
+  ok:'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>', alert:'<circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/>',
+  copy:'<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  cal:'<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>', info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+  reset:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>'
+};
+const ic = (n, s='') => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" ${s}>${ICON[n]}</svg>`;
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = s => document.querySelector(s);
+const pad = n => String(n).padStart(2,'0');
+const now = () => new Date();
+const isoDate = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const isoDT = d => `${isoDate(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const fmtDate = s => { if(!s) return ''; const [y,m,d] = s.slice(0,10).split('-'); return `${d}/${m}/${y}` + (s.length > 10 ? ' ' + s.slice(11,16) : ''); };
+const stamp = () => { const d = now(); return `${fmtDate(isoDate(d))} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+
+// ---------- índice de campos ----------
+const FIELDS = {};
+DATA.tabs.forEach(t => t.fields.forEach(f => FIELDS[f.id] = {...f, tab: t.name, tabKey: t.key, nivel: t.nivel}));
+const K = s => /^\d+$/.test(String(s)) ? +s : s;
+const STAGES = DATA.pipeline.stages;
+// Etapas del nuevo funnel (Diseño 1.0 §2.1). Obligatorios del plan trasladados a su etapa del modelo.
+const ORDER = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8'];
+const sIdx = s => ORDER.indexOf(s);
+const MAX = { m1: 1, m2: 2, m3: 3, m4: 4, m5: 5, m6: 6, m7: 7, m8: 8, '142': 8 };
+const isContado = () => draft.cf[1854514] === 'Contado';
+function reqAll(stage){   // lo que debe tener un lead para estar en esa etapa: acumulado de las etapas anteriores (R131)
+  const st = STAGES.find(s => s.id === stage); if (!st) return [];
+  if (st.lost) return st.required.slice();
+  if (st.won) return [...new Set([...reqAll('m8'), ...st.required])];
+  const out = new Set();
+  for (const id of ORDER.slice(0, sIdx(stage) + 1)) {
+    if (id === 'm6' && isContado()) continue;   // el contado no pasa por Solicitud (R6, R102)
+    const s = STAGES.find(x => x.id === id); s.required.forEach(f => out.add(f));
+    if (s.required_if && draft.cf[s.required_if.field] === s.required_if.value) s.required_if.fields.forEach(f => out.add(f));
+  }
+  return [...out];
+}
+const vacioP = x => isEmpty(x) || x === 'Sin definir';
+const conCita = () => draft.cf[1895422] === 'Asignado con cita';
+function perfilFaltan(){   // R120: auto, forma de compra, enganche o mensualidad, plazo e intención; en contado no se pide enganche ni plazo (default H4)
+  const P = STAGES.find(s => s.id === 'm4').perfil_completo, v = k => !vacioP(draft.cf[P[k]]), out = [];
+  if (!v('auto')) out.push(P.auto); if (!v('forma')) out.push(P.forma);
+  if (!isContado()) { if (!v('enganche') && !v('mensualidad')) out.push(P.enganche); if (!v('plazo')) out.push(P.plazo); }
+  if (!v('intencion')) out.push(P.intencion);
+  return out;
+}
+const REQUIRED = new Proxy({}, { get: (o, k) => reqAll(k) });
+const MAXN = DATA.etapa_maxima;
+
+// ---------- estado ----------
+const KEY = 'ai-panel-lead-nuevo-funnel-v2';
+function sample(){
+  const d = now(), t = isoDate(d);
+  return {
+    id: 99000001, name: '', stage: 'm2', stageDate: t, loss: null, tags: ['Gestionada', 'Atendido por humano'],
+    cf: {
+      responsible: 'Alan Arellano', price: '0', 1866500: 'Facebook', 1854480: 'Hermosillo', 1865916: 'Nissauto', 1895504: 'Oportunidad digital',
+      'CA-179': 'Menudeo', 'CA-180': 'WhatsApp', 1882845: true, 1891111: '2', 'CA-185': 'Sí',
+      1866774: 'Kicks', 1854476: 'Nuevo', 1854514: 'Sin definir',
+      'CA-043': '2 Contactados', 'CA-044': t, 1897568: 'Sí', 1897570: `${t}T10:05`, 1897574: 'IA en chat', 'CA-184': true, 'CA-074': 'Incompleto',
+      1895506: 'Oportunidad digital', 'CA-113': 'Humano', 1895406: t,
+      'CA-047': `${t}T09:20`, 'CA-049': `${t}T09:24`, 'CA-050': 'Llamada', 'CA-052': '4', 'CA-057': `${t}T09:24`, 'CA-058': 'Conversación', 'CA-060': 'Vacío',
+      'CA-093': '23042960', 'CA-190': `${t}T10:02`, 'CA-192': true, 'CA-193': '6 Campaña'
+    },
+    contacts: [{ name: 'Cliente de ejemplo', channel: 'WhatsApp Business', cf: { 'CA-001': '5210000000000', 'CA-033': 'Suscrito' } }],
+    companies: []
+  };
+}
+function sample2(){
+  const d = now(), t = isoDate(d);
+  return { id: 99000002, name: '', stage: 'm1', stageDate: t, loss: null, tags: [],
+    cf: { responsible: 'Alan Arellano', price: '0', 1866500: 'Facebook', 1854480: 'Hermosillo', 1895504: 'Oportunidad digital', 1895506: 'Oportunidad digital',
+      'CA-043': '1 Totales', 'CA-044': t, 1897568: 'Por definir', 'CA-047': `${t}T08:10`, 'CA-093': '23042960' },
+    contacts: [{ name: 'Cliente de ejemplo 2', channel: 'WhatsApp Business', cf: { 'CA-001': '5210000000001', 'CA-033': 'Suscrito' } }], companies: [] };
+}
+function load(){
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.lead) return s; } catch(e) {}
+  return { lead: sample(), hist: [{ at: stamp(), html: 'Lead de ejemplo en <b>Contactados</b> (Etapa máxima 2 Contactados).' }] };
+}
+let store = load();
+let draft = structuredClone(store.lead);
+let activeTab = 'contacto', level = 'A', filt = 'todos', query = '';
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e) {} };
+const log = html => { store.hist.unshift({ at: stamp(), html }); store.hist = store.hist.slice(0, 200); persist(); renderHist(); };
+
+// ---------- identidad y tema ----------
+const root = document.documentElement, PK = 'ai-entregable-pref';
+let pref = {}; try { pref = JSON.parse(localStorage.getItem(PK)) || {}; } catch(e) {}
+const savePref = () => { try { localStorage.setItem(PK, JSON.stringify(pref)); } catch(e) {} };
+function applyBrand(){
+  if (pref.brand) root.dataset.brand = pref.brand;
+  if (pref.theme) root.dataset.theme = pref.theme;
+  if (root.dataset.theme !== 'dark' && root.dataset.theme !== 'light') root.dataset.theme = 'light';
+  document.querySelectorAll('[data-set-brand]').forEach(b => { const on = b.dataset.setBrand === root.dataset.brand; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
+  document.querySelectorAll('[data-logo]').forEach(img => { const s = img.getAttribute(`data-logo-${root.dataset.brand}-${root.dataset.theme}`); if (s) img.src = s; img.alt = root.dataset.brand === 'gaa' ? 'Grupo Gran Auto' : 'Auto Insights'; });
+  const dark = root.dataset.theme === 'dark', tb = $('[data-toggle-theme]');
+  $('#themeIc').innerHTML = dark ? ICON.sun : ICON.moon;
+  tb.setAttribute('aria-label', dark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'); tb.title = tb.getAttribute('aria-label');
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-set-brand]'), t = e.target.closest('[data-toggle-theme]');
+  if (b) { pref.brand = b.dataset.setBrand; savePref(); applyBrand(); }
+  if (t) { pref.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; savePref(); applyBrand(); }
+});
+$('.seg').addEventListener('keydown', e => {
+  if (!['ArrowLeft','ArrowRight'].includes(e.key)) return;
+  e.preventDefault(); pref.brand = root.dataset.brand === 'aids' ? 'gaa' : 'aids'; savePref(); applyBrand();
+  $(`[data-set-brand=${pref.brand}]`).focus();
+});
+
+// ---------- encabezado ----------
+const stageOf = id => STAGES.find(s => s.id === id);
+function renderHead(){
+  const L = draft;
+  $('#lname').value = L.name; $('#lname').placeholder = `Lead #${L.id}`;
+  $('#tags').innerHTML = L.tags.map((t,i) => `<span class="tag">${esc(t)}<button data-untag="${i}" aria-label="Quitar etiqueta ${esc(t)}">${ic('x')}</button></span>`).join('') +
+    `<button class="addtag" id="addTag" aria-haspopup="listbox">${L.tags.length ? '+' : '#Etiquetas'}</button>`;
+  $('#pipeName').textContent = 'Nuevo funnel · ' + DATA.pipeline.name;
+  const st = stageOf(draft.stage), sd = store.lead.stageDate, pend = draft.stage !== store.lead.stage;
+  $('#stbtn').innerHTML = `<span>${esc(st.name)}</span> ` + (pend ? `<span class="pend">sin guardar</span>` : `<em>(${sd === isoDate(now()) ? 'Hoy' : fmtDate(sd)})</em>`) + ic('down');
+  $('#stbtn').setAttribute('aria-label', `Etapa: ${st.name}${pend ? ' (sin guardar)' : ''}. Cambiar etapa`);
+  const ll = $('#lossline'); ll.hidden = !draft.loss; if (draft.loss) ll.textContent = 'Motivo de pérdida: ' + draft.loss;
+  const idx = sIdx(st.id);
+  $('#prog').innerHTML = ORDER.map((s, i) => `<i class="${st.won || (!st.lost && i <= idx) ? 'on' : ''}"></i>`).join('');
+  const cf = draft.cf, ind = [];
+  ind.push(`Etapa máxima<b>${esc(cf['CA-043'] || '—')}</b>`);
+  ind.push(`Gestionable<b>${esc(cf[1897568] || 'Por definir')}</b>`);
+  ind.push(`Perfil<b>${esc(cf['CA-074'] || '—')}</b>`);
+  if (cf['CA-092']) ind.push(`Base cerrada<b>${esc(cf['CA-092'])}</b>`);
+  if (cf['CA-041']) ind.push(`<b>Candado No contactar</b>`);
+  if (cf['CA-182']) ind.push(`<b>Pausa pedida</b>`);
+  $('#ind').innerHTML = ind.map(x => `<span>${x}</span>`).join('');
+}
+
+// ---------- pestañas ----------
+function renderTabs(){
+  const list = DATA.tabs.filter(t => t.nivel === level);
+  $('#tabs').innerHTML = list.map(t => `<button class="tab" role="tab" id="tab-${t.key}" data-tab="${t.key}" aria-controls="lb" aria-selected="${t.key === activeTab}" tabindex="${t.key === activeTab ? 0 : -1}">${esc(t.name)}</button>`).join('');
+  $('#lb').setAttribute('aria-labelledby', 'tab-' + activeTab);
+  const at = $('#tab-' + activeTab); if (at) at.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+function goTab(key){ const t = DATA.tabs.find(x => x.key === key); level = t.nivel; activeTab = key; query = ''; renderTabs(); renderBody(); }
+$('#tabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-tab]'); if (b) { activeTab = b.dataset.tab; renderTabs(); renderBody(); }
+});
+$('#moreTabs').addEventListener('click', () => {
+  openMenu($('#moreTabs'), DATA.tabs.map(t => ({ label: `${t.nivel} · ${t.name} (${t.fields.length})`, sel: t.key === activeTab, run: () => { goTab(t.key); $('#tab-' + t.key).focus(); } })));
+});
+$('#lb').addEventListener('keydown', e => {
+  const lv = e.target.closest('[data-lvl]'); if (!lv || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+  e.preventDefault(); level = level === 'A' ? 'B' : 'A'; activeTab = DATA.tabs.find(x => x.nivel === level).key; query = ''; renderTabs(); renderBody(); $(`[data-lvl="${level}"]`).focus();
+});
+$('#tabs').addEventListener('keydown', e => {
+  if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
+  const tabs = [...document.querySelectorAll('#tabs .tab')]; let i = tabs.indexOf(document.activeElement); if (i < 0) return;
+  e.preventDefault(); i = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+  tabs.forEach(t => t.tabIndex = -1); tabs[i].tabIndex = 0; tabs[i].focus();
+  if (tabs[i].dataset.tab) { activeTab = tabs[i].dataset.tab; renderBody(); tabs.forEach(t => t.dataset.tab && t.setAttribute('aria-selected', t.dataset.tab === activeTab)); $('#lb').setAttribute('aria-labelledby', 'tab-' + activeTab); }
+});
+
+// ---------- campos ----------
+const val = id => draft.cf[id];
+const isEmpty = v => v === undefined || v === null || v === '' || (Array.isArray(v) && !v.length) || v === false;
+function control(f){
+  const v = val(f.id), id = 'f-' + f.id;
+  if (f.api) {
+    if (f.type === 'checkbox') return `<button class="sw" role="switch" id="${id}" aria-checked="${!!v}" disabled title="Solo API: lo escribe una integración o un bot"></button>`;
+    let shown = isEmpty(v) ? '...' : (f.type === 'date' || f.type === 'date_time') ? fmtDate(v) : Array.isArray(v) ? v.join(', ') : v;
+    const inner = f.type === 'url' && !isEmpty(v) ? `<a href="${esc(v)}" rel="noopener" target="_blank">${esc(v)}</a>` : `<span class="v">${esc(shown)}</span>`;
+    return `<div class="ro" id="${id}" tabindex="0" role="note" aria-label="${esc(f.name)}: ${esc(shown)}. Solo API" title="Solo API: lo escribe una integración o un bot">${inner}${ic('lock')}</div>`;
+  }
+  switch (f.type) {
+    case 'select': case 'user': case 'multiselect': {
+      const txt = Array.isArray(v) ? v.join(', ') : v;
+      return `<button class="pick" id="${id}" data-pick="${f.id}" aria-haspopup="listbox" aria-labelledby="l-${f.id} ${id}">${isEmpty(txt) ? '<span class="ph">Elegir</span>' : `<span>${esc(txt)}</span>`}${ic('down')}</button>`;
+    }
+    case 'checkbox': return `<button class="sw" role="switch" id="${id}" data-sw="${f.id}" aria-checked="${!!v}" aria-label="${esc(f.name)}"></button>`;
+    case 'textarea': return `<textarea class="in" id="${id}" data-in="${f.id}" rows="1" placeholder="...">${esc(v)}</textarea>`;
+    case 'date': case 'date_time': {
+      const dt = f.type === 'date_time', ph = dt ? 'dd/mm/aaaa hh:mm' : 'dd/mm/aaaa';
+      return `<div class="dt"><input class="in" type="text" inputmode="numeric" id="${id}" data-date="${f.id}" value="${esc(f.id in rawInvalid ? rawInvalid[f.id] : fmtDate(v))}" placeholder="${ph}" autocomplete="off" aria-describedby="h-${f.id}"><button type="button" class="cal" data-cal="${f.id}" aria-label="Abrir calendario de ${esc(f.name)}" title="Abrir calendario">${ic('cal')}</button><input class="natv" type="${dt ? 'datetime-local' : 'date'}" data-nat="${f.id}" tabindex="-1" aria-hidden="true" value="${esc(v)}"></div>`;
+    }
+    case 'numeric': return `<input class="in" type="number" inputmode="decimal" id="${id}" data-in="${f.id}" value="${esc(v)}" placeholder="...">`;
+    case 'price': return `<div class="money"><b>$</b><input class="in" type="number" inputmode="decimal" min="0" step="any" id="${id}" data-in="${f.id}" value="${esc(v)}" placeholder="0" aria-describedby="h-${f.id}"></div>`;
+    default: return `<input class="in" type="text" id="${id}" data-in="${f.id}" value="${esc(v)}" placeholder="..." autocomplete="off">`;
+  }
+}
+const ESTC = e => e.startsWith('Existe ·') ? 'fuera' : e.toLowerCase();
+const req = f => REQUIRED[draft.stage].includes(f.id) || (sIdx(draft.stage) >= 3 && draft.stage !== store.lead.stage && !conCita() && perfilFaltan().includes(f.id));
+function fieldRow(f, showTab){
+  const rq = req(f);
+  const dirty = JSON.stringify(draft.cf[f.id] ?? null) !== JSON.stringify(store.lead.cf[f.id] ?? null);
+  const labFor = f.type === 'checkbox' || f.api ? '' : `for="f-${f.id}"`;
+  const err = invalid[f.id];
+  const tip = `${f.estado}. Escribe: ${f.quien || '—'}.${f.cambio ? ' ' + f.cambio.replace(/\.?$/, '.') : ''}${f.etapas && f.etapas.length ? ' Etapas del modelo: ' + f.etapas.join(', ') + '.' : ''}${f.kommo_id ? ' Kommo ' + f.kommo_id + '.' : ' ' + f.ref + '.'}`;
+  let ctl = control(f);
+  ctl = ctl.includes(`aria-describedby="h-${f.id}"`) ? ctl.replace(`aria-describedby="h-${f.id}"`, `aria-describedby="h-${f.id} t-${f.id}"`) : ctl.replace(`id="f-${f.id}"`, `id="f-${f.id}" aria-describedby="t-${f.id}"`);
+  return `<div class="row${f.api ? ' api' : ''}${rq ? ' req' : ''}${dirty ? ' dirty' : ''}${err ? ' bad' : ''}" data-row="${f.id}" data-tip="${esc(f.name + ': ' + tip)}"><label class="lab" ${labFor} id="l-${f.id}">${esc(f.name)}${rq ? '<span class="sr"> (obligatorio)</span>' : ''}<span class="est est-${ESTC(f.estado)}" title="${esc(tip)}">${esc(f.estado.replace('Existe · fuera del plan', 'Fuera del plan'))}</span>${showTab ? `<span class="sr">, </span><span class="cnt"> · ${esc(showTab)}</span>` : ''}</label><div class="val">${ctl}</div><div class="help" id="h-${f.id}" role="alert">${err ? esc(err) : ''}</div><div class="tipline" id="t-${f.id}">${esc(tip)}</div></div>`;
+}
+const match = f => filt === 'todos' ? true : filt === 'existen' ? !['Nuevo'].includes(f.estado) : filt === 'nuevos' ? f.estado === 'Nuevo' : filt === 'cambian' ? ['Modificar', 'Renombrar'].includes(f.estado) : req(f);
+function toolsHTML(){
+  const nA = DATA.tabs.filter(t => t.nivel === 'A').reduce((a, t) => a + t.fields.length, 0), nB = DATA.tabs.filter(t => t.nivel === 'B').reduce((a, t) => a + t.fields.length, 0);
+  const ch = [['todos', 'Todos'], ['existen', 'Existen'], ['nuevos', 'Nuevos'], ['cambian', 'Cambian'], ['oblig', 'Obligatorios de la etapa']];
+  return `<div class="tools"><div class="lvl" role="radiogroup" aria-label="Nivel de campos"><button role="radio" data-lvl="A" aria-checked="${level === 'A'}" tabindex="${level === 'A' ? 0 : -1}">A · Asesor (${nA})</button><button role="radio" data-lvl="B" aria-checked="${level === 'B'}" tabindex="${level === 'B' ? 0 : -1}">B · Sistema (${nB})</button></div>
+    <label class="srch">${ic('search')}<span class="sr">Buscar campo</span><input id="q" type="search" placeholder="Buscar campo en A y B" value="${esc(query)}" autocomplete="off"></label>
+    <div class="chips" role="group" aria-label="Filtrar campos">${ch.map(([k, l]) => `<button class="chip" data-filt="${k}" aria-pressed="${filt === k}">${l}</button>`).join('')}</div></div>`;
+}
+function renderBody(){
+  const t = DATA.tabs.find(x => x.key === activeTab);
+  let h = toolsHTML();
+  if (query.trim()) {
+    const N = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), q = N(query.trim()), hits = DATA.tabs.flatMap(x => x.fields.filter(f => N(f.name).includes(q) && match(f)).map(f => [f, `${x.nivel} · ${x.name}`]));
+    h += `<p class="cnt" role="status">${hits.length} campo${hits.length === 1 ? '' : 's'} con «${esc(query.trim())}»</p>` + (hits.length ? hits.map(([f, tb]) => fieldRow(FIELDS[f.id], tb)).join('') : `<div class="state">${ic('search')}<b>Sin resultados</b><p>Prueba con otra palabra o quita el filtro.</p><button class="btn" data-clearq>Borrar búsqueda</button></div>`);
+  } else {
+    const rows = t.fields.filter(match);
+    h += `<p class="tabdesc">${esc(t.desc)}</p>` + (t.note ? `<div class="alert">${ic('info')}<span>${esc(t.note)}</span></div>` : '') +
+      `<p class="cnt" role="status">${rows.length} de ${t.fields.length} campos</p>`;
+    let blk = '';
+    h += rows.map(f => { let b = ''; if (f.bloque && f.bloque !== blk) { blk = f.bloque; b = `<div class="blk">${esc(blk)}</div>`; } return b + fieldRow(FIELDS[f.id]); }).join('');
+    if (!rows.length) h += `<div class="state">${ic('info')}<b>Ningún campo con este filtro</b><p>En esta pestaña no hay campos que cumplan el filtro elegido.</p><button class="btn" data-filt="todos">Ver todos</button></div>`;
+    if (t.key === 'contacto' && filt === 'todos') h += contactsHTML();
+  }
+  $('#lb').innerHTML = h;
+  document.querySelectorAll('#lb .sw[data-sw]').forEach(s => s.setAttribute('aria-labelledby', 'l-' + s.dataset.sw));
+  refreshSave();
+}
+const invalid = {}, rawInvalid = {};
+function setVal(id, v, rerender){
+  draft.cf[id] = v;
+  if (FIELDS[id] && FIELDS[id].type === 'price') { if (v !== '' && +v < 0) invalid[id] = 'No puede ser negativo.'; else delete invalid[id]; const h = document.getElementById('h-' + id); if (h) h.textContent = invalid[id] || ''; }
+  const row = document.querySelector(`[data-row="${id}"]`);
+  if (row) { row.classList.toggle('dirty', JSON.stringify(v ?? null) !== JSON.stringify(store.lead.cf[id] ?? null)); row.classList.remove('bad'); }
+  if (row) row.classList.toggle('bad', !!invalid[id]);
+  if (rerender) { const c = row && row.querySelector('.val'); if (c) c.innerHTML = control(FIELDS[id] || CFIELD[id]); }
+  refreshSave();
+}
+function parseDate(s, dt){
+  s = s.trim(); if (!s) return '';
+  const m = s.match(dt ? /^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:[ ,]+(\d{1,2}):(\d{2}))?$/ : /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); if (!m) return null;
+  const d = +m[1], mo = +m[2], y = +m[3], H = m[4] ? +m[4] : 0, M = m[5] ? +m[5] : 0;
+  if (y < 1900 || y > 2100) return null;
+  const x = new Date(y, mo - 1, d); if (x.getDate() !== d || x.getMonth() !== mo - 1 || H > 23 || M > 59) return null;
+  return dt ? `${y}-${pad(mo)}-${pad(d)}T${pad(H)}:${pad(M)}` : `${y}-${pad(mo)}-${pad(d)}`;
+}
+$('#lb').addEventListener('change', e => {
+  const el = e.target;
+  if (el.dataset.date) {
+    const id = K(el.dataset.date), f = FIELDS[id], h = document.getElementById('h-' + id);
+    let v = parseDate(el.value, f.type === 'date_time');
+    if (id === 'CA-091' && v && !/\d{1,2}:\d{2}/.test(el.value)) v = v.slice(0, 10) + 'T09:00';
+    if (id === 'CA-091' && v && v <= isoDT(now())) { rawInvalid[id] = el.value; invalid[id] = 'Retomar el debe ser una fecha futura (R138).'; h.textContent = invalid[id]; el.closest('.row').classList.add('bad'); refreshSave(); return; }
+    if (v === null) { rawInvalid[id] = el.value; invalid[id] = f.type === 'date_time' ? 'Usa el formato dd/mm/aaaa hh:mm.' : 'Usa el formato dd/mm/aaaa.'; h.textContent = invalid[id]; el.closest('.row').classList.add('bad'); refreshSave(); return; }
+    delete invalid[id]; delete rawInvalid[id]; h.textContent = ''; setVal(id, v); el.value = fmtDate(v); el.nextElementSibling.nextElementSibling.value = v;
+  }
+  if (el.dataset.nat) { const id = K(el.dataset.nat);
+    if (id === 'CA-091' && el.value && el.value <= isoDT(now())) { const h = document.getElementById('h-' + id); rawInvalid[id] = fmtDate(el.value); invalid[id] = 'Retomar el debe ser una fecha futura (R138).'; h.textContent = invalid[id]; const tx = document.getElementById('f-' + id); tx.value = rawInvalid[id]; tx.closest('.row').classList.add('bad'); tx.focus(); refreshSave(); return; }
+    delete invalid[id]; delete rawInvalid[id]; setVal(id, el.value, true); const h = document.getElementById('h-' + id); if (h) h.textContent = ''; document.getElementById('f-' + id).focus(); }
+});
+$('#lb').addEventListener('input', e => {
+  const el = e.target;
+  if (el.id === 'q') { query = el.value; const pos = el.selectionStart; renderBody(); const q = $('#q'); q.focus(); q.setSelectionRange(pos, pos); return; }
+  if (el.dataset.in) setVal(K(el.dataset.in), el.value);
+  const c = el.closest('[data-ci]'); if (c && el.dataset.ck) { const ct = draft.contacts[+c.dataset.ci]; if (el.dataset.ck === 'name') ct.name = el.value; else ct.cf[el.dataset.ck] = el.value; refreshSave(); }
+  const co = el.closest('[data-co]'); if (co) { draft.companies[+co.dataset.co].name = el.value; refreshSave(); }
+});
+$('#lb').addEventListener('click', e => {
+  const lv = e.target.closest('[data-lvl]'); if (lv) { level = lv.dataset.lvl; activeTab = DATA.tabs.find(x => x.nivel === level).key; query = ''; renderTabs(); renderBody(); $(`[data-lvl="${level}"]`).focus(); return; }
+  const fb = e.target.closest('[data-filt]'); if (fb) { filt = fb.dataset.filt; renderBody(); const n = $(`.chip[data-filt="${filt}"]`); if (n) n.focus(); return; }
+  if (e.target.closest('[data-clearq]')) { query = ''; renderBody(); $('#q').focus(); return; }
+  const cal = e.target.closest('[data-cal]');
+  if (cal) { const n = cal.parentNode.querySelector('.natv'); try { n.showPicker(); } catch(err) { toast('err', 'Calendario no disponible', 'Escribe la fecha como dd/mm/aaaa.'); document.getElementById('f-' + cal.dataset.cal).focus(); } return; }
+  const sw = e.target.closest('[data-sw]');
+  if (sw) { const id = K(sw.dataset.sw); const nv = sw.getAttribute('aria-checked') !== 'true'; sw.setAttribute('aria-checked', nv); setVal(id, nv); return; }
+  const pk = e.target.closest('[data-pick]');
+  if (pk) { const id = K(pk.dataset.pick); const f = FIELDS[id]; openPicker(pk, f.options_asesor || f.options, val(id), f.type === 'multiselect', v => setVal(id, v, true), f.name); return; }
+  contactClick(e);
+});
+
+// ---------- detalle del campo enfocado ----------
+const IDLE = 'Detalle del campo: entra a un campo para ver quién lo escribe y qué cambia.';
+const setInfo = txt => { const fi = document.getElementById('finfo'); fi.textContent = txt || IDLE; fi.classList.toggle('idle', !txt); fi.title = txt || ''; };
+document.getElementById('lb').addEventListener('focusin', e => { const r = e.target.closest('.row[data-tip]'); setInfo(r ? r.dataset.tip : ''); });
+document.getElementById('lb').addEventListener('focusout', e => { if (!e.relatedTarget || !e.currentTarget.contains(e.relatedTarget)) setInfo(''); });
+// ---------- contacto ----------
+const CFIELD = {}; DATA.contact_fields.forEach(f => CFIELD[f.id] = f);
+const cRaw = {};
+document.getElementById('lb').addEventListener('change', e => {
+  const el = e.target; if (!el.dataset.cdate) return;
+  const [ci, k] = el.dataset.cdate.split(':'), c = draft.contacts[+ci], v = parseDate(el.value, false), h = document.getElementById(el.id + '-h');
+  if (v === null) { cRaw[el.id] = el.value; invalid['c:' + el.id] = 'Fecha del contacto: usa dd/mm/aaaa.'; h.textContent = 'Usa el formato dd/mm/aaaa.'; refreshSave(); return; }
+  delete cRaw[el.id]; delete invalid['c:' + el.id]; h.textContent = ''; c.cf[k] = v; el.value = fmtDate(v); refreshSave();
+});
+function cControl(f, c, ci){ return cControl0(f, c, ci).replace(`id="c${ci}-${f.id}"`, `id="c${ci}-${f.id}" aria-describedby="ct${ci}-${f.id}${f.type === 'date' ? ' c' + ci + '-' + f.id + '-h' : ''}"`); }
+function cControl0(f, c, ci){
+  const v = c.cf[f.id], id = `c${ci}-${f.id}`;
+  if (f.api) {
+    if (f.type === 'checkbox') return `<button class="sw" role="switch" id="${id}" aria-checked="${!!v}" disabled aria-labelledby="cl${ci}-${f.id}" title="Solo API"></button>`;
+    const s = isEmpty(v) ? '...' : (f.type === 'date' ? fmtDate(v) : v);
+    return `<div class="ro" id="${id}" tabindex="0" role="note" aria-label="${esc(f.name)}: ${esc(s)}. Solo API">${`<span class="v">${esc(s)}</span>`}${ic('lock')}</div>`;
+  }
+  if (f.type === 'checkbox') return `<button class="sw" role="switch" id="${id}" data-csw="${ci}:${f.id}" aria-checked="${!!v}" aria-labelledby="cl${ci}-${f.id}"></button>`;
+  if (f.type === 'select') return `<button class="pick" id="${id}" data-cpick="${ci}:${f.id}" aria-haspopup="listbox" aria-labelledby="cl${ci}-${f.id} ${id}">${v ? `<span>${esc(v)}</span>` : '<span class="ph">Elegir</span>'}${ic('down')}</button>`;
+  if (f.type === 'textarea') return `<textarea class="in" id="${id}" data-ck="${f.id}" rows="1" placeholder="...">${esc(v)}</textarea>`;
+  if (f.type === 'date') return `<input class="in" id="${id}" data-cdate="${ci}:${f.id}" value="${esc(cRaw[id] ?? fmtDate(v))}" placeholder="dd/mm/aaaa" inputmode="numeric" autocomplete="off" ><div class="help" id="${id}-h" role="alert">${cRaw[id] !== undefined ? 'Usa el formato dd/mm/aaaa.' : ''}</div>`;
+  return `<input class="in" id="${id}" data-ck="${f.id}" value="${esc(v)}" placeholder="..." autocomplete="off">`;
+}
+function contactsHTML(){
+  const cs = draft.contacts.map((c, ci) => {
+    const ini = (c.name || '?').trim().split(/\s+/).slice(0,2).map(w => w[0]).join('').toUpperCase();
+    const ctip = f => `${f.name}: ${f.estado}. Escribe: ${f.quien}.${f.cambio ? ' ' + f.cambio : ''}`;
+    const rows = DATA.contact_fields.map(f => `<div class="row${f.api ? ' api' : ''}" data-tip="${esc(ctip(f))}"><span class="tipline" id="ct${ci}-${f.id}">${esc(ctip(f))}</span><label class="lab" id="cl${ci}-${f.id}" ${f.api || f.type === 'select' || f.type === 'checkbox' ? '' : `for="c${ci}-${f.id}"`}>${esc(f.name)}<span class="est est-${ESTC(f.estado)}" title="${esc(f.estado + '. Escribe: ' + f.quien)}">${esc(f.estado)}</span></label><div class="val">${cControl(f, c, ci)}</div></div>`).join('');
+    return `<div class="ct" data-ci="${ci}">
+      <div class="cth"><span class="av" aria-hidden="true">${esc(ini)}</span><div class="ctn"><label class="sr" for="cn${ci}">Nombre del contacto</label><input class="in nm" id="cn${ci}" data-ck="name" value="${esc(c.name)}" placeholder="Nombre">${c.channel ? `<span class="chan">${ic('chat')}${esc(c.channel)}</span>` : ''}</div>
+      <button class="nb2" data-unlink="${ci}" aria-label="Desvincular contacto" title="Desvincular contacto">${ic('x')}</button></div>${rows}</div>`;
+  }).join('');
+  return `<div class="sect">Contacto</div>${cs}<button class="addrow" data-addct>${ic('userplus')}Agregar contacto</button>`;
+}
+function contactClick(e){
+  const t = e.target.closest('button'); if (!t) return;
+  const d = t.dataset;
+  if (d.csw) { const [ci, k] = d.csw.split(':'); const c = draft.contacts[+ci]; c.cf[k] = !c.cf[k]; t.setAttribute('aria-checked', !!c.cf[k]); refreshSave(); return; }
+  if (d.cpick) { const [ci, k] = d.cpick.split(':'); const c = draft.contacts[+ci]; openPicker(t, CFIELD[k].options, c.cf[k], false, v => { c.cf[k] = v; renderBody(); }, CFIELD[k].name); return; }
+  if (d.addct !== undefined) { draft.contacts.push({ name: '', channel: '', cf: {} }); renderBody(); document.getElementById('cn' + (draft.contacts.length - 1)).focus(); return; }
+  if (d.unlink !== undefined) { draft.contacts.splice(+d.unlink, 1); renderBody(); }
+}
+
+// ---------- selector (popover) ----------
+const pop = $('#pop'); let popAnchor = null, popClose = null, popAnchorId = '';
+function place(anchor){
+  const host = anchor.closest('dialog') || document.body; if (pop.parentNode !== host) host.appendChild(pop);
+  const r = anchor.getBoundingClientRect(); pop.hidden = false;
+  const h = pop.offsetHeight, w = Math.max(r.width, 240);
+  pop.style.width = Math.min(w, 360) + 'px';
+  let top = r.bottom + 4; if (top + h > innerHeight - 8 && r.top - h - 4 > 8) top = r.top - h - 4;
+  pop.style.top = Math.max(8, Math.min(top, innerHeight - h - 8)) + 'px';
+  pop.style.left = Math.max(8, Math.min(r.left, innerWidth - pop.offsetWidth - 8)) + 'px';
+}
+function closePop(focus = true){ if (pop.hidden) return; pop.hidden = true; pop.innerHTML = ''; if (popAnchor) popAnchor.setAttribute('aria-expanded', 'false');
+  if (focus) { const a = popAnchor && document.contains(popAnchor) ? popAnchor : (popAnchorId && document.getElementById(popAnchorId)); if (a) a.focus(); }
+  popAnchor = null; popAnchorId = ''; if (popClose) popClose(); popClose = null; }
+function openPicker(anchor, options, current, multi, onPick, title, noBlank, extra = {}){
+  closePop(false); popAnchor = anchor; popAnchorId = anchor.id; anchor.setAttribute('aria-expanded', 'true');
+  let sel = multi ? new Set(current || []) : current;
+  const search = extra.free || options.length > 8;
+  pop.innerHTML = (search ? `<div class="sch">${ic('search')}<input role="combobox" aria-expanded="true" aria-controls="popList" aria-autocomplete="list" aria-label="Buscar en ${esc(title)}" placeholder="${extra.free ? 'Buscar o crear etiqueta' : 'Buscar'}"></div>` : '') +
+    `<ul role="listbox" id="popList" aria-label="${esc(title)}" ${multi ? 'aria-multiselectable="true"' : ''} tabindex="-1"></ul>` +
+    (multi ? `<div class="ft"><button class="btn" data-clear>Limpiar</button><button class="btn pri" data-done>Listo</button></div>` : '');
+  const ul = pop.querySelector('ul'), inp = pop.querySelector('input');
+  let items = [], act = 0;
+  function draw(){
+    const q = inp ? inp.value.trim().toLowerCase() : '';
+    items = options.filter(o => !q || o.toLowerCase().includes(q));
+    if (!multi && !noBlank && !q && !extra.free) items = [''].concat(items);
+    if (extra.free && q && !options.some(o => o.toLowerCase() === q)) items.push({ create: inp.value.trim() });
+    act = Math.max(0, Math.min(act, items.length - 1));
+    if (!multi && !q) { const i = items.indexOf(sel); if (i >= 0 && draw.first !== false) act = i; }
+    draw.first = false;
+    ul.innerHTML = items.length ? items.map((o, i) => {
+      if (typeof o === 'object') return `<li role="option" id="op${i}" data-i="${i}" class="${i === act ? 'act' : ''}">${ic('plus')}Crear «${esc(o.create)}»</li>`;
+      const on = multi ? sel.has(o) : o === sel;
+      return `<li role="option" id="op${i}" data-i="${i}" aria-selected="${on}" class="${o === '' ? 'blank ' : ''}${i === act ? 'act' : ''}">${multi ? `<span class="cb">${on ? ic('check', 'style="width:12px;height:12px"') : ''}</span>` : ''}${extra.dots && extra.dots[o] ? `<span class="dot" style="background:${extra.dots[o]}"></span>` : ''}<span>${o === '' ? 'Elegir (vacío)' : esc(o)}</span>${!multi && on && o !== '' ? ic('check', 'class="ic ck"') : ''}</li>`;
+    }).join('') : `<li class="none" role="option" aria-disabled="true">${ic('search')}<span><b>Sin resultados</b><br>Prueba con otra palabra o borra la búsqueda.</span></li>`;
+    ul.setAttribute('aria-activedescendant', items.length ? 'op' + act : ''); if (inp) inp.setAttribute('aria-activedescendant', items.length ? 'op' + act : '');
+    const a = ul.querySelector('.act'); if (a) a.scrollIntoView({ block: 'nearest' });
+  }
+  function choose(i){
+    const o = items[i]; if (o === undefined) return;
+    if (typeof o === 'object') { onPick(o.create); closePop(); return; }
+    if (multi) { sel.has(o) ? sel.delete(o) : sel.add(o); act = i; draw(); return; }
+    onPick(o); closePop();
+  }
+  draw(); place(anchor);
+  ul.addEventListener('click', e => { const li = e.target.closest('[data-i]'); if (li) choose(+li.dataset.i); });
+  ul.addEventListener('mousemove', e => { const li = e.target.closest('[data-i]'); if (li && +li.dataset.i !== act) { act = +li.dataset.i; ul.querySelectorAll('li').forEach(x => x.classList.toggle('act', +x.dataset.i === act)); } });
+  if (multi) {
+    pop.querySelector('[data-done]').onclick = () => { onPick([...options.filter(o => sel.has(o))]); closePop(); };
+    pop.querySelector('[data-clear]').onclick = () => { sel.clear(); draw(); };
+  }
+  const key = e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); act = (act + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; draw(); }
+    else if (e.key === 'Enter') { e.preventDefault(); choose(act); }
+    else if (e.key === 'Escape') { e.preventDefault(); closePop(); }
+    else if (e.key === 'Tab') { closePop(true); }
+  };
+  pop.onkeydown = key;
+  if (inp) { inp.addEventListener('input', () => { act = 0; draw(); }); inp.focus(); } else ul.focus();
+}
+function openMenu(anchor, entries){
+  closePop(false); popAnchor = anchor; popAnchorId = anchor.id; anchor.setAttribute('aria-expanded', 'true');
+  pop.innerHTML = `<ul role="menu" tabindex="-1">${entries.map((m, i) => `<li role="menuitem" data-i="${i}" aria-disabled="${!!m.disabled}" ${m.sel ? 'aria-selected="true"' : ''} class="${i === 0 ? 'act' : ''}">${m.icon ? ic(m.icon) : ''}<span>${esc(m.label)}</span></li>`).join('')}</ul>`;
+  const ul = pop.querySelector('ul'); let act = 0;
+  const mark = () => ul.querySelectorAll('li').forEach(x => x.classList.toggle('act', +x.dataset.i === act));
+  const run = i => { const m = entries[i]; if (!m || m.disabled) return; closePop(false); m.run(); };
+  ul.onclick = e => { const li = e.target.closest('[data-i]'); if (li) run(+li.dataset.i); };
+  pop.onkeydown = e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); act = (act + (e.key === 'ArrowDown' ? 1 : -1) + entries.length) % entries.length; mark(); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); run(act); }
+    else if (e.key === 'Escape') { e.preventDefault(); closePop(); }
+    else if (e.key === 'Tab') closePop(true);
+  };
+  place(anchor); ul.focus();
+}
+document.addEventListener('mousedown', e => { if (!pop.hidden && !pop.contains(e.target) && !(popAnchor && popAnchor.contains(e.target))) closePop(false); });
+addEventListener('resize', () => closePop(false));
+addEventListener('scroll', e => { if (pop.hidden || pop.contains(e.target) || !popAnchor) return; const r = popAnchor.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight || !document.contains(popAnchor)) closePop(false); else place(popAnchor); }, true);
+
+// ---------- etapas, etiquetas, nombre, menú ----------
+
+$('#stbtn').addEventListener('click', () => {
+  openPicker($('#stbtn'), STAGES.map(s => s.name), stageOf(store.lead.stage).name, false, name => moveStage(STAGES.find(s => s.name === name).id), 'Etapa del nuevo funnel', true);
+});
+function missing(){
+  const ch = draft.stage !== store.lead.stage, out = [], why = {};
+  const add = (id, w) => { if (!out.includes(id)) out.push(id); if (w) why[id] = w; };
+  REQUIRED[draft.stage].filter(id => isEmpty(draft.cf[id]) && (ch || !isEmpty(store.lead.cf[id]))).forEach(id => add(id));
+  if (ch && sIdx(draft.stage) >= 3 && !conCita()) perfilFaltan().forEach(id => add(id, id === 1857626 ? 'o Mensualidad' : ''));   // R120; con cita se asigna incompleto (H4 A)
+  if (sIdx(draft.stage) >= 2) [1866774, 1854514].forEach(id => { if (draft.cf[id] === 'Sin definir' && (ch || store.lead.cf[id] !== 'Sin definir')) add(id, 'no puede quedar «Sin definir»'); });   // H12
+  if (isContado() && (sIdx(draft.stage) >= 6 || draft.stage === '142') && draft.cf[1889297] !== 'Contado - pago o apartado validado' && (ch || draft.cf[1889297] !== store.lead.cf[1889297] || draft.cf[1854514] !== store.lead.cf[1854514])) add(1889297, 'en contado debe ser «Contado - pago o apartado validado» (R102)');
+  if (draft.stage === 'm6' && isContado()) add(1854514, 'es Contado y el contado no pasa por Solicitud: lleva el lead a Autorizados o cambia la forma de compra (R6)');
+  missing.why = why; missing.perfil = ch && sIdx(draft.stage) >= 3 && !conCita() && perfilFaltan().length > 0;
+  return out;
+}
+function moveStage(to){
+  if (to === draft.stage) return;
+  const saved = store.lead.stage;
+  if (saved === '142') { toast('err', 'Lead reportado', 'Reportado es la salida de venta: ya no cambia de etapa.'); return; }
+  if (saved === '143' && to !== 'm2' && to !== '143') { toast('err', 'Reapertura', 'Un lead de base cerrada se reabre en Contactados como «Reactivado» y conserva su etapa máxima (R87).'); return; }
+  if (to === '142' && saved !== 'm8') { toast('err', 'Reportado solo desde Cierre', 'La venta se reporta en RCN después de facturar: primero lleva el lead a Cierre (R2, R5).'); return; }
+  if (to === 'm6' && isContado()) { toast('err', 'El contado no pasa por Solicitud', 'En contado el lead va de Asistidos a Autorizados con el pago o apartado validado (R6, R102).'); return; }
+  if (saved !== '143' && sIdx(to) >= 0 && sIdx(to) < sIdx(saved)) { toast('err', 'No se regresa de etapa', 'Solo el coordinador puede regresar un lead a una etapa anterior (R50).'); return; }
+  if (to === '143') { openLoss(); return; }
+  if (draft.stage === '143' && store.lead.stage !== '143') { draft.cf[1893368] = draft.preLoss; draft.cf['CA-090'] = draft.preDe; draft.cf['CA-091'] = draft.preRet; delete draft.preLoss; delete draft.preDe; delete draft.preRet; delete draft.lossNote; }
+  draft.stage = to; draft.loss = to === store.lead.stage ? store.lead.loss : null; if (to !== '143') delete draft.lossNote;
+  renderHead(); renderBody();
+  const n = missing().length;
+  const salto = sIdx(to) - sIdx(store.lead.stage) > 1;
+  if (to !== store.lead.stage && n) toast('err', 'Faltan datos para esta etapa', `«${stageOf(to).name}» pide ${n} dato${n > 1 ? 's' : ''}${salto ? ', incluidos los de las etapas que se brincan (R131)' : ''}. Están marcados con *. Complétalos y guarda.`);
+}
+function highlight(ids){
+  const id = ids[0]; const t = DATA.tabs.find(x => x.fields.some(f => f.id === id));
+  level = t.nivel; activeTab = t.key; filt = 'todos'; query = ''; renderTabs(); renderBody();
+  ids.forEach(i => { const r = document.querySelector(`[data-row="${i}"]`); if (r) { r.classList.add('bad'); const h = r.querySelector('.help'); if (h) h.textContent = invalid[i] || 'Obligatorio para la etapa elegida.'; } });
+  const el = document.getElementById('f-' + id); if (el) { el.scrollIntoView({ block: 'center' }); el.focus(); }
+}
+$('#tags').addEventListener('click', e => {
+  const u = e.target.closest('[data-untag]');
+  if (u) { draft.tags.splice(+u.dataset.untag, 1); renderHead(); refreshSave(); $('#addTag').focus(); return; }
+  if (e.target.closest('#addTag')) openPicker($('#addTag'), DATA.tags.filter(t => !draft.tags.includes(t)), null, false, v => { if (v && !draft.tags.includes(v)) draft.tags.push(v); renderHead(); refreshSave(); }, 'Etiquetas', true, { free: true });
+});
+$('#lname').addEventListener('input', e => { draft.name = e.target.value; refreshSave(); });
+$('#lname').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+$('#kebab').addEventListener('click', () => openMenu($('#kebab'), [
+  { label: 'Copiar datos del lead (JSON)', icon: 'copy', run: copyJSON },
+  { label: 'Restablecer ejemplo', icon: 'reset', run: openReset },
+  { label: 'Ejemplo 2: lead nuevo sin proceso comercial (permite Descarte)', icon: 'reset', run: () => { store = { lead: sample2(), hist: [{ at: stamp(), html: 'Lead de ejemplo 2 en <b>Totales</b>, sin proceso comercial.' }] }; Object.keys(invalid).forEach(k => delete invalid[k]); draft = structuredClone(store.lead); level = 'A'; activeTab = 'contacto'; filt = 'todos'; query = ''; persist(); renderAll(); toast('ok', 'Ejemplo 2 cargado', 'Lead nuevo sin proceso comercial: puede cerrarse como Descarte.'); } }
+]));
+
+// ---------- archivar ----------
+const dlg = $('#lossDlg'); let lossSel = '';
+function setPick(btn, v){ btn.innerHTML = (v ? `<span>${esc(v)}</span>` : '<span class="ph">Elegir</span>') + ic('down'); }
+const motivo = n => DATA.motivos.find(m => m.nombre === n);
+function lossUI(){
+  const m = motivo(lossSel); $('#lossBase').textContent = m ? `Base cerrada: ${m.base}` + (m.base === 'Descarte' ? ' (no cuenta como gestionable)' : '') : '';
+  $('#lossEspera').hidden = !(m && m.base === 'En espera');
+}
+function openLoss(){
+  lossSel = ''; setPick($('#lossPick'), ''); $('#lossErr').textContent = ''; $('#lossNote').value = ''; $('#lossDe').value = draft.cf['CA-090'] || ''; $('#lossRet').value = fmtDate(draft.cf['CA-091'] || ''); lossUI();
+  dlg.showModal(); $('#lossPick').focus();
+}
+const permiteDescarte = () => (parseInt(draft.cf['CA-043']) || 1) <= 2 && sIdx(store.lead.stage) <= 1 && !draft.cf['CA-184'] && draft.cf[1897568] !== 'Sí';   // §2.2, R15, R119, R136
+const motivosEtapa = () => DATA.motivos_asesor.filter(m => m.base !== 'Descarte' || permiteDescarte()).map(m => m.nombre);
+$('#lossPick').onclick = () => openPicker($('#lossPick'), motivosEtapa(), lossSel, false, v => { lossSel = v; setPick($('#lossPick'), v); lossUI(); }, 'Motivo de cierre', true);
+$('#lossCancel').onclick = () => dlg.close();
+dlg.addEventListener('close', () => { closePop(false); $('#stbtn').focus(); });
+dlg.addEventListener('cancel', e => { if (!pop.hidden) { e.preventDefault(); closePop(); } });
+$('#lossForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if (!lossSel) { $('#lossErr').textContent = 'Elige el motivo de cierre.'; return; }
+  const m = motivo(lossSel); let ret = '';
+  if (m.base === 'En espera') {
+    ret = parseDate($('#lossRet').value, true); if (ret && !/\d{1,2}:\d{2}/.test($('#lossRet').value)) ret = ret.slice(0, 10) + 'T09:00';
+    if (!$('#lossDe').value.trim() || !ret) { $('#lossErr').textContent = 'En espera pide «En espera de» y «Retomar el» con fecha dd/mm/aaaa (R138).'; return; }
+    if (ret <= isoDT(now())) { $('#lossErr').textContent = '«Retomar el» debe ser una fecha futura (R138).'; return; }
+  }
+  if (draft.stage !== '143') { draft.preLoss = draft.cf[1893368]; draft.preDe = draft.cf['CA-090']; draft.preRet = draft.cf['CA-091']; }
+  draft.cf[1893368] = lossSel; draft.stage = '143'; draft.loss = lossSel; draft.lossNote = $('#lossNote').value.trim();
+  if (m.base === 'En espera') { draft.cf['CA-090'] = $('#lossDe').value.trim(); draft.cf['CA-091'] = ret; }
+  dlg.close(); renderHead(); renderBody(); toast('ok', 'Listo para archivar', 'Guarda para confirmar el cambio de etapa.');
+});
+
+// ---------- guardar / cancelar ----------
+function diffs(){
+  const out = [], a = store.lead, b = draft;
+  if (a.stage !== b.stage) out.push(['Etapa', stageOf(a.stage).name, stageOf(b.stage).name, 'stage']);
+  if (a.name !== b.name) out.push(['Nombre del lead', a.name || `Lead #${a.id}`, b.name || `Lead #${b.id}`]);
+  if (JSON.stringify(a.tags) !== JSON.stringify(b.tags)) out.push(['Etiquetas', a.tags.join(', ') || 'sin etiquetas', b.tags.join(', ') || 'sin etiquetas']);
+  const ids = new Set([...Object.keys(a.cf), ...Object.keys(b.cf)]);
+  ids.forEach(k => { const x = a.cf[k] ?? null, y = b.cf[k] ?? null; if (JSON.stringify(isEmpty(x) ? null : x) !== JSON.stringify(isEmpty(y) ? null : y)) { const f = FIELDS[K(k)]; if (f && !f.api) out.push([f.name, fmtV(f, x), fmtV(f, y)]); } });
+  const n = Math.max(a.contacts.length, b.contacts.length);
+  for (let i = 0; i < n; i++) {
+    const x = a.contacts[i], y = b.contacts[i];
+    if (!x) { out.push(['Contacto agregado', '', y.name || 'sin nombre']); continue; }
+    if (!y) { out.push(['Contacto desvinculado', x.name || 'sin nombre', '—']); continue; }
+    const who = y.name || x.name || 'contacto';
+    if (x.name !== y.name) out.push(['Nombre del contacto', x.name || 'vacío', y.name || 'vacío']);
+    DATA.contact_fields.forEach(f => { if ((x.cf[f.id] || '') !== (y.cf[f.id] || '')) out.push([`${f.name} (${who})`, fmtV(f, x.cf[f.id]), fmtV(f, y.cf[f.id])]); });
+  }
+  return out;
+}
+const fmtV = (f, v) => isEmpty(v) && f.type !== 'checkbox' ? 'vacío' : f.type === 'checkbox' ? (v ? 'Sí' : 'No') : Array.isArray(v) ? v.join(', ') : (f.type === 'date' || f.type === 'date_time') ? fmtDate(v) : f.type === 'price' ? '$' + v : v;
+function refreshSave(){
+  const n = diffs().length, e = Object.keys(invalid).length, bar = $('#save');
+  bar.hidden = !(n || e); if (n || e) $('#saveTxt').textContent = [n ? (n === 1 ? '1 cambio sin guardar' : `${n} cambios sin guardar`) : '', e ? (e === 1 ? '1 campo con error' : `${e} campos con error`) : ''].filter(Boolean).join(' · ');
+}
+$('#saveBtn').addEventListener('click', () => {
+  const ch = diffs(), bad = Object.keys(invalid); if (!ch.length && !bad.length) return;
+  if (bad.length) { toast('err', 'Revisa los campos marcados', bad.map(id => id.startsWith('c:') ? invalid[id] : FIELDS[K(id)].name).join(', ')); const fb = bad.filter(id => !id.startsWith('c:')); if (fb.length) highlight(fb.map(K)); else goTab('contacto'); return; }
+  const miss = missing();
+  if (miss.length) { const W = missing.why; toast('err', 'No se puede guardar', `Para «${stageOf(draft.stage).name}»: ${miss.map(id => FIELDS[id].name + (W[id] ? ' ' + W[id] : '')).join('; ')}.` + (missing.perfil ? ' Sin cita, para asignar se exige perfil completo (R120).' : '')); highlight(miss); return; }
+  const b = $('#saveBtn'); b.disabled = true; $('#cancelBtn').disabled = true; b.textContent = 'Guardando…';
+  setTimeout(() => {
+    const stCh = draft.stage !== store.lead.stage, note = draft.lossNote; delete draft.lossNote; delete draft.preLoss; delete draft.preDe; delete draft.preRet;
+    if (stCh) draft.stageDate = isoDate(now());
+    const motor = [];
+    const pf = perfilFaltan().length ? 'Incompleto' : 'Completo';
+    if (sIdx(draft.stage) >= 2 && draft.cf['CA-074'] !== pf) { draft.cf['CA-074'] = pf; motor.push(`Perfil comercial → <b>${pf}</b> (R120)`); }
+    if (stCh) {
+      draft.cf['CA-113'] = 'Humano';
+      const lvl = MAX[draft.stage], cur = parseInt(draft.cf['CA-043']) || 0;
+      if (lvl && lvl > cur) { draft.cf['CA-043'] = MAXN[lvl - 1]; draft.cf['CA-044'] = isoDate(now()); if (lvl - cur > 1) draft.cf['CA-045'] = true; motor.push(`Etapa máxima → <b>${esc(MAXN[lvl - 1])}</b>${lvl - cur > 1 ? ' (etapas en bloque)' : ''}`); }
+      if (sIdx(draft.stage) >= 3 && sIdx(store.lead.stage) < 3 && conCita() && perfilFaltan().length) motor.push('Asignado con cita y <b>perfil incompleto</b> (H4, default A)');
+      if (draft.stage === '143') { const m = motivo(draft.loss); if (m) { draft.cf['CA-092'] = m.base; motor.push(`Subestatus base cerrada → <b>${esc(m.base)}</b>; motivo nativo copiado`); if (m.base === 'Descarte') { draft.cf[1897568] = 'No'; motor.push('Lead Gestionable → <b>No</b>'); } } }
+      else if (store.lead.stage === '143') { delete draft.cf['CA-092']; delete draft.cf[1893368]; delete draft.cf['CA-090']; delete draft.cf['CA-091']; draft.cf['CA-072'] = true; draft.cf['CA-073'] = isoDate(now()); draft.loss = null; motor.push('Reabierto en Contactados: subestatus y motivo limpios, Reactivado = sí, conserva su etapa máxima (R87, R129)'); }
+    }
+    store.lead = structuredClone(draft);
+    ch.forEach(([n, x, y, k]) => log(k === 'stage' ? `Etapa cambiada: <s>${esc(x)}</s> → <b>${esc(y)}</b>` + (draft.stage === '143' && draft.loss ? `<br>Motivo de pérdida: ${esc(draft.loss)}` : '') : x === '' ? `<b>${esc(n)}</b>: ${esc(y)}` : `Cambio del campo <b>${esc(n)}</b>: <s>${esc(x)}</s> → ${esc(y)}`));
+    if (note) log('Nota: ' + esc(note));
+    if (motor.length) log('<b>Motor (simulado):</b> ' + motor.join(' · '));
+    persist(); b.textContent = 'Guardado';
+    setTimeout(() => { b.disabled = false; $('#cancelBtn').disabled = false; b.textContent = 'Guardar'; draft = structuredClone(store.lead); renderHead(); renderBody(); toast('ok', 'Cambios guardados', ch.length === 1 ? '1 campo actualizado' : `${ch.length} campos actualizados`); }, 500);
+  }, 450);
+});
+$('#cancelBtn').addEventListener('click', () => { draft = structuredClone(store.lead); Object.keys(invalid).forEach(k => delete invalid[k]); Object.keys(rawInvalid).forEach(k => delete rawInvalid[k]); Object.keys(cRaw).forEach(k => delete cRaw[k]); renderHead(); renderBody(); toast('ok', 'Cambios descartados', 'El lead quedó como estaba guardado.'); });
+
+// ---------- historial, reset, copiar, toast ----------
+function renderHist(){ $('#hist').innerHTML = store.hist.map(h => `<li><time>${esc(h.at)} · Tú (simulado)</time>${h.html}</li>`).join(''); }
+function openReset(){
+  openMenu($('#kebab'), [{ label: 'Confirmar: borrar mis cambios y volver al ejemplo', icon: 'reset', run: doReset }, { label: 'Cancelar', run: () => $('#kebab').focus() }]);
+}
+function doReset(){ try { localStorage.removeItem(KEY); } catch(e) {} Object.keys(invalid).forEach(k => delete invalid[k]); Object.keys(rawInvalid).forEach(k => delete rawInvalid[k]); Object.keys(cRaw).forEach(k => delete cRaw[k]); store = load(); draft = structuredClone(store.lead); level = 'A'; activeTab = 'contacto'; filt = 'todos'; query = ''; persist(); renderAll(); toast('ok', 'Ejemplo restablecido', 'Se borró lo guardado en este navegador.'); }
+$('#resetBtn').addEventListener('click', () => openMenu($('#resetBtn'), [{ label: 'Confirmar: borrar mis cambios y volver al ejemplo', icon: 'reset', run: doReset }, { label: 'Cancelar', run: () => $('#resetBtn').focus() }]));
+async function copyJSON(){
+  try { await navigator.clipboard.writeText(JSON.stringify(store.lead, null, 2)); toast('ok', 'Copiado', 'Datos del lead en el portapapeles.'); }
+  catch(e) { toast('err', 'No se pudo copiar', 'El navegador no permitió usar el portapapeles.'); }
+}
+let tt; function toast(kind, title, msg){ const t = $('#toast'); t.className = 'toast ' + kind; t.innerHTML = ic(kind === 'ok' ? 'ok' : 'alert') + `<div><b>${esc(title)}</b><br>${esc(msg)}</div>`; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 4200); }
+addEventListener('beforeunload', e => { if (diffs().length) { e.preventDefault(); e.returnValue = ''; } });
+
+// ---------- inicio ----------
+const all = DATA.tabs.flatMap(t => t.fields), nA = DATA.tabs.filter(t => t.nivel === 'A').reduce((a, t) => a + t.fields.length, 0);
+$('#kv').innerHTML = `<div><strong>${nA}</strong><span>A · Asesor</span></div><div><strong>${all.length - nA}</strong><span>B · Sistema</span></div><div><strong>${all.filter(f => f.estado === 'Nuevo').length}</strong><span>nuevos</span></div><div><strong>${STAGES.length}</strong><span>etapas</span></div>`;
+$('#src').textContent = 'Fuente: ' + DATA.source + '.';
+function renderAll(){ renderHead(); renderTabs(); renderBody(); renderHist(); }
+applyBrand(); renderAll();
+}
+</script>
+<style>
+.ct{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0}
+.cth{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.av{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--primary-soft);color:var(--link);font-weight:600;flex:none}
+.ctn{flex:1;display:flex;flex-direction:column;gap:2px}
+.in.nm{font-weight:600;font-size:15px}
+.chan{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;margin-left:8px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);font-size:11px;color:var(--ok)}
+.chan .ic{width:12px;height:12px}
+.nb2{display:inline-grid;place-items:center;width:32px;height:32px;border:0;border-radius:6px;background:transparent;color:var(--muted);cursor:pointer}
+.nb2:hover{background:var(--hover);color:var(--ink)}
+.lab.pick.sub{padding:6px 0;min-height:0;border:0;background:transparent;color:var(--muted);gap:4px}
+.lab.pick.sub:hover{color:var(--ink)}
+.lnk{border:0;background:transparent;color:var(--link);font-size:13px;cursor:pointer;padding:6px 0;margin-right:14px;text-decoration:underline;text-underline-offset:2px}
+.addrow{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;margin-top:6px;padding:8px 4px;border:0;border-top:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-size:14px;text-align:left}
+.addrow:hover{color:var(--ink)}
+.addrow .ic{width:22px;height:22px}
+</style>
+</body>
+</html>

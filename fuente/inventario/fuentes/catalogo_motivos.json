@@ -1,0 +1,3963 @@
+{
+ "meta": {
+  "version": "v8 (ronda 7 del árbitro)",
+  "corte": "2026-11-24",
+  "fuentes": [
+   "customer_journey/motivos/kommo_motivos_hoy_2026-11-24.md (GET)",
+   "Kommo GET 24-nov-2026: /api/v4/leads/custom_fields/1893368 (ids de las 35 opciones); uso en OD › 143 del 1-may al 24-nov-2026 (12,323 leads); eventos de una muestra para saber quién escribe los retirados",
+   "customer_journey/cj_data.json (MO-01 a MO-38, nodos, aristas y robots; reglas T1 a T6)",
+   "PROCESO_VENTAS_DIGITALES.md (R15, R16, R19, R37, R39, R49, R91, R100, R106, R119, R123, R124, R130, R136, R138, R139, R141)",
+   "Manual maestro de Kommo y Auto Insights IA, carpeta kommo_expertos (C1b, C3, C8, C16, §1.1, §1.10, §5, §7)",
+   "Definiciones de Alan del pizarrón (23-nov-2026)"
+  ],
+  "conteo": {
+   "perdida": 11,
+   "descartada": 10,
+   "en_espera": 4,
+   "total": 25,
+   "conservar": 8,
+   "renombrar": 10,
+   "crear": 7,
+   "retirar": 20,
+   "casos_cobertura": 148,
+   "aristas_cubiertas": 72,
+   "desacuerdos_arbol_cobertura": 0
+  },
+  "reglas_generales": [
+   "Base por proceso comercial (R100, R119, R136): sin proceso comercial (el cliente no mostró un interés de compra concreto, regla 2; «Lead Gestionable» distinto de Sí) → Descartada («Descartada = no pude iniciar un proceso comercial» [Alan]); con proceso comercial → Perdida si dio una causa de pérdida o pidió el candado; En espera si lo único pendiente es algo que espera para volver a la compra y hoy no puede pasar (R138); si no → Perdida («P - Dejó de responder.»). Única excepción: una empresa (flotilla) se deriva con «D - Derivado a flotillas.» aunque ya haya preguntado un precio, porque no es Menudeo (NMEX: FLO; confirmado por Alan en el Hueco C-3).",
+   "Respuesta y proceso comercial son dos cosas distintas. RESPUESTA (Contactado, R14): un mensaje nuevo del cliente posterior a nuestro primer mensaje o llamada (aunque sea un saludo, un emoji o un sticker), o una llamada con conversación; el mensaje con el que entró no es respuesta, y una reacción (👍, ❤) sobre nuestro mensaje tampoco (la misma regla en el C1b y al reabrir). PROCESO COMERCIAL (R119, R115; «Descartada = no pude iniciar un proceso comercial» [Alan]): el cliente mostró un interés de compra concreto, por cualquier canal: escrito o por voz, con Auto Insights IA o con el EBDC, en su mensaje de entrada, en el texto libre de un formulario o después. Cuenta cualquiera de estos: (1) preguntó por un auto, un precio o condiciones («¿cuánto el Versa?», «precio del versa», «¿lo tienen a crédito con 10 %?»), con o sin signos; (2) dijo que le interesa un modelo concreto («me interesa el Kicks», «quiero el Versa»); (3) dio datos de su compra, también al contestar una pregunta nuestra: forma de pago, enganche o mensualidad, plazo, auto a cuenta, versión o color concretos («a crédito, 20 mil de enganche, a 48 meses», «Kicks gris»); (4) pidió una cotización o una cita, o aceptó o respondió con interés concreto a la que le mandamos (una cita aceptada con «sí» explícito). Una cotización, un precio o una cita que mandamos u ofrecemos por iniciativa nuestra (EBDC o IA) NO inician el proceso, y responder a ellos solo con un saludo o un emoji tampoco. NO cuentan: el texto predeterminado de un anuncio (se compara normalizado, sin mayúsculas, acentos, signos ni espacios dobles: si solo cambió la forma sigue siendo predeterminado, y si agregó algo se evalúa lo agregado); la opción prellenada de un formulario y los campos que llenan el formulario o el anuncio (son dato de interés: sirven para la llamada y el perfil); un saludo, un emoji, un sticker o un dato suelto (ciudad, nombre, horario, «ok», o el modelo solo, sin verbo ni dato de compra: «Kicks»). Con duda no se marca y decide el EBDC. El proceso comercial solo vale si el cliente quedó Contactado: quien preguntó el precio en su primer mensaje y nunca respondió es «D - Nunca contestó.».",
+   "El motor usa esa misma definición en todas sus señales: RB-24 marca «Lead Gestionable» solo con «Proceso comercial iniciado» (CA-184) = sí y Contactado. Lo escriben: (a) un mensaje del cliente en el chat, con la IA o con el EBDC, que Auto Insights IA clasifica con la definición (texto predeterminado excluido, tabla del motor «Textos predeterminados por anuncio»); (b) la respuesta del cliente en una pregunta de texto libre del formulario de Meta (tabla del motor «Campos libres por formulario»; las opciones no cuentan); (c) «Interés de compra en la llamada» (CA-185) = Sí, campo abierto que el EBDC marca de forma obligatoria (Sí o No) al registrar una llamada con conversación; una nota libre no la lee el motor; (d) datos de compra capturados en la conversación por la IA o por el EBDC (no los que llenó el formulario al entrar), siempre que CA-185 no sea «No»; (e) una cotización o una cita que el cliente pidió o aceptó: la pidió (ya es la señal a), la IA o el EBDC lo cotizaron con datos de compra que él dio (después de la señal d), aceptó una cita con «sí» explícito o respondió con interés concreto a la cotización que le mandamos. «Cotizado» con valor no basta: una cotización por iniciativa nuestra sin respuesta de interés no escribe CA-184. «Origen del modelo» (CA-183) guarda de dónde vino el modelo: Formulario, Anuncio, Cliente o EBDC. Perfilados depende de estos datos, no al revés. Auto Insights IA no escribe «Auto» ni «Tipo Interés» a partir del texto predeterminado (prueba 14). Ejemplos: formulario con modelo + «hola» → «D - Contestó sin pedir un auto.», aunque el EBDC o la IA le manden una cotización que no pidió; «A crédito» a «¿cómo piensas pagar?» → dato de compra (proceso); «No sé todavía» → no; «Me interesa el Kicks» y se calla → «P - Dejó de responder.»; contesta a la IA «a crédito, 20 mil de enganche, 48 meses» y se calla → «P - Dejó de responder.»; «hola quiero informacion del kicks!!» + 😊 → «D - Contestó sin pedir un auto.».",
+   "Veredicto de Descarte y coherencia con gestionable: con una llamada con conversación y «Interés de compra en la llamada» (CA-185) vacío, el Descarte automático NO corre: «Bloqueado: falta CA-185» y la tarea vencida escala al coordinador (T2), igual que «Bloqueado: falta llamada». Si CA-185 = Sí o CA-184 = sí llegan después de un cierre «D - Contestó sin pedir un auto.» o «D - No le interesa.», el motor lo manda al coordinador: anula el Descarte (C10), reabre si el cliente sigue en conversación (T5) o lo reclasifica con su causa, y deja nota de auditoría. Al cerrar con cualquier motivo D, el motor deja «Lead Gestionable» = No y lo anota: un Descarte nunca cuenta como gestionable.",
+   "Un caso, un motivo. La fuente única es el campo «Motivo de cierre» (1893368); el motor copia el motivo nativo (C8, C16), así que cada motivo existe en las dos piezas. El detalle (marca, requisito que faltó) va en el texto «Motivo_Cierre» (1889881), no en un motivo nuevo.",
+   "Frontera entre candado y pausa: «no me escriban hasta enero», «la próxima semana» o «cuando cobre» (una negación con fecha o condición de regreso) NO es candado: es En espera (ME-02 o ME-01) con «Retomar el» en esa fecha, «Pausa pedida por el cliente» = sí y ningún mensaje ni campaña antes. Quién regresa: si el cliente pide que no le escribamos y dice que él nos buscará («yo les marco en enero», «yo les aviso»), no hay contacto saliente: es candado sobre el motivo que corresponda (su causa de pérdida si la dio; si no, «P - Pidió no ser contactado.» con proceso o «D - No le interesa.» sin proceso), sin retoma automática; solo una tarea interna al EBDC en esa fecha para revisar si volvió, sin ningún mensaje al cliente. En espera solo cuando el cliente acepta que nosotros lo contactemos después. Pedir otro canal («por WhatsApp no, llámenme») es preferencia de canal (T1), no candado: «Canal preferido» (CA-180) = Llamada y el lead sigue su curso. Pausa con canal permitido («no me escriban por WhatsApp hasta enero; si sale una promoción, llámenme»): En espera (ME-02 o ME-01) con «Pausa pedida por el cliente» = sí y «Canal preferido» = Llamada; la pausa bloquea WhatsApp y las campañas por WhatsApp hasta «Retomar el», y las llamadas de promoción quedan permitidas: una llamada del EBDC por promoción concreta [Alan]. «Yo les aviso cuando esté listo» sin pedir que no le escribamos no es candado ni pausa: sin fecha ni qué esperamos, al vencer su plazo es «P - Dejó de responder.» con los toques normales. Con duda, TK-61. Candado es el rechazo de contacto sin fecha en que acepte que lo busquemos (R136, T1); «no me escriban nunca» con un «quizá en enero» o un «si acaso les aviso» es candado, porque no pide que le escribamos en esa fecha. Si no es claro cuál es, tarea al EBDC antes de cerrar.",
+   "Precedencia cuando el cliente dice varias cosas: causa de pérdida > candado > pausa con fecha > espera. Si junto con la pausa da una causa de pérdida (ya no quiere comprar, compró o se fue fuera, un rechazo de crédito que ya no intentará, la factura cancelada), se cierra con ESA Perdida (preguntas 7 a 12), sin candado, con «Pausa pedida por el cliente» (CA-182) = sí y «Retomar el» (CA-091) = la fecha que pidió: los toques de la base cerrada (RB-77) empiezan después de esa fecha. Ejemplo: «Me rechazaron, ya no lo voy a intentar; no me escriban hasta enero» → «P - Crédito rechazado.» con pausa. La pregunta 14 solo da En espera cuando lo que se espera es el regreso a la compra («en enero me liberan el buró y lo intentamos otra vez» → ME-02).",
+   "Fecha por defecto de una pausa vaga (propuesta pendiente del OK de Alan) [Alan]: «después de las fiestas», «pasando Reyes» o «después de Año Nuevo» → 7 de enero; «cuando pase la cuesta de enero» → 1 de febrero; «a fin de año» → 31 de diciembre, y si se dice después del 15 de diciembre → 7 de enero; «el otro mes» o «el mes que entra» → día 1 del mes siguiente, y si se dice en los últimos 7 días del mes → día 15 del mes siguiente; «la otra semana» → el lunes siguiente; «en la quincena» o «cuando cobre» → el día siguiente a la próxima quincena (16 o 1); «después de Semana Santa» → el lunes después de Pascua. Siempre se corre al siguiente día hábil, y si la fecha ya pasó este año es la del año siguiente. Una pausa sin pista de fecha («por ahora», «ahorita no», «más adelante») no tiene default: TK-61 al EBDC (1 día hábil) para pedir la fecha; mientras, no sale ningún mensaje no crítico (T1). Si el cliente rechaza todo contacto, es candado.",
+   "La pausa pedida se respeta en todas las piezas: RB-77 (toques de la base cerrada), RB-79 (campaña mensual) y RB-80 (envío de la campaña) excluyen a quien tiene «Pausa pedida por el cliente» (CA-182) = sí hasta «Retomar el» (CA-091). Si una pieza le escribe antes por error y contesta «ya no me escriban nunca», es candado: «P - Pidió no ser contactado.» (con proceso), y el envío por error va a la auditoría semanal (R73).",
+   "El candado «No contactar» es una marca, no una base (R136), y manda: con candado no hay En espera ni toques. Se cierra con la causa real que dijo el cliente y se marca el candado (ya compró fuera → MP-04; ya no quiere → MP-02). Si la única causa es que no quiere contacto, aunque diga que quizá compre más adelante: antes del proceso comercial → «D - No le interesa.»; después → «P - Pidió no ser contactado.». Con duda, tarea al EBDC antes de cerrar (T1). Una preferencia de canal o un STOP de promociones no son candado ni cierran el lead (T1).",
+   "«Yo no llené nada» o «no me escriban» del dueño del número → «D - No le interesa.» (+ candado si lo pidió). «D - Datos equivocados.» es solo cuando contesta otra persona (número equivocado).",
+   "Comprar un auto nuevo para un familiar, de regalo o para uso personal es menudeo y sigue el proceso normal; solo una empresa que pide varias unidades es flotilla.",
+   "En espera siempre lleva «En espera de» (qué esperamos) y «Retomar el» (cuándo); sin eso no es En espera (R138, R49) y RB-74 crea la tarea TK-58. La frontera entre ME-02 y ME-01 son 3 meses (R19). En el rescate de una cita, «Todavía no» con fecha → ME-02 o ME-01; sin fecha → sigue ME-04.",
+   "Lo que sigue vivo no se cierra: solicitud en trámite, asistido sin documentación, espera de unidad, autorizado sin factura antes del día 60, un cliente que ya atiende un asesor de piso o que compró en una agencia de Gran Auto (se liga la venta). Son estados del lead abierto (H1), no motivos.",
+   "Solo el robot o el motor escriben «D - Nunca contestó.», «D - Contestó sin pedir un auto.», «D - Sin medio de contacto.», «D - Duplicado unido.», «P - Crédito aprobado vencido.», «P - No asistió y no reagendó.» y «E - En rescate tras faltar a la cita.». La auditoría semanal (R73) revisa si un humano los usa.",
+   "Formato de los nombres: «X - Frase corta.» con prefijo E, P o D, punto final, acentos completos y sin siglas.",
+   "Descartada no cuenta en Gestionables ni en el CRD; Perdida y En espera sí (R100). «D - Duplicado unido.» y «D - Derivado a flotillas.» tampoco cuentan en Totales de Menudeo; la flotilla no cuenta en Menudeo aunque haya llegado a cotizar (NMEX: FLO).",
+   "En el árbol, «(+ candado si lo pidió)» va en todo motivo de Perdida o Descarte donde el cliente pudo pedirlo. No lo llevan: «D - Duplicado unido.» (el candado queda en el lead abierto), «D - Spam.» (no es una persona), «D - Nunca contestó.» y «D - Sin medio de contacto.» (nunca respondió), «D - Contestó sin pedir un auto.» (si lo pidió, es «D - No le interesa.») ni los En espera (con candado no hay En espera).",
+   "En Cierre (E9), una factura cancelada siempre es «P - Factura cancelada.», aunque el cliente diga que ya no quiere el auto.",
+   "Reabrir un lead borra su motivo (R87, R129). Solo reabre una intención positiva (T5); un derivado que vuelve por su mismo asunto se queda derivado (T6).",
+   "Retirar un motivo no es borrarlo: se renombra con «(histórico)» después del prefijo (p. ej. «E - (histórico) Asignado, sin avance.») y va al final si Kommo deja ordenar; así los leads viejos, los reportes y los robots que filtran por su id siguen funcionando. El EBDC verá 45 opciones: 25 vigentes y 20 históricas. Control: RB-74 detecta un cierre nuevo con un motivo «(histórico)», crea TK-57 al EBDC para cambiarlo en 1 día hábil y lo cuenta en la auditoría semanal (R73). La prueba 17 de Test Zone dirá si un motivo nativo o una opción del campo se pueden ocultar o borrar sin perder el histórico."
+  ],
+  "uso_hoy": {
+   "periodo": "leads de OD (14019063) cerrados en 143 del 1-may al 24-nov-2026",
+   "total": 12323,
+   "fuente_principal": "campo «Motivo de cierre» 1893368 (fuente única, C16): 12,322 leads con valor y 1 sin valor",
+   "fuente_nativo": "motivo nativo loss_reason: 12,235 con motivo y 88 sin motivo; los 3 nativos sin opción en el campo («D - Dejó de responder sin definir», «D - Lead de garantías», «D - Ya cuenta con GE») se contaron por nativo y dan 0",
+   "contra_el_plan": "El «uso del plan» del manual §1.1 (9,790 leads) cuenta los leads que ocupan el plan, no los cerrados; los 12,323 de aquí son leads cerrados en el periodo: no son la misma medida",
+   "cuadres": "4,810 / 12,323 = 39.0 %; 1,123 + 1,108 + 300 = 2,531 motivos E por etapa; 8 + 10 + 20 = 38 nativos; 8 + 10 + 7 = 25 motivos"
+  },
+  "dependencias_de_retiros": [
+   {
+    "motivo": "P - No contestó después de 3 intentos.",
+    "dependencia": "La escriben hoy el DP 36827968 (cierre de las 19:30) y el bot 135000 (manual §1.10 #9 y §5.2). Cambiarlos a MD-01 antes de retirarla."
+   },
+   {
+    "motivo": "E - Asistido, sin documentación.",
+    "dependencia": "La usa el archivado a 72 h del Embudo IA (manual §1.10 #8), que se apaga (§5.3). Retirarla después de apagarlo."
+   },
+   {
+    "motivo": "D - Otra region.",
+    "dependencia": "La escribe el disparador 5713 de Auto Insights IA al cerrar en Digital AI › 143 (manual §1.10 #2); se cambia a «00 - Fuera de zona» sin cierre (§5.2). Además, RB-77 (paso «Otra región (histórico)») hace campaña a los leads históricos con MO-33: debe seguir filtrando por el id viejo (opción 1310072, nativo 14358567), por eso no se borra."
+   },
+   {
+    "motivo": "Campañas y robots que filtran por motivos retirados",
+    "dependencia": "RB-77, RB-79 y cualquier segmento que filtre por MO-12, MO-13, MO-32, MO-33 u otro retirado deben leer el id viejo en los leads históricos, o remapearse por id antes del retiro (mapa de este catálogo en BigQuery)."
+   },
+   {
+    "motivo": "Todos los retiros y renombres",
+    "dependencia": "Cualquier reporte o consulta que agrupe por el NOMBRE del motivo (BI, Looker) cambia de etiqueta; agrupar por id (opción y nativo) y usar el mapa de este catálogo. RB-74 lee solo el prefijo E/P/D: los nombres nuevos lo conservan."
+   },
+   {
+    "motivo": "Motivos «(histórico)» en la lista de Kommo",
+    "dependencia": "Quedan visibles (25 vigentes + 20 históricos = 45 opciones). RB-74 alerta cualquier cierre nuevo con un histórico (TK-57, 1 día hábil, auditoría R73). Prueba 17 de Test Zone: en un lead de prueba con un motivo nativo y una opción del campo, ocultar y luego borrar cada uno y revisar si el lead conserva el valor; sin ese resultado no se borra nada."
+   },
+   {
+    "motivo": "«D - Contestó sin pedir un auto.»",
+    "dependencia": "Hoy solo existe como nativo (39882427). Hay que crear la opción en el campo 1893368 antes de prender RB-12: el cierre exige el motivo en el campo (condición doble, C8)."
+   },
+   {
+    "motivo": "Cierre diario de las 22:00 de Difusiones",
+    "dependencia": "Escribe un motivo que no está documentado (no confirmado). Revisarlo antes de retirar cualquier motivo; se apaga (§5.3)."
+   },
+   {
+    "motivo": "Quién escribe hoy los motivos más usados (GET de eventos de una muestra de 30 leads por motivo, cerrados del 1-may al 24-nov-2026)",
+    "dependencia": "«E - Contactado, sin asignar.»: de 30 leads, el campo lo escribió un robot en 0, un usuario Admin en 15 y un usuario no Admin en 15 (7 usuarios distintos); el cierre, cuando coincide en el tiempo con el motivo, fue en Oportunidad digital 20, Digital AI 3, Sicop 1. «E - Cotizado, sin avance.»: de 30 leads, el campo lo escribió un robot en 0, un usuario Admin en 24 y un usuario no Admin en 6 (6 usuarios distintos); el cierre, cuando coincide en el tiempo con el motivo, fue en Oportunidad digital 12, Difusiones 8, Digital AI 3. «E - Asignado, sin avance.»: de 30 leads, el campo lo escribió un robot en 0, un usuario Admin en 12 y un usuario no Admin en 18 (6 usuarios distintos); el cierre, cuando coincide en el tiempo con el motivo, fue en Oportunidad digital 25. «P - No contestó después de 3 intentos.»: de 30 leads, el campo lo escribió un robot en 5, un usuario Admin en 22 y un usuario no Admin en 3 (3 usuarios distintos); el cierre, cuando coincide en el tiempo con el motivo, fue en Oportunidad digital 4, Digital AI 1. «P - Ya atendió APV tradicional.»: de 30 leads, el campo lo escribió un robot en 0, un usuario Admin en 16 y un usuario no Admin en 14 (7 usuarios distintos); el cierre, cuando coincide en el tiempo con el motivo, fue en Oportunidad digital 19, Sicop 1. «D - Le interesa seminuevo.»: de 30 leads, el campo lo escribió un robot en 0, un usuario Admin en 6 y un usuario no Admin en 24 (6 usuarios distintos); el cierre, cuando coincide en el tiempo con el motivo, fue en Oportunidad digital 28. «D - No le interesa.»: de 30 leads, el campo lo escribió un robot en 7, un usuario Admin en 3 y un usuario no Admin en 20 (8 usuarios distintos); el cierre, cuando coincide en el tiempo con el motivo, fue en Oportunidad digital 18, Sicop 1. Ninguno lo escribe solo un robot: los motivos E por etapa y «P - No contestó después de 3 intentos.» los ponen sobre todo usuarios Admin (cierres en bloque y el embudo Difusiones), así que retirarlos exige cambiar esa práctica, no solo un bot."
+   },
+   {
+    "motivo": "«D - No le interesa.» (se conserva)",
+    "dependencia": "Un robot no identificado la escribe en 7 de 30 leads de la muestra; revisar cuál antes del cambio, porque antes del proceso comercial puede ser «D - Contestó sin pedir un auto.»."
+   }
+  ],
+  "dudas_para_alan": [
+   {
+    "duda": "¿Separar «se fue con otra marca» de «se fue con otra Nissan fuera del grupo»?",
+    "default": "Un solo motivo, «P - Compró o se fue fuera del grupo.», con la marca en «Motivo_Cierre»."
+   },
+   {
+    "duda": "«P - Pidió no ser contactado.» con proceso: ¿se cierra, o el lead sigue abierto con la APV y sin el BDC («lo veo directo con la agencia»)?",
+    "default": "Se cierra con candado; si compra con la agencia, la conciliación liga la venta (R140)."
+   },
+   {
+    "duda": "«D - Duplicado unido.» y «D - Derivado a flotillas.» viven en Descartada porque no cuentan; ¿un subestatus propio «No cuenta»?",
+    "default": "Descartada con subestatus «No cuenta» para el duplicado; flotilla en Descartada, como confirmó Alan en el Hueco C-3."
+   },
+   {
+    "duda": "Histórico: 4,810 cierres con «P - No contestó después de 3 intentos.» (39.0 % de 12,323).",
+    "default": "Remapeo por la última etapa antes del cierre y el campo Auto (regla en «Retirados»)."
+   },
+   {
+    "duda": "Uso sospechoso hoy: 1,827 «D - No le interesa.» y 2,531 motivos E por etapa.",
+    "default": "Auditoría de una muestra antes de remapear; no se tocan los leads históricos en Kommo."
+   },
+   {
+    "duda": "Retirar «P - Ya atendió APV tradicional.» (200 usos): ¿siempre se puede ligar al asesor de piso?",
+    "default": "Sí: se registra como walk-in con esa APV y no se cierra."
+   },
+   {
+    "duda": "¿Cómo se retira en Kommo sin perder el histórico? Borrar una opción de lista puede vaciar el campo en los leads viejos (no confirmado).",
+    "default": "No borrar: renombrar «X - (histórico) …», cambiar las piezas que la escriben, guardar el mapa id → nuevo en BigQuery y probar el borrado en Test Zone."
+   }
+  ]
+ },
+ "motivos": [
+  {
+   "id": "MD-01",
+   "base": "Descartada",
+   "nombre": "D - Nunca contestó.",
+   "definicion": "Nunca respondió después de nuestro primer mensaje o llamada: ni la llamada de arranque ni los 3 intentos del robot (R141), o, sin teléfono, ninguno de los mensajes del EBDC por su canal (H17). El mensaje con el que entró, o el texto predeterminado de un anuncio de clic a WhatsApp o de un formulario, no cuenta como respuesta.",
+   "cuando_aplica": "Solo la escribe el motor: con el veredicto del C1b (llamada registrada posterior a la reapertura, si la hubo, + 3 intentos en menos de 3 días hábiles + 12 h sin respuesta) o, en un chat social sin teléfono, a los 3 días hábiles sin respuesta. Nunca a mano.",
+   "etapas_desde": [
+    "E1",
+    "E2"
+   ],
+   "quien": "Robot",
+   "evidencia_minima": "Nota call_out de la llamada de arranque; 3 notas «[C1B-In] enviado»; «Descarte robot» = «Listo: nunca contestó».",
+   "no_confundir_con": [
+    {
+     "id": "MD-02",
+     "diferencia": "En MD-02 el cliente sí escribió o habló; aquí nunca."
+    },
+    {
+     "id": "MD-03",
+     "diferencia": "MD-03 es cuando no hay canal (sin WhatsApp y segunda llamada fallida); aquí los mensajes sí se entregaron."
+    },
+    {
+     "id": "MD-05",
+     "diferencia": "Una prueba interna o un bot es MD-05 aunque nunca conteste."
+    }
+   ],
+   "que_pasa_despues": "Base descartada con campaña desde el mes siguiente, cada 30 días (RB-77, R139). Si escribe, se reabre con reloj y llamada nuevos (RB-02).",
+   "cuenta_crd": "no",
+   "candado_posible": true,
+   "kommo": {
+    "accion": "conservar",
+    "nativo_id": 39837955,
+    "campo_enum_id": 1314318,
+    "nombre_actual": "D - Nunca contestó.",
+    "nativo_accion": "conservar",
+    "campo_accion": "conservar",
+    "uso_campo_may_nov_2026": 0,
+    "uso_nativo_may_nov_2026": 0
+   },
+   "refs_cj": [
+    "N-E1-22",
+    "N-E1-25",
+    "N-E1-27",
+    "RB-07",
+    "RB-11",
+    "RB-77"
+   ]
+  },
+  {
+   "id": "MD-02",
+   "base": "Descartada",
+   "nombre": "D - Contestó sin pedir un auto.",
+   "definicion": "Respondió después de nuestro primer mensaje (saludo, sticker, menú o «quiero info») pero nunca mostró un interés de compra concreto (no preguntó por un auto, un precio o condiciones, no dijo que le interesa un modelo, no dio datos de su compra ni aceptó cotización o cita) y se calló (R119). Un texto predeterminado de anuncio (aunque cambie la forma) y la opción de modelo elegida en un formulario son dato de interés. Un lead con interés de compra en la llamada o con datos de compra capturados nunca es MD-02.",
+   "cuando_aplica": "Al vencer 3 días hábiles desde que quedó Contactado, con la llamada obligatoria registrada (o chat social sin teléfono, H17). Lo cierra el motor a las 19:30.",
+   "etapas_desde": [
+    "E1",
+    "E2"
+   ],
+   "quien": "Motor",
+   "evidencia_minima": "Mensajes del cliente sin interés de compra concreto; «Proceso comercial iniciado» y «Lead Gestionable» distintos de Sí; llamada obligatoria posterior a la reapertura y, si hubo conversación, «Interés de compra en la llamada» = No.",
+   "no_confundir_con": [
+    {
+     "id": "MD-01",
+     "diferencia": "Aquí el cliente sí escribió al menos una vez."
+    },
+    {
+     "id": "MD-07",
+     "diferencia": "En MD-07 el cliente dice que no le interesa; aquí solo se calla."
+    },
+    {
+     "id": "MP-01",
+     "diferencia": "MP-01 ya preguntó por un auto (proceso comercial); aquí no."
+    }
+   ],
+   "que_pasa_despues": "Base descartada con campaña cada 30 días (RB-77). Si escribe, se reabre.",
+   "cuenta_crd": "no",
+   "candado_posible": true,
+   "kommo": {
+    "accion": "renombrar",
+    "nativo_id": 39882427,
+    "campo_enum_id": null,
+    "nombre_actual": "D - Dejó de responder sin definir",
+    "nativo_accion": "renombrar el nativo 39882427 a «D - Contestó sin pedir un auto.»",
+    "campo_accion": "crear la opción en el campo 1893368 (hoy no existe; sin ella RB-12 no puede cerrar)",
+    "uso_campo_may_nov_2026": null,
+    "uso_nativo_may_nov_2026": 0
+   },
+   "refs_cj": [
+    "N-E2-11",
+    "N-E2-17",
+    "RB-28",
+    "RB-12"
+   ]
+  },
+  {
+   "id": "MD-03",
+   "base": "Descartada",
+   "nombre": "D - Sin medio de contacto.",
+   "definicion": "No hay forma de comunicarse: el número no tiene WhatsApp (131026 o dos fallos de plantillas utility) y no contesta la segunda llamada (R130).",
+   "cuando_aplica": "Solo antes del proceso comercial y sin ninguna conversación. Con proceso comercial, un número sin WhatsApp no se descarta: sigue por llamada o correo.",
+   "etapas_desde": [
+    "E1",
+    "E2"
+   ],
+   "quien": "Motor",
+   "evidencia_minima": "«Sin WhatsApp confirmado» = sí; segunda llamada registrada en otra franja; «Descarte robot» = «Listo: sin WhatsApp».",
+   "no_confundir_con": [
+    {
+     "id": "MD-01",
+     "diferencia": "En MD-01 los mensajes sí se entregaron."
+    },
+    {
+     "id": "MD-04",
+     "diferencia": "En MD-04 sí contesta alguien, pero no es la persona del lead."
+    }
+   ],
+   "que_pasa_despues": "Sin toques automáticos (no hay canal) [Alan #29]. Si escribe o llama, se reabre.",
+   "cuenta_crd": "no",
+   "candado_posible": true,
+   "kommo": {
+    "accion": "conservar",
+    "nativo_id": 14358563,
+    "campo_enum_id": 1310076,
+    "nombre_actual": "D - Sin medio de contacto.",
+    "nativo_accion": "conservar",
+    "campo_accion": "conservar",
+    "uso_campo_may_nov_2026": 169,
+    "uso_nativo_may_nov_2026": 170
+   },
+   "refs_cj": [
+    "N-E1-21",
+    "N-E1-26",
+    "RB-07",
+    "RB-12"
+   ]
+  },
+  {
+   "id": "MD-04",
+   "base": "Descartada",
+   "nombre": "D - Datos equivocados.",
+   "definicion": "Contesta otra persona que no es la del lead: número equivocado o el dato es de alguien más.",
+   "cuando_aplica": "Antes del proceso comercial. Si contesta el dueño del número y dice «yo no llené nada» o «no me escriban», no es MD-04: es MD-07 (+ candado si lo pidió).",
+   "etapas_desde": [
+    "E1",
+    "E2"
+   ],
+   "quien": "EBDC",
+   "evidencia_minima": "Nota del EBDC: quien contestó dice que no es la persona del lead (sin datos personales en el motivo).",
+   "no_confundir_con": [
+    {
+     "id": "MD-07",
+     "diferencia": "MD-07 es el dueño del número que no quiere contacto («yo no llené nada»); MD-04 es otra persona."
+    },
+    {
+     "id": "MD-05",
+     "diferencia": "En MD-05 no hay una persona buscando contacto (bot, publicidad, prueba)."
+    }
+   ],
+   "que_pasa_despues": "Sin toques. Si la persona correcta pide informes después, entra como lead nuevo.",
+   "cuenta_crd": "no",
+   "candado_posible": true,
+   "kommo": {
+    "accion": "conservar",
+    "nativo_id": 14858535,
+    "campo_enum_id": 1310064,
+    "nombre_actual": "D - Datos equivocados.",
+    "nativo_accion": "conservar",
+    "campo_accion": "conservar",
+    "uso_campo_may_nov_2026": 49,
+    "uso_nativo_may_nov_2026": 49
+   },
+   "refs_cj": [
+    "N-E1-13",
+    "N-E2-18"
+   ]
+  },
+  {
+   "id": "MD-05",
+   "base": "Descartada",
+   "nombre": "D - Spam.",
+   "definicion": "No viene de una persona buscando contacto: prueba interna, bot, publicidad, mensajes sin sentido o bromas.",
+   "cuando_aplica": "En cualquier momento antes del proceso comercial, aunque nunca haya habido conversación (una prueba interna se sabe sin hablar).",
+   "etapas_desde": [
+    "E1",
+    "E2"
+   ],
+   "quien": "EBDC",
+   "evidencia_minima": "El texto del mensaje o la nota de que es una prueba.",
+   "no_confundir_con": [
+    {
+     "id": "MD-04",
+     "diferencia": "En MD-04 sí hay una persona real, pero no es la del lead."
+    },
+    {
+     "id": "MD-06",
+     "diferencia": "En MD-06 la persona es real y pide algo de otra área."
+    },
+    {
+     "id": "MD-01",
+     "diferencia": "MD-01 es una persona que no contestó; MD-05 no es una persona buscando contacto."
+    }
+   ],
+   "que_pasa_despues": "Sin toques.",
+   "cuenta_crd": "no",
+   "candado_posible": false,
+   "kommo": {
+    "accion": "conservar",
+    "nativo_id": 13835763,
+    "campo_enum_id": 1310078,
+    "nombre_actual": "D - Spam.",
+    "nativo_accion": "conservar",
+    "campo_accion": "conservar",
+    "uso_campo_may_nov_2026": 180,
+    "uso_nativo_may_nov_2026": 193
+   },
+   "refs_cj": [
+    "N-E1-13",
+    "N-E2-18"
+   ]
+  },
+  {
+   "id": "MD-06",
+   "base": "Descartada",
+   "nombre": "D - Otra área de la empresa.",
+   "definicion": "Persona real que busca algo del grupo que no es un auto nuevo: servicio, refacciones, garantía o garantía extendida, quejas, felicitaciones, empleo o proveedores.",
+   "cuando_aplica": "Antes del proceso comercial. Si ya tiene un proceso de auto nuevo abierto, no se cierra: solo se avisa al área y el lead sigue (T4).",
+   "etapas_desde": [
+    "E1",
+    "E2"
+   ],
+   "quien": "Auto Insights IA",
+   "evidencia_minima": "El mensaje del cliente y la tarea de aviso al área (TK-25).",
+   "no_confundir_con": [
+    {
+     "id": "MD-09",
+     "diferencia": "MD-09 es la venta a una empresa (flotilla); MD-06 es posventa y atención."
+    },
+    {
+     "id": "ME-03",
+     "diferencia": "Seminuevos no es «otra área»: va a En espera (R124)."
+    },
+    {
+     "id": "MP-01",
+     "diferencia": "Comprar un auto nuevo para un familiar o de regalo NO es otra área: es menudeo y sigue el proceso normal."
+    }
+   ],
+   "que_pasa_despues": "Aviso al área (TK-25). Sin toques de autos (R16). Si vuelve por un auto nuevo, se reabre en el BDC (T6).",
+   "cuenta_crd": "no",
+   "candado_posible": true,
+   "kommo": {
+    "accion": "conservar",
+    "nativo_id": 13835767,
+    "campo_enum_id": 1310070,
+    "nombre_actual": "D - Otra área de la empresa.",
+    "nativo_accion": "conservar",
+    "campo_accion": "conservar",
+    "uso_campo_may_nov_2026": 382,
+    "uso_nativo_may_nov_2026": 386
+   },
+   "refs_cj": [
+    "N-E2-15",
+    "RB-18",
+    "RB-37"
+   ]
+  },
+  {
+   "id": "MD-07",
+   "base": "Descartada",
+   "nombre": "D - No le interesa.",
+   "definicion": "Es la persona del lead (o el dueño del número) y, antes de mostrar un interés de compra, dice que no le interesa: no busca auto, solo veía, prefiere un distribuidor de otra ciudad, «yo no llené nada» o «no me escriban».",
+   "cuando_aplica": "Antes del proceso comercial (Lead Gestionable distinto de Sí). Si pidió no ser contactado, se marca además el candado (R136).",
+   "etapas_desde": [
+    "E1",
+    "E2"
+   ],
+   "quien": "EBDC",
+   "evidencia_minima": "La frase del cliente en el chat o la nota de la llamada.",
+   "no_confundir_con": [
+    {
+     "id": "MP-02",
+     "diferencia": "MP-02 es cuando ya había preguntado por un auto y desiste; MD-07 es antes."
+    },
+    {
+     "id": "MD-04",
+     "diferencia": "Si contesta otra persona (número equivocado), es MD-04."
+    },
+    {
+     "id": "MD-02",
+     "diferencia": "MD-02 se calla; MD-07 lo dice."
+    },
+    {
+     "id": "MD-08",
+     "diferencia": "Si ya compró un auto, es MD-08."
+    }
+   ],
+   "que_pasa_despues": "Toque cada 90 días (RB-77, R139); con candado, nada. Si escribe con interés, se reabre.",
+   "cuenta_crd": "no",
+   "candado_posible": true,
+   "kommo": {
+    "accion": "conservar",
+    "nativo_id": 13835759,
+    "campo_enum_id": 1310068,
+    "nombre_actual": "D - No le interesa.",
+    "nativo_accion": "conservar",
+    "campo_accion": "conservar",
+    "uso_campo_may_nov_2026": 1827,
+    "uso_nativo_may_nov_2026": 1883
+   },
+   "refs_cj": [
+    "N-E2-09",
+    "N-E2-16",
+    "N-E2-18",
+    "N-E1-11",
+    "RB-31"
+   ]
+  },
+  {
+   "id": "MD-08",
+   "base": "Descartada",
+   "nombre": "D - Ya compró auto.",
+   "definicion": "Antes de iniciar el proceso comercial dice que ya compró un auto (de cualquier marca, incluso Nissan).",
+   "cuando_aplica": "Antes del proceso comercial. Si solo dice «ya compré», antes de cerrar se le pregunta dónde o se cruza con Seekop y facturación (RB-44) en 1 día hábil; si compró en una agencia de Gran Auto, no se descarta: se liga la venta (R140, N-E9-04).",
+   "etapas_desde": [
+    "E1",
+    "E2"
+   ],
+   "quien": "EBDC",
+   "evidencia_minima": "La frase del cliente; la marca va en «Motivo_Cierre» (texto, 1889881).",
+   "no_confundir_con": [
+    {
+     "id": "MP-04",
+     "diferencia": "MP-04 es cuando ya había proceso comercial; antes del proceso, cualquier compra (marca, particular o seminuevo) es MD-08."
+    },
+    {
+     "id": "MD-07",
+     "diferencia": "MD-07 no le interesa; MD-08 ya compró."
+    }
+   ],
+   "que_pasa_despues": "Sin toques de compra. Si después la conciliación (RB-44, N-E9-04) encuentra la venta en una agencia de Gran Auto, el coordinador reabre con «Anular movimiento» (C10), se liga la venta y el MD-08 se anula. Si ya cerró el mes Nissan, la venta cuenta en el mes de su RCN y el reporte cerrado se corrige en la versión 2 (C13).",
+   "cuenta_crd": "no",
+   "candado_posible": true,
+   "kommo": {
+    "accion": "renombrar",
+    "nativo_id": 32403596,
+    "campo_enum_id": 1310080,
+    "nombre_actual": "D - Ya compró en la marca.",
+    "nativo_accion": "renombrar a «D - Ya compró auto.»",
+    "campo_accion": "renombrar a «D - Ya compró auto.»",
+    "uso_campo_may_nov_2026": 29,
+    "uso_nativo_may_nov_2026": 35
+   },
+   "refs_cj": [
+    "N-E2-18",
+    "N-E9-04"
+   ]
+  },
+  {
+   "id": "MD-09",
+   "base": "Descartada",
+   "nombre": "D - Derivado a flotillas.",
+   "definicion": "Una empresa pide varias unidades: la atiende la gerencia de flotillas; no es venta de menudeo.",
+   "cuando_aplica": "En cualquier etapa: si al principio, o después de preguntar un precio, resulta que es una empresa, el lead se deriva y no cuenta en Menudeo aunque hubo proceso (excepción a la regla 1, NMEX: FLO; confirmado por Alan en el Hueco C-3). Si el cliente además tiene un proceso de menudeo propio, la flotilla va en un lead nuevo aparte (T4). Una persona que compra para un familiar no es flotilla.",
+   "etapas_desde": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8"
+   ],
+   "quien": "Auto Insights IA",
+   "evidencia_minima": "Tipo de cliente = Flotilla / corporativo y la tarea a la gerencia (TK-74).",
+   "no_confundir_con": [
+    {
+     "id": "MD-06",
+     "diferencia": "MD-06 es posventa o atención; MD-09 es venta a empresas."
+    }
+   ],
+   "que_pasa_despues": "Lo trabaja la gerencia de flotillas; sin toques del BDC. Si la empresa vuelve por la flotilla, va a flotillas (T6); si la persona pide un auto para sí, lead nuevo de menudeo.",
+   "cuenta_crd": "no",
+   "candado_posible": true,
+   "kommo": {
+    "accion": "crear",
+    "nativo_id": null,
+    "campo_enum_id": null,
+    "nombre_actual": null,
+    "nativo_accion": "crear",
+    "campo_accion": "crear la opción",
+    "uso_campo_may_nov_2026": null,
+    "uso_nativo_may_nov_2026": null
+   },
+   "refs_cj": [
+    "N-E2-26",
+    "N-E2-27",
+    "RB-97",
+    "RB-98"
+   ]
+  },
+  {
+   "id": "MD-10",
+   "base": "Descartada",
+   "nombre": "D - Duplicado unido.",
+   "definicion": "El lead nuevo se unió a un lead abierto del mismo teléfono; no es un cliente nuevo (R112).",
+   "cuando_aplica": "Al entrar, cuando el motor encuentra un lead abierto del mismo teléfono. Nunca a mano.",
+   "etapas_desde": [
+    "E1"
+   ],
+   "quien": "Motor",
+   "evidencia_minima": "«Revisión duplicado» = Unido y «Lead unido a» con el id del lead abierto.",
+   "no_confundir_con": [
+    {
+     "id": "MD-04",
+     "diferencia": "En MD-04 el dato no es del cliente; aquí sí lo es y ya tenía un lead abierto."
+    }
+   ],
+   "que_pasa_despues": "Subestatus «No cuenta»: no suma en Totales ni recibe toques. El cliente sigue en su lead abierto.",
+   "cuenta_crd": "no",
+   "candado_posible": false,
+   "kommo": {
+    "accion": "crear",
+    "nativo_id": null,
+    "campo_enum_id": null,
+    "nombre_actual": null,
+    "nativo_accion": "crear",
+    "campo_accion": "crear la opción",
+    "uso_campo_may_nov_2026": null,
+    "uso_nativo_may_nov_2026": null
+   },
+   "refs_cj": [
+    "N-E1-10",
+    "N-E1-24",
+    "RB-02"
+   ]
+  },
+  {
+   "id": "MP-01",
+   "base": "Perdida",
+   "nombre": "P - Dejó de responder.",
+   "definicion": "Ya había preguntado por un auto y dejó de contestar sin decir qué espera (R138).",
+   "cuando_aplica": "Con proceso comercial, al vencer el plazo de su etapa (R91) sin respuesta. Si sabemos qué espera, no es Perdida: es En espera.",
+   "etapas_desde": [
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8"
+   ],
+   "quien": "EBDC",
+   "evidencia_minima": "Plazo de etapa vencido y los intentos registrados (llamadas o mensajes) sin respuesta.",
+   "no_confundir_con": [
+    {
+     "id": "MD-02",
+     "diferencia": "MD-02 nunca preguntó por un auto."
+    },
+    {
+     "id": "ME-02",
+     "diferencia": "En ME-02 sabemos qué espera; aquí no."
+    },
+    {
+     "id": "MP-02",
+     "diferencia": "En MP-02 el cliente dice que ya no quiere; aquí se calla."
+    }
+   ],
+   "que_pasa_despues": "Campaña mensual (RB-77). Si escribe con interés, se reabre como Reactivado.",
+   "cuenta_crd": "sí",
+   "candado_posible": true,
+   "kommo": {
+    "accion": "renombrar",
+    "nativo_id": 31366552,
+    "campo_enum_id": 1310048,
+    "nombre_actual": "P - Dejo de responder.",
+    "nativo_accion": "renombrar a «P - Dejó de responder.»",
+    "campo_accion": "renombrar a «P - Dejó de responder.»",
+    "uso_campo_may_nov_2026": 15,
+    "uso_nativo_may_nov_2026": 13
+   },
+   "refs_cj": [
+    "N-E3-04",
+    "N-E3-06",
+    "N-E4-10",
+    "N-E5-25",
+    "N-E5-30",
+    "N-E6-05",
+    "N-E6-07"
+   ]
+  },
+  {
+   "id": "MP-02",
+   "base": "Perdida",
+   "nombre": "P - Desistió de la compra.",
+   "definicion": "Ya había proceso y el cliente dice que ya no quiere comprar: cambió de planes, ya no lo necesita, o ya no quiere seguir esperando la unidad y se queda sin auto nuevo.",
+   "cuando_aplica": "Con proceso comercial, cuando el cliente lo dice. Si solo pide no ser contactado sin dar otra causa, es MP-11; si se va con otro distribuidor, es MP-04.",
+   "etapas_desde": [
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8"
+   ],
+   "quien": "EBDC",
+   "evidencia_minima": "La frase del cliente en el chat o la nota de la llamada.",
+   "no_confundir_con": [
+    {
+     "id": "MP-03",
+     "diferencia": "En MP-03 sí quiere un auto, pero rechaza nuestro precio o condiciones."
+    },
+    {
+     "id": "MP-04",
+     "diferencia": "Si compró o decidió comprar fuera de Gran Auto (otra marca, otra Nissan, un particular o un seminuevo), es MP-04."
+    },
+    {
+     "id": "MP-09",
+     "diferencia": "Con la factura ya emitida y cancelada, es MP-09 aunque diga que ya no quiere el auto."
+    },
+    {
+     "id": "MP-11",
+     "diferencia": "Si solo pide no ser contactado y no dice que desiste, es MP-11."
+    },
+    {
+     "id": "MD-07",
+     "diferencia": "MD-07 es antes del proceso comercial."
+    }
+   ],
+   "que_pasa_despues": "Campaña mensual (RB-77); con candado, nada.",
+   "cuenta_crd": "sí",
+   "candado_posible": true,
+   "kommo": {
+    "accion": "renombrar",
+    "nativo_id": 37757387,
+    "campo_enum_id": 1312792,
+    "nombre_actual": "P - No le interesa continuar",
+    "nativo_accion": "renombrar a «P - Desistió de la compra.»",
+    "campo_accion": "renombrar a «P - Desistió de la compra.»",
+    "uso_campo_may_nov_2026": 321,
+    "uso_nativo_may_nov_2026": 320
+   },
+   "refs_cj": [
+    "N-E4-10",
+    "N-E5-30",
+    "N-E6-07",
+    "N-E7-06",
+    "N-E8-07",
+    "RB-76"
+   ]
+  },
+  {
+   "id": "MP-03",
+   "base": "Perdida",
+   "nombre": "P - No aceptó la oferta.",
+   "definicion": "Sigue queriendo un auto, pero rechaza nuestra oferta: precio, versión, condiciones de pago o avalúo de su auto. Todavía no decide irse con otro distribuidor.",
+   "cuando_aplica": "Después de cotizar (Cotizado) o de visitar la agencia. Una espera larga de la unidad no es MP-03: es MP-02 (o MP-04 si se va con otro).",
+   "etapas_desde": [
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8"
+   ],
+   "quien": "EBDC",
+   "evidencia_minima": "Cotización enviada y la objeción del cliente en nota o «Motivo_Cierre».",
+   "no_confundir_con": [
+    {
+     "id": "MP-02",
+     "diferencia": "En MP-02 ya no quiere comprar."
+    },
+    {
+     "id": "MP-04",
+     "diferencia": "Si ya decidió comprar con otro distribuidor, es MP-04."
+    }
+   ],
+   "que_pasa_despues": "Campaña mensual (RB-77) con la oferta del mes.",
+   "cuenta_crd": "sí",
+   "candado_posible": true,
+   "kommo": {
+    "accion": "renombrar",
+    "nativo_id": 16048539,
+    "campo_enum_id": 1310042,
+    "nombre_actual": "P - No acepto oferta/propuesta.",
+    "nativo_accion": "renombrar a «P - No aceptó la oferta.»",
+    "campo_accion": "renombrar a «P - No aceptó la oferta.»",
+    "uso_campo_may_nov_2026": 6,
+    "uso_nativo_may_nov_2026": 6
+   },
+   "refs_cj": [
+    "N-E4-10",
+    "N-E5-30",
+    "N-E6-07",
+    "N-E8-07"
+   ]
+  },
+  {
+   "id": "MP-04",
+   "base": "Perdida",
+   "nombre": "P - Compró o se fue fuera del grupo.",
+   "definicion": "Ya había proceso y compró, o decidió comprar, fuera de Gran Auto: otra marca, otra agencia Nissan, un particular o un lote de seminuevos.",
+   "cuando_aplica": "Con proceso comercial, compre o no todavía. Si solo dice «ya compré», antes de cerrar se le pregunta dónde o se cruza con Seekop y facturación (RB-44) en 1 día hábil. Si compró en una agencia de Gran Auto (nuevo o seminuevo del grupo), no es Perdida: se liga la venta (R44, N-E9-03) o se deriva a seminuevos (ME-03).",
+   "etapas_desde": [
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8"
+   ],
+   "quien": "EBDC",
+   "evidencia_minima": "Lo que dijo el cliente; la marca o el distribuidor van en «Motivo_Cierre».",
+   "no_confundir_con": [
+    {
+     "id": "MD-08",
+     "diferencia": "MD-08 es antes del proceso comercial."
+    },
+    {
+     "id": "MP-03",
+     "diferencia": "En MP-03 rechaza la oferta pero no ha decidido irse."
+    },
+    {
+     "id": "MP-02",
+     "diferencia": "En MP-02 ya no quiere comprar con nadie."
+    },
+    {
+     "id": "ME-03",
+     "diferencia": "Si quiere el seminuevo de nuestro lote, es ME-03; un seminuevo de otro lado es MP-04."
+    }
+   ],
+   "que_pasa_despues": "Toque a los 3 meses y luego campaña (RB-77). Si después del cierre la conciliación (RB-44, N-E9-04) encuentra la venta en una agencia de Gran Auto, el coordinador reabre con «Anular movimiento» (C10), se liga la venta y el MP-04 se anula: no queda como Perdida en el BI. Si ya cerró el mes Nissan, la venta cuenta en el mes de su RCN y el reporte cerrado se corrige en la versión 2 (C13).",
+   "cuenta_crd": "sí",
+   "candado_posible": true,
+   "kommo": {
+    "accion": "renombrar",
+    "nativo_id": 13835755,
+    "campo_enum_id": 1310036,
+    "nombre_actual": "P - Compró en otra marca.",
+    "nativo_accion": "renombrar a «P - Compró o se fue fuera del grupo.»",
+    "campo_accion": "renombrar a «P - Compró o se fue fuera del grupo.»",
+    "uso_campo_may_nov_2026": 114,
+    "uso_nativo_may_nov_2026": 122
+   },
+   "refs_cj": [
+    "N-E4-10",
+    "N-E5-30",
+    "N-E6-07",
+    "N-E8-07"
+   ]
+  },
+  {
+   "id": "MP-05",
+   "base": "Perdida",
+   "nombre": "P - Crédito rechazado.",
+   "definicion": "La financiera rechazó la solicitud y no hubo alternativa (otra financiera, aval o más enganche) que el cliente aceptara (R39).",
+   "cuando_aplica": "Solo en Solicitud, después del seguimiento de 48 h del rechazo. La causa (buró, políticas, scoring) se mide con «Sol n · Resultado».",
+   "etapas_desde": [
+    "E7"
+   ],
+   "quien": "APV vía EBDC",
+   "evidencia_minima": "«Sol n · Resultado» = Rechazada (buró o políticas / scoring) y «Alternativa de crédito ofrecida».",
+   "no_confundir_con": [
+    {
+     "id": "MP-06",
+     "diferencia": "En MP-06 no se pudo ingresar o completar la solicitud; aquí la financiera la rechazó."
+    },
+    {
+     "id": "MP-07",
+     "diferencia": "En MP-07 falta enganche; aquí la financiera dijo no."
+    }
+   ],
+   "que_pasa_despues": "Toques a los 3 y 6 meses y luego cada 6 meses con la plantilla de buró (RB-77, R39). Si además pidió una pausa («no me escriban hasta enero»), es este motivo con «Pausa pedida por el cliente» (CA-182) = sí y el primer toque sale después de «Retomar el».",
+   "cuenta_crd": "sí",
+   "candado_posible": true,
+   "kommo": {
+    "accion": "renombrar",
+    "nativo_id": 13835735,
+    "campo_enum_id": 1310050,
+    "nombre_actual": "P - Rechazado Buró.",
+    "nativo_accion": "renombrar a «P - Crédito rechazado.»",
+    "campo_accion": "renombrar a «P - Crédito rechazado.»",
+    "uso_campo_may_nov_2026": 23,
+    "uso_nativo_may_nov_2026": 25
+   },
+   "refs_cj": [
+    "N-E7-04",
+    "N-E7-06"
+   ]
+  },
+  {
+   "id": "MP-06",
+   "base": "Perdida",
+   "nombre": "P - No cumple requisitos de crédito.",
+   "definicion": "No se puede ingresar o completar la solicitud: no comprueba ingresos, le faltan documentos, antigüedad laboral, edad, o no consigue el aval que pide una autorización condicionada.",
+   "cuando_aplica": "Desde que hay proceso comercial hasta Solicitud.",
+   "etapas_desde": [
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7"
+   ],
+   "quien": "APV vía EBDC",
+   "evidencia_minima": "El requisito que falta, en «Motivo_Cierre».",
+   "no_confundir_con": [
+    {
+     "id": "MP-05",
+     "diferencia": "En MP-05 la solicitud sí se ingresó y la financiera la rechazó."
+    },
+    {
+     "id": "MP-07",
+     "diferencia": "Si lo único que falta es el enganche, es MP-07."
+    }
+   ],
+   "que_pasa_despues": "Toque a los 3 meses (RB-77).",
+   "cuenta_crd": "sí",
+   "candado_posible": true,
+   "kommo": {
+    "accion": "renombrar",
+    "nativo_id": 14358571,
+    "campo_enum_id": 1310046,
+    "nombre_actual": "P - No cumple con requisitos.",
+    "nativo_accion": "renombrar a «P - No cumple requisitos de crédito.»",
+    "campo_accion": "renombrar a «P - No cumple requisitos de crédito.»",
+    "uso_campo_may_nov_2026": 22,
+    "uso_nativo_may_nov_2026": 26
+   },
+   "refs_cj": [
+    "N-E6-07",
+    "N-E7-03",
+    "N-E7-06"
+   ]
+  },
+  {
+   "id": "MP-07",
+   "base": "Perdida",
+   "nombre": "P - Enganche insuficiente.",
+   "definicion": "Quiere el auto y califica, pero no junta el enganche y no sabe cuándo lo tendrá.",
+   "cuando_aplica": "Desde que hay proceso comercial hasta una autorización condicionada. Si sabe cuándo lo tendrá, no es Perdida: es En espera (ME-02 o ME-01).",
+   "etapas_desde": [
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7"
+   ],
+   "quien": "APV vía EBDC",
+   "evidencia_minima": "Enganche requerido contra el que tiene, en nota.",
+   "no_confundir_con": [
+    {
+     "id": "MP-06",
+     "diferencia": "MP-06 es otro requisito (ingresos, documentos, aval)."
+    },
+    {
+     "id": "ME-02",
+     "diferencia": "Con fecha para juntar el enganche, es En espera."
+    }
+   ],
+   "que_pasa_despues": "Toque a los 3 meses (RB-77).",
+   "cuenta_crd": "sí",
+   "candado_posible": true,
+   "kommo": {
+    "accion": "conservar",
+    "nativo_id": 13835751,
+    "campo_enum_id": 1310038,
+    "nombre_actual": "P - Enganche insuficiente.",
+    "nativo_accion": "conservar",
+    "campo_accion": "conservar",
+    "uso_campo_may_nov_2026": 28,
+    "uso_nativo_may_nov_2026": 29
+   },
+   "refs_cj": [
+    "N-E6-07",
+    "N-E7-03",
+    "N-E7-06"
+   ]
+  },
+  {
+   "id": "MP-08",
+   "base": "Perdida",
+   "nombre": "P - Crédito aprobado vencido.",
+   "definicion": "El crédito se aprobó y no se facturó en 60 días naturales (autorizada no formalizada).",
+   "cuando_aplica": "Solo en Autorizado de crédito, sin factura ni espera de unidad, el día 60 desde la autorización. Lo cierra el motor.",
+   "etapas_desde": [
+    "E8"
+   ],
+   "quien": "Motor",
+   "evidencia_minima": "«Fecha autorización» de un crédito + 60 días, sin «Fecha factura» y «Espera unidad» distinto de sí.",
+   "no_confundir_con": [
+    {
+     "id": "MP-02",
+     "diferencia": "Si el cliente dice que desiste antes del día 60, es MP-02."
+    }
+   ],
+   "que_pasa_despues": "Tarea al coordinador para revisar el rescate (TK-51) y campaña mensual (RB-77).",
+   "cuenta_crd": "sí",
+   "candado_posible": true,
+   "kommo": {
+    "accion": "crear",
+    "nativo_id": null,
+    "campo_enum_id": null,
+    "nombre_actual": null,
+    "nativo_accion": "crear",
+    "campo_accion": "crear la opción",
+    "uso_campo_may_nov_2026": null,
+    "uso_nativo_may_nov_2026": null
+   },
+   "refs_cj": [
+    "N-E8-03",
+    "N-E8-07",
+    "RB-68"
+   ]
+  },
+  {
+   "id": "MP-09",
+   "base": "Perdida",
+   "nombre": "P - Factura cancelada.",
+   "definicion": "Se canceló la factura y el cliente ya no siguió con la compra.",
+   "cuando_aplica": "Solo en Cierre, después de que el coordinador regresa el lead (R50) y no se refactura.",
+   "etapas_desde": [
+    "E9"
+   ],
+   "quien": "EBDC",
+   "evidencia_minima": "Nota del coordinador con la cancelación.",
+   "no_confundir_con": [
+    {
+     "id": "MP-02",
+     "diferencia": "En Cierre (E9) la factura cancelada siempre es MP-09, aunque el cliente diga que ya no quiere el auto; MP-02 es antes de facturar."
+    }
+   ],
+   "que_pasa_despues": "Campaña mensual (RB-77).",
+   "cuenta_crd": "sí",
+   "candado_posible": true,
+   "kommo": {
+    "accion": "conservar",
+    "nativo_id": 23187092,
+    "campo_enum_id": 1310040,
+    "nombre_actual": "P - Factura cancelada.",
+    "nativo_accion": "conservar",
+    "campo_accion": "conservar",
+    "uso_campo_may_nov_2026": 0,
+    "uso_nativo_may_nov_2026": 0
+   },
+   "refs_cj": [
+    "N-E9-02",
+    "N-E9-06"
+   ]
+  },
+  {
+   "id": "MP-10",
+   "base": "Perdida",
+   "nombre": "P - No asistió y no reagendó.",
+   "definicion": "Faltó a su cita y no reagendó: tercera falta, o terminó el rescate (día 14 + 48 h) sin reagendar, sin respuesta o con un «Todavía no» sin fecha (R37).",
+   "cuando_aplica": "Solo con cita, en Asignados. Lo cierra el motor al terminar el rescate, o el EBDC en la tercera falta.",
+   "etapas_desde": [
+    "E5"
+   ],
+   "quien": "Motor",
+   "evidencia_minima": "Estatus citado = Cliente no asiste y los toques del rescate (días 3, 7 y 14) enviados.",
+   "no_confundir_con": [
+    {
+     "id": "ME-04",
+     "diferencia": "ME-04 es mientras dura el rescate; MP-10 es cuando terminó sin reagendar."
+    },
+    {
+     "id": "MP-01",
+     "diferencia": "MP-01 no tiene cita de por medio."
+    }
+   ],
+   "que_pasa_despues": "Campaña mensual (RB-77). Si después contesta «Todavía no»: con fecha → ME-02 (o ME-01); sin fecha → vuelve a ME-04 hasta el nuevo cierre (T5).",
+   "cuenta_crd": "sí",
+   "candado_posible": true,
+   "kommo": {
+    "accion": "crear",
+    "nativo_id": null,
+    "campo_enum_id": null,
+    "nombre_actual": null,
+    "nativo_accion": "crear",
+    "campo_accion": "crear la opción",
+    "uso_campo_may_nov_2026": null,
+    "uso_nativo_may_nov_2026": null
+   },
+   "refs_cj": [
+    "N-E5-15",
+    "N-E5-20",
+    "N-E5-28",
+    "N-E5-30",
+    "RB-53"
+   ]
+  },
+  {
+   "id": "MP-11",
+   "base": "Perdida",
+   "nombre": "P - Pidió no ser contactado.",
+   "definicion": "Ya había proceso y el cliente pide que no lo contactemos, sin decir que desiste ni que se va con otro (por ejemplo: «no me escriban, lo veo directo con la agencia»).",
+   "cuando_aplica": "Con proceso comercial, cuando la única causa es que no quiere contacto, aunque diga que quizá compre más adelante o que él nos marcará en una fecha («yo les marco en enero»: sin retoma automática, solo una tarea interna al EBDC en esa fecha; con candado no hay En espera). Siempre con el candado (R136). Si da otra causa (desiste, compró fuera), se usa ese motivo y se marca el candado.",
+   "etapas_desde": [
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8"
+   ],
+   "quien": "EBDC",
+   "evidencia_minima": "La frase del cliente; RB-31 marca el candado en el contacto y en sus leads.",
+   "no_confundir_con": [
+    {
+     "id": "MP-02",
+     "diferencia": "En MP-02 dice que ya no quiere comprar; en MP-11 solo pide que no lo contactemos."
+    },
+    {
+     "id": "MD-07",
+     "diferencia": "MD-07 es antes del proceso comercial."
+    }
+   ],
+   "que_pasa_despues": "Nada automático (candado, R139). Si compra después con la agencia, la conciliación liga la venta (R140, N-E9-04). Solo se reabre con consentimiento registrado (H10).",
+   "cuenta_crd": "sí",
+   "candado_posible": true,
+   "kommo": {
+    "accion": "crear",
+    "nativo_id": null,
+    "campo_enum_id": null,
+    "nombre_actual": null,
+    "nativo_accion": "crear",
+    "campo_accion": "crear la opción",
+    "uso_campo_may_nov_2026": null,
+    "uso_nativo_may_nov_2026": null
+   },
+   "refs_cj": [
+    "N-E2-09",
+    "N-E2-14",
+    "RB-31"
+   ]
+  },
+  {
+   "id": "ME-01",
+   "base": "En espera",
+   "nombre": "E - Comprará en más de 3 meses.",
+   "definicion": "Quiere comprar, pero lo que espera pasará en más de 3 meses (R19).",
+   "cuando_aplica": "Con proceso comercial y sin candado, con «En espera de» (qué esperamos) y «Retomar el» a más de 3 meses. Con candado no hay En espera: se cierra con la causa real + candado o MP-11.",
+   "etapas_desde": [
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8"
+   ],
+   "quien": "EBDC",
+   "evidencia_minima": "«En espera de» y «Retomar el» capturados (si faltan, RB-74 crea TK-58).",
+   "no_confundir_con": [
+    {
+     "id": "ME-02",
+     "diferencia": "ME-02 es lo que pasará en 3 meses o menos."
+    }
+   ],
+   "que_pasa_despues": "Plazo: la fecha de «Retomar el». Lo saca: la retoma del robot (RB-76) o un mensaje del cliente. «Sí, sigamos» → se reabre; «Todavía no» → nueva fecha; «Ya no me interesa» → MP-02 (T5). Campaña mensual mientras espera (RB-79), salvo una pausa pedida («Pausa pedida por el cliente», CA-182 = sí): RB-77, RB-79 y RB-80 lo excluyen hasta «Retomar el» (CA-091).",
+   "cuenta_crd": "sí",
+   "candado_posible": false,
+   "kommo": {
+    "accion": "renombrar",
+    "nativo_id": 14706127,
+    "campo_enum_id": 1310030,
+    "nombre_actual": "E - Comprara mas adelante.",
+    "nativo_accion": "renombrar a «E - Comprará en más de 3 meses.»",
+    "campo_accion": "renombrar a «E - Comprará en más de 3 meses.»",
+    "uso_campo_may_nov_2026": 541,
+    "uso_nativo_may_nov_2026": 685
+   },
+   "refs_cj": [
+    "N-E4-02",
+    "N-E4-08",
+    "N-E3-05",
+    "N-E4-09",
+    "N-E5-29",
+    "RB-75",
+    "RB-76"
+   ]
+  },
+  {
+   "id": "ME-02",
+   "base": "En espera",
+   "nombre": "E - Espera un evento del cliente.",
+   "definicion": "Sabemos qué está esperando para volver a la compra y que pasará en 3 meses o menos (sin una causa de pérdida): verlo con su familia, cobrar el aguinaldo, juntar el enganche, regresar a la ciudad, vender su auto.",
+   "cuando_aplica": "Con proceso comercial y sin candado, en cualquier etapa abierta, con «En espera de» y «Retomar el» a 3 meses o menos. También el «Todavía no» CON fecha en el rescate de una cita y la pausa pedida por el cliente («no me escriban hasta enero»): no es candado, «Retomar el» = esa fecha y ningún mensaje antes. Con candado no hay En espera.",
+   "etapas_desde": [
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8"
+   ],
+   "quien": "EBDC",
+   "evidencia_minima": "«En espera de» (qué esperamos) y «Retomar el» (cuándo) capturados.",
+   "no_confundir_con": [
+    {
+     "id": "ME-01",
+     "diferencia": "ME-01 es a más de 3 meses."
+    },
+    {
+     "id": "ME-04",
+     "diferencia": "ME-04 es el rescate sin fecha; con fecha es ME-02."
+    },
+    {
+     "id": "MP-01",
+     "diferencia": "Si no sabemos qué espera, es MP-01 (R138)."
+    }
+   ],
+   "que_pasa_despues": "Plazo: «Retomar el» (3 meses o menos; una pausa vaga usa la fecha por defecto de las reglas generales). Lo saca: la retoma (RB-76) o un mensaje del cliente; «Todavía no» → nueva fecha; «Ya no me interesa» → MP-02 (T5). Con «Pausa pedida por el cliente» (CA-182) = sí, RB-77, RB-79 y RB-80 lo excluyen hasta «Retomar el» (CA-091) y nada sale antes.",
+   "cuenta_crd": "sí",
+   "candado_posible": false,
+   "kommo": {
+    "accion": "crear",
+    "nativo_id": null,
+    "campo_enum_id": null,
+    "nombre_actual": null,
+    "nativo_accion": "crear",
+    "campo_accion": "crear la opción",
+    "uso_campo_may_nov_2026": null,
+    "uso_nativo_may_nov_2026": null
+   },
+   "refs_cj": [
+    "N-E3-05",
+    "N-E4-09",
+    "N-E5-29",
+    "N-E6-06",
+    "N-E7-05",
+    "N-E8-06",
+    "RB-75",
+    "RB-76"
+   ]
+  },
+  {
+   "id": "ME-03",
+   "base": "En espera",
+   "nombre": "E - Derivado a seminuevos.",
+   "definicion": "Buscaba un seminuevo: se pasó al área de seminuevos y en autos nuevos queda En espera (R124).",
+   "cuando_aplica": "En el primer contacto o en cualquier etapa abierta, cuando quiere un seminuevo del grupo en lugar de un nuevo y no pidió que no lo contactemos. Si deja su auto a cuenta de un nuevo, no aplica.",
+   "etapas_desde": [
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8"
+   ],
+   "quien": "Auto Insights IA",
+   "evidencia_minima": "«Derivado a seminuevos - fecha» y «- vía», y la tarea TK-26.",
+   "no_confundir_con": [
+    {
+     "id": "MD-06",
+     "diferencia": "Seminuevos no es «otra área»: el cliente puede volver por un nuevo."
+    },
+    {
+     "id": "ME-02",
+     "diferencia": "ME-02 es un evento propio del cliente; ME-03 es la derivación."
+    }
+   ],
+   "que_pasa_despues": "Plazo: 30 días [Alan #27]. Lo saca: la retoma (RB-76) o un mensaje. Si vuelve por un auto nuevo, se reabre en el BDC (T6); «Ya no me interesa» → MP-02 (arista N-E2-13 → N-E3-06 del CJ).",
+   "cuenta_crd": "sí",
+   "candado_posible": false,
+   "kommo": {
+    "accion": "crear",
+    "nativo_id": null,
+    "campo_enum_id": null,
+    "nombre_actual": null,
+    "nativo_accion": "crear",
+    "campo_accion": "crear la opción",
+    "uso_campo_may_nov_2026": null,
+    "uso_nativo_may_nov_2026": null
+   },
+   "refs_cj": [
+    "N-E2-08",
+    "N-E2-13",
+    "N-E3-06",
+    "RB-38",
+    "RB-75",
+    "RB-76"
+   ]
+  },
+  {
+   "id": "ME-04",
+   "base": "En espera",
+   "nombre": "E - En rescate tras faltar a la cita.",
+   "definicion": "Faltó a su cita y no reagendó en 3 días hábiles: el robot lo busca los días 3, 7 y 14 (R37).",
+   "cuando_aplica": "Solo con cita, en Asignados, al 3.er día hábil sin reagenda y sin candado. Lo pone el motor. Si el cliente contesta «Todavía no» SIN fecha, sigue aquí hasta el cierre (MP-10).",
+   "etapas_desde": [
+    "E5"
+   ],
+   "quien": "Motor",
+   "evidencia_minima": "Estatus citado = Cliente no asiste, sin reagenda en 3 días hábiles.",
+   "no_confundir_con": [
+    {
+     "id": "MP-10",
+     "diferencia": "MP-10 es cuando el rescate terminó sin respuesta."
+    },
+    {
+     "id": "ME-02",
+     "diferencia": "Si el cliente da una fecha, pasa a ME-02 (o ME-01 si es a más de 3 meses)."
+    }
+   ],
+   "que_pasa_despues": "Plazo: día 14 + 48 h. Lo saca: «Sí, sigamos» → se reabre; «Todavía no» con fecha → ME-02 o ME-01; sin fecha → sigue aquí; «Ya no me interesa» → MP-02; sin respuesta → MP-10.",
+   "cuenta_crd": "sí",
+   "candado_posible": false,
+   "kommo": {
+    "accion": "renombrar",
+    "nativo_id": 23187064,
+    "campo_enum_id": 1310028,
+    "nombre_actual": "E - No asistido, esperando respuesta.",
+    "nativo_accion": "renombrar a «E - En rescate tras faltar a la cita.»",
+    "campo_accion": "renombrar a «E - En rescate tras faltar a la cita.»",
+    "uso_campo_may_nov_2026": 276,
+    "uso_nativo_may_nov_2026": 276
+   },
+   "refs_cj": [
+    "N-E5-20",
+    "N-E5-28",
+    "RB-53",
+    "RB-76"
+   ]
+  }
+ ],
+ "retirados": [
+  {
+   "id_historico": "MH-01",
+   "nombre_actual": "E - Asistido, sin documentación.",
+   "nombre_historico": "E - (histórico) Asistido, sin documentación.",
+   "nativo_id": 23187068,
+   "enum_id": 1310016,
+   "uso_campo_may_nov_2026": 74,
+   "uso_nativo_may_nov_2026": 64,
+   "quien_escribe": null,
+   "por_que": "Estado vivo de Asistidos: se mide con «Estatus asistido» y el SNV; el lead sigue abierto (H1).",
+   "a_cual_se_mueve": "No se cierra. Histórico: con tarea abierta con fecha futura al cierre → ME-02 (3 meses o menos) o ME-01; sin ella → MP-01",
+   "como_se_retira": "dejar de ofrecer: renombrar con «(histórico)» después del prefijo (p. ej. «E - (histórico) Asignado, sin avance.»), mover al final si Kommo deja ordenar y no borrar hasta la prueba 17 de Test Zone"
+  },
+  {
+   "id_historico": "MH-02",
+   "nombre_actual": "E - Con documentación, esperando respuesta.",
+   "nombre_historico": "E - (histórico) Con documentación, esperando respuesta.",
+   "nativo_id": 23187072,
+   "enum_id": 1310018,
+   "uso_campo_may_nov_2026": 18,
+   "uso_nativo_may_nov_2026": 15,
+   "quien_escribe": null,
+   "por_que": "Estado vivo de Solicitud («Sol n · Resultado» = En trámite); la Solicitud no se cierra por plazo (H1).",
+   "a_cual_se_mueve": "No se cierra; sigue en Solicitud. Histórico: misma regla de la tarea futura",
+   "como_se_retira": "dejar de ofrecer: renombrar con «(histórico)» después del prefijo (p. ej. «E - (histórico) Asignado, sin avance.»), mover al final si Kommo deja ordenar y no borrar hasta la prueba 17 de Test Zone"
+  },
+  {
+   "id_historico": "MH-03",
+   "nombre_actual": "E - En análisis, esperando respuesta.",
+   "nombre_historico": "E - (histórico) En análisis, esperando respuesta.",
+   "nativo_id": 31367660,
+   "enum_id": 1310020,
+   "uso_campo_may_nov_2026": 19,
+   "uso_nativo_may_nov_2026": 26,
+   "quien_escribe": null,
+   "por_que": "Igual que el anterior: estado vivo de Solicitud.",
+   "a_cual_se_mueve": "No se cierra; sigue en Solicitud. Histórico: misma regla de la tarea futura",
+   "como_se_retira": "dejar de ofrecer: renombrar con «(histórico)» después del prefijo (p. ej. «E - (histórico) Asignado, sin avance.»), mover al final si Kommo deja ordenar y no borrar hasta la prueba 17 de Test Zone"
+  },
+  {
+   "id_historico": "MH-04",
+   "nombre_actual": "E - Contactado, sin asignar.",
+   "nombre_historico": "E - (histórico) Contactado, sin asignar.",
+   "nativo_id": 28962612,
+   "enum_id": 1310022,
+   "uso_campo_may_nov_2026": 1123,
+   "uso_nativo_may_nov_2026": 1048,
+   "quien_escribe": {
+    "muestra": 30,
+    "campo": {
+     "robot": 0,
+     "admin": 15,
+     "usuario": 15,
+     "sin_evento": 0
+    },
+    "usuarios": {
+     "n": 7
+    },
+    "cierre_en": {
+     "Oportunidad digital": 20,
+     "Digital AI": 3,
+     "Sicop": 1
+    }
+   },
+   "por_que": "Dice la etapa, no qué esperamos (choca con R138); la etapa ya se mide con la etapa máxima.",
+   "a_cual_se_mueve": "Histórico: con tarea abierta con fecha futura al cierre → ME-02 (3 meses o menos) o ME-01 (más de 3); sin ella → MP-01. Nuevo: ME-02, ME-01 o MP-01 por el árbol",
+   "como_se_retira": "dejar de ofrecer: renombrar con «(histórico)» después del prefijo (p. ej. «E - (histórico) Asignado, sin avance.»), mover al final si Kommo deja ordenar y no borrar hasta la prueba 17 de Test Zone"
+  },
+  {
+   "id_historico": "MH-05",
+   "nombre_actual": "E - Cotizado, sin avance.",
+   "nombre_historico": "E - (histórico) Cotizado, sin avance.",
+   "nativo_id": 31366532,
+   "enum_id": 1310024,
+   "uso_campo_may_nov_2026": 300,
+   "uso_nativo_may_nov_2026": 298,
+   "quien_escribe": {
+    "muestra": 30,
+    "campo": {
+     "robot": 0,
+     "admin": 24,
+     "usuario": 6,
+     "sin_evento": 0
+    },
+    "usuarios": {
+     "n": 6
+    },
+    "cierre_en": {
+     "Oportunidad digital": 12,
+     "Difusiones": 8,
+     "Digital AI": 3
+    }
+   },
+   "por_que": "Igual: describe la etapa, no qué esperamos.",
+   "a_cual_se_mueve": "Histórico: misma regla de la tarea futura (ME-02, ME-01 o MP-01)",
+   "como_se_retira": "dejar de ofrecer: renombrar con «(histórico)» después del prefijo (p. ej. «E - (histórico) Asignado, sin avance.»), mover al final si Kommo deja ordenar y no borrar hasta la prueba 17 de Test Zone"
+  },
+  {
+   "id_historico": "MH-06",
+   "nombre_actual": "E - Asignado, sin avance.",
+   "nombre_historico": "E - (histórico) Asignado, sin avance.",
+   "nativo_id": 28962708,
+   "enum_id": 1310026,
+   "uso_campo_may_nov_2026": 1108,
+   "uso_nativo_may_nov_2026": 1011,
+   "quien_escribe": {
+    "muestra": 30,
+    "campo": {
+     "robot": 0,
+     "admin": 12,
+     "usuario": 18,
+     "sin_evento": 0
+    },
+    "usuarios": {
+     "n": 6
+    },
+    "cierre_en": {
+     "Oportunidad digital": 25
+    }
+   },
+   "por_que": "Igual: describe la etapa, no qué esperamos.",
+   "a_cual_se_mueve": "Histórico: misma regla de la tarea futura (ME-02, ME-01 o MP-01)",
+   "como_se_retira": "dejar de ofrecer: renombrar con «(histórico)» después del prefijo (p. ej. «E - (histórico) Asignado, sin avance.»), mover al final si Kommo deja ordenar y no borrar hasta la prueba 17 de Test Zone"
+  },
+  {
+   "id_historico": "MH-07",
+   "nombre_actual": "E - Integracion SICREA.",
+   "nombre_historico": "E - (histórico) Integracion SICREA.",
+   "nativo_id": 14494471,
+   "enum_id": 1310032,
+   "uso_campo_may_nov_2026": 9,
+   "uso_nativo_may_nov_2026": 9,
+   "quien_escribe": null,
+   "por_que": "Estado vivo de una solicitud con esa financiera; se mide con «Sol n · Financiera».",
+   "a_cual_se_mueve": "No se cierra; sigue en Solicitud. Histórico: misma regla de la tarea futura",
+   "como_se_retira": "dejar de ofrecer: renombrar con «(histórico)» después del prefijo (p. ej. «E - (histórico) Asignado, sin avance.»), mover al final si Kommo deja ordenar y no borrar hasta la prueba 17 de Test Zone"
+  },
+  {
+   "id_historico": "MH-08",
+   "nombre_actual": "E - Toma de auto.",
+   "nombre_historico": "E - (histórico) Toma de auto.",
+   "nativo_id": 15745711,
+   "enum_id": 1310034,
+   "uso_campo_may_nov_2026": 0,
+   "uso_nativo_may_nov_2026": 0,
+   "quien_escribe": null,
+   "por_que": "0 usos; esperar la venta o el avalúo de su auto es un evento del cliente.",
+   "a_cual_se_mueve": "ME-02",
+   "como_se_retira": "dejar de ofrecer: renombrar con «(histórico)» después del prefijo (p. ej. «E - (histórico) Asignado, sin avance.»), mover al final si Kommo deja ordenar y no borrar hasta la prueba 17 de Test Zone"
+  },
+  {
+   "id_historico": "MH-09",
+   "nombre_actual": "P - No contestó después de 3 intentos.",
+   "nombre_historico": "P - (histórico) No contestó después de 3 intentos.",
+   "nativo_id": 13770571,
+   "enum_id": 1310044,
+   "uso_campo_may_nov_2026": 4810,
+   "uso_nativo_may_nov_2026": 4609,
+   "quien_escribe": {
+    "muestra": 30,
+    "campo": {
+     "robot": 5,
+     "admin": 22,
+     "usuario": 3,
+     "sin_evento": 0
+    },
+    "usuarios": {
+     "n": 3
+    },
+    "cierre_en": {
+     "Oportunidad digital": 4,
+     "Digital AI": 1
+    }
+   },
+   "por_que": "El reloj R141 descarta con «D - Nunca contestó.» (manual C1b y §1.10 #9).",
+   "a_cual_se_mueve": "Histórico: si la última etapa antes del cierre fue Entrantes, Totales, Gestionable o Contactada y el campo Auto está vacío → MD-01; si no → MP-01. Nuevo: MD-01",
+   "como_se_retira": "dejar de ofrecer: renombrar con «(histórico)» después del prefijo (p. ej. «E - (histórico) Asignado, sin avance.»), mover al final si Kommo deja ordenar y no borrar hasta la prueba 17 de Test Zone"
+  },
+  {
+   "id_historico": "MH-10",
+   "nombre_actual": "P - Rechazado por politicas.",
+   "nombre_historico": "P - (histórico) Rechazado por politicas.",
+   "nativo_id": 29981888,
+   "enum_id": 1310052,
+   "uso_campo_may_nov_2026": 3,
+   "uso_nativo_may_nov_2026": 4,
+   "quien_escribe": null,
+   "por_que": "Los 4 rechazos son sinónimos para el cierre; la causa se mide con «Sol n · Resultado».",
+   "a_cual_se_mueve": "MP-05",
+   "como_se_retira": "dejar de ofrecer: renombrar con «(histórico)» después del prefijo (p. ej. «E - (histórico) Asignado, sin avance.»), mover al final si Kommo deja ordenar y no borrar hasta la prueba 17 de Test Zone"
+  },
+  {
+   "id_historico": "MH-11",
+   "nombre_actual": "P - Rechazado por buró sin alternativas.",
+   "nombre_historico": "P - (histórico) Rechazado por buró sin alternativas.",
+   "nativo_id": 14358575,
+   "enum_id": 1310054,
+   "uso_campo_may_nov_2026": 7,
+   "uso_nativo_may_nov_2026": 6,
+   "quien_escribe": null,
+   "por_que": "Igual: rechazo de crédito.",
+   "a_cual_se_mueve": "MP-05",
+   "como_se_retira": "dejar de ofrecer: renombrar con «(histórico)» después del prefijo (p. ej. «E - (histórico) Asignado, sin avance.»), mover al final si Kommo deja ordenar y no borrar hasta la prueba 17 de Test Zone"
+  },
+  {
+   "id_historico": "MH-12",
+   "nombre_actual": "P - Rechazado por Scoring.",
+   "nombre_historico": "P - (histórico) Rechazado por Scoring.",
+   "nativo_id": 13835739,
+   "enum_id": 1310056,
+   "uso_campo_may_nov_2026": 1,
+   "uso_nativo_may_nov_2026": 2,
+   "quien_escribe": null,
+   "por_que": "Igual: rechazo de crédito.",
+   "a_cual_se_mueve": "MP-05",
+   "como_se_retira": "dejar de ofrecer: renombrar con «(histórico)» después del prefijo (p. ej. «E - (histórico) Asignado, sin avance.»), mover al final si Kommo deja ordenar y no borrar hasta la prueba 17 de Test Zone"
+  },
+  {
+   "id_historico": "MH-13",
+   "nombre_actual": "P - Se decidio por seminuevo.",
+   "nombre_historico": "P - (histórico) Se decidio por seminuevo.",
+   "nativo_id": 13835743,
+   "enum_id": 1310058,
+   "uso_campo_may_nov_2026": 46,
+   "uso_nativo_may_nov_2026": 44,
+   "quien_escribe": null,
+   "por_que": "R124: seminuevos se deriva y queda En espera.",
+   "a_cual_se_mueve": "ME-03",
+   "como_se_retira": "dejar de ofrecer: renombrar con «(histórico)» después del prefijo (p. ej. «E - (histórico) Asignado, sin avance.»), mover al final si Kommo deja ordenar y no borrar hasta la prueba 17 de Test Zone"
+  },
+  {
+   "id_historico": "MH-14",
+   "nombre_actual": "P - Ya atendió APV tradicional.",
+   "nombre_historico": "P - (histórico) Ya atendió APV tradicional.",
+   "nativo_id": 13835747,
+   "enum_id": 1310060,
+   "uso_campo_may_nov_2026": 200,
+   "uso_nativo_may_nov_2026": 240,
+   "quien_escribe": {
+    "muestra": 30,
+    "campo": {
+     "robot": 0,
+     "admin": 16,
+     "usuario": 14,
+     "sin_evento": 0
+    },
+    "usuarios": {
+     "n": 7
+    },
+    "cierre_en": {
+     "Oportunidad digital": 19,
+     "Sicop": 1
+    }
+   },
+   "por_que": "No es una pérdida: un asesor de piso de Gran Auto ya lo atiende; se liga el lead a esa APV como walk-in (R88).",
+   "a_cual_se_mueve": "No se cierra; flujo de walk-in (N-E5-27, N-E6-02). Histórico: se mide aparte como «atendido en piso»",
+   "como_se_retira": "dejar de ofrecer: renombrar con «(histórico)» después del prefijo (p. ej. «E - (histórico) Asignado, sin avance.»), mover al final si Kommo deja ordenar y no borrar hasta la prueba 17 de Test Zone"
+  },
+  {
+   "id_historico": "MH-15",
+   "nombre_actual": "D - Comentario positivo.",
+   "nombre_historico": "D - (histórico) Comentario positivo.",
+   "nativo_id": 18653028,
+   "enum_id": 1310062,
+   "uso_campo_may_nov_2026": 2,
+   "uso_nativo_may_nov_2026": 2,
+   "quien_escribe": null,
+   "por_que": "2 usos; es un mensaje para atención a clientes.",
+   "a_cual_se_mueve": "MD-06",
+   "como_se_retira": "dejar de ofrecer: renombrar con «(histórico)» después del prefijo (p. ej. «E - (histórico) Asignado, sin avance.»), mover al final si Kommo deja ordenar y no borrar hasta la prueba 17 de Test Zone"
+  },
+  {
+   "id_historico": "MH-16",
+   "nombre_actual": "D - Le interesa seminuevo.",
+   "nombre_historico": "D - (histórico) Le interesa seminuevo.",
+   "nativo_id": 29108420,
+   "enum_id": 1310066,
+   "uso_campo_may_nov_2026": 528,
+   "uso_nativo_may_nov_2026": 542,
+   "quien_escribe": {
+    "muestra": 30,
+    "campo": {
+     "robot": 0,
+     "admin": 6,
+     "usuario": 24,
+     "sin_evento": 0
+    },
+    "usuarios": {
+     "n": 6
+    },
+    "cierre_en": {
+     "Oportunidad digital": 28
+    }
+   },
+   "por_que": "R124: seminuevos se deriva y queda En espera, no se descarta.",
+   "a_cual_se_mueve": "ME-03",
+   "como_se_retira": "dejar de ofrecer: renombrar con «(histórico)» después del prefijo (p. ej. «E - (histórico) Asignado, sin avance.»), mover al final si Kommo deja ordenar y no borrar hasta la prueba 17 de Test Zone"
+  },
+  {
+   "id_historico": "MH-17",
+   "nombre_actual": "D - Otra region.",
+   "nombre_historico": "D - (histórico) Otra region.",
+   "nativo_id": 14358567,
+   "enum_id": 1310072,
+   "uso_campo_may_nov_2026": 90,
+   "uso_nativo_may_nov_2026": 95,
+   "quien_escribe": null,
+   "por_que": "R123: se atiende a cualquier ciudad (manual §7 #28, histórico).",
+   "a_cual_se_mueve": "Nuevo: no se cierra; si no quiere ninguna agencia del grupo → MD-07. Histórico: conserva su id para la campaña de RB-77 (R123)",
+   "como_se_retira": "dejar de ofrecer: renombrar con «(histórico)» después del prefijo (p. ej. «E - (histórico) Asignado, sin avance.»), mover al final si Kommo deja ordenar y no borrar hasta la prueba 17 de Test Zone"
+  },
+  {
+   "id_historico": "MH-18",
+   "nombre_actual": "D - Queja.",
+   "nombre_historico": "D - (histórico) Queja.",
+   "nativo_id": 14952103,
+   "enum_id": 1310074,
+   "uso_campo_may_nov_2026": 2,
+   "uso_nativo_may_nov_2026": 2,
+   "quien_escribe": null,
+   "por_que": "2 usos; la queja la atiende el área de atención a clientes.",
+   "a_cual_se_mueve": "MD-06",
+   "como_se_retira": "dejar de ofrecer: renombrar con «(histórico)» después del prefijo (p. ej. «E - (histórico) Asignado, sin avance.»), mover al final si Kommo deja ordenar y no borrar hasta la prueba 17 de Test Zone"
+  },
+  {
+   "id_historico": "MH-19",
+   "nombre_actual": "D - Lead de garantías",
+   "nombre_historico": "D - (histórico) Lead de garantías.",
+   "nativo_id": 39166815,
+   "enum_id": null,
+   "uso_campo_may_nov_2026": null,
+   "uso_nativo_may_nov_2026": 0,
+   "quien_escribe": null,
+   "por_que": "0 usos (por nativo; no tiene opción en el campo); garantía es posventa.",
+   "a_cual_se_mueve": "MD-06",
+   "como_se_retira": "dejar de ofrecer: renombrar con «(histórico)» después del prefijo (p. ej. «E - (histórico) Asignado, sin avance.»), mover al final si Kommo deja ordenar y no borrar hasta la prueba 17 de Test Zone"
+  },
+  {
+   "id_historico": "MH-20",
+   "nombre_actual": "D - Ya cuenta con GE",
+   "nombre_historico": "D - (histórico) Ya cuenta con GE.",
+   "nativo_id": 39166947,
+   "enum_id": null,
+   "uso_campo_may_nov_2026": null,
+   "uso_nativo_may_nov_2026": 0,
+   "quien_escribe": null,
+   "por_que": "0 usos (por nativo; no tiene opción en el campo); garantía extendida es posventa.",
+   "a_cual_se_mueve": "MD-06",
+   "como_se_retira": "dejar de ofrecer: renombrar con «(histórico)» después del prefijo (p. ej. «E - (histórico) Asignado, sin avance.»), mover al final si Kommo deja ordenar y no borrar hasta la prueba 17 de Test Zone"
+  }
+ ],
+ "decision_arbol": [
+  {
+   "n": 1,
+   "pregunta": "¿El motor lo unió a un lead abierto del mismo teléfono?",
+   "si": "MD-10",
+   "si_no": "pregunta 2"
+  },
+  {
+   "n": 2,
+   "pregunta": "¿Es una prueba interna o un mensaje que no viene de una persona buscando contacto (bot, publicidad, broma)?",
+   "si": "MD-05",
+   "si_no": "pregunta 3"
+  },
+  {
+   "n": 3,
+   "pregunta": "¿El cliente respondió alguna vez después de nuestro primer mensaje o llamada (un mensaje nuevo suyo, aunque sea un emoji o un sticker, o una llamada con conversación)? Su mensaje de entrada y una reacción sobre nuestro mensaje no cuentan",
+   "si": "pregunta 4",
+   "si_no": "sin WhatsApp y la segunda llamada no se contestó → MD-03; llamada y 3 intentos del robot sin respuesta, o sin teléfono y sin respuesta por su canal → MD-01"
+  },
+  {
+   "n": 4,
+   "pregunta": "¿Contestó otra persona que no es la del lead (número equivocado)? El dueño del número que dice «yo no llené nada» no cuenta aquí",
+   "si": "MD-04 (+ candado si lo pidió)",
+   "si_no": "pregunta 5"
+  },
+  {
+   "n": 5,
+   "pregunta": "¿Pide algo que no es un auto nuevo de menudeo, haya o no preguntado ya un precio? Comprar para un familiar o de regalo sí es menudeo",
+   "si": "es una empresa que pide varias unidades (aunque ya haya preguntado un precio) → MD-09 (+ candado si lo pidió); quiere un seminuevo del grupo en lugar de un nuevo y no pidió que no lo contactemos → ME-03; servicio, refacciones, garantía, queja u otro asunto del grupo → MD-06 (+ candado si lo pidió)",
+   "si_no": "pregunta 6"
+  },
+  {
+   "n": 6,
+   "pregunta": "¿Mostró un interés de compra concreto, por cualquier canal (preguntó por un auto, un precio o condiciones, dijo que le interesa un modelo, dio datos de su compra, o aceptó o pidió cotización o cita)? No cuentan el texto predeterminado, la opción prellenada de un formulario, un saludo, un emoji ni un dato suelto",
+   "si": "pregunta 7",
+   "si_no": "ya compró un auto (de cualquier marca, a un particular o un seminuevo) → MD-08 (+ candado si lo pidió); dice que no le interesa, que no llenó nada o que no lo contacten → MD-07 (+ candado si lo pidió); contestó y se calló sin mostrar interés de compra → MD-02"
+  },
+  {
+   "n": 7,
+   "pregunta": "¿Compró, o decidió comprar, fuera de Gran Auto (otra marca, otra Nissan, un particular o un lote de seminuevos)? Si solo dijo «ya compré», antes se le pregunta dónde o se cruza con Seekop y facturación en 1 día hábil: si fue en Gran Auto no se cierra (se liga la venta). Si después del cierre la conciliación encuentra la venta en Gran Auto, el coordinador reabre (C10) y el MP-04 se anula. Si ya cerró el mes Nissan, la venta cuenta en el mes de su RCN y el reporte cerrado se corrige en la versión 2 (C13)",
+   "si": "MP-04 (+ candado si lo pidió)",
+   "si_no": "pregunta 8"
+  },
+  {
+   "n": 8,
+   "pregunta": "¿Se cayó por el crédito y no hay una fecha en la que lo volverá a intentar?",
+   "si": "la financiera rechazó, no hubo alternativa que aceptara y no lo volverá a intentar → MP-05 (+ candado si lo pidió); falta el enganche y no sabe cuándo lo tendrá → MP-07 (+ candado si lo pidió); otro requisito: ingresos, documentos, edad o aval → MP-06 (+ candado si lo pidió); aprobado y sin facturar al día 60 → MP-08 (+ candado si lo pidió)",
+   "si_no": "pregunta 9"
+  },
+  {
+   "n": 9,
+   "pregunta": "¿Se canceló la factura y no se refacturó?",
+   "si": "MP-09 (+ candado si lo pidió)",
+   "si_no": "pregunta 10"
+  },
+  {
+   "n": 10,
+   "pregunta": "¿Faltó a la cita y no reagendó (tercera falta, o terminó el rescate sin respuesta o con un «Todavía no» sin fecha)?",
+   "si": "MP-10 (+ candado si lo pidió)",
+   "si_no": "pregunta 11"
+  },
+  {
+   "n": 11,
+   "pregunta": "¿Quiere un auto pero rechazó nuestro precio, versión, condiciones o avalúo?",
+   "si": "MP-03 (+ candado si lo pidió)",
+   "si_no": "pregunta 12"
+  },
+  {
+   "n": 12,
+   "pregunta": "¿Dijo que ya no quiere comprar (incluye no querer seguir esperando la unidad)?",
+   "si": "MP-02 (+ candado si lo pidió)",
+   "si_no": "pregunta 13"
+  },
+  {
+   "n": 13,
+   "pregunta": "¿Pidió que no lo contactemos, sin aceptar que lo busquemos después y sin dar otra causa? Incluye «yo les marco en enero» (el que regresa es él) y «quizá compre algún día»",
+   "si": "MP-11 (+ candado si lo pidió)",
+   "si_no": "pregunta 14"
+  },
+  {
+   "n": 14,
+   "pregunta": "¿Lo único pendiente es algo que el cliente espera para volver a la compra, hoy no puede pasar y acepta que nosotros lo contactemos después? Incluye la pausa con fecha («no me escriban hasta enero»), que no es candado. Una causa de pérdida (preguntas 7 a 12) o el candado (13) mandan sobre la pausa y la espera",
+   "si": "faltó a la cita, sigue en el rescate y no ha dado fecha → ME-04; pasará en más de 3 meses → ME-01; pasará en 3 meses o menos → ME-02",
+   "si_no": "MP-01"
+  }
+ ],
+ "equivalencias_cj": [
+  {
+   "mo": "MO-01",
+   "nuevo": "MD-01"
+  },
+  {
+   "mo": "MO-02",
+   "nuevo": "MD-03"
+  },
+  {
+   "mo": "MO-03",
+   "nuevo": "MD-02"
+  },
+  {
+   "mo": "MO-04",
+   "nuevo": "MD-10"
+  },
+  {
+   "mo": "MO-05",
+   "nuevo": "MD-07 + candado"
+  },
+  {
+   "mo": "MO-06",
+   "nuevo": "MP-11 + candado"
+  },
+  {
+   "mo": "MO-07",
+   "nuevo": "MD-06"
+  },
+  {
+   "mo": "MO-08",
+   "nuevo": "ME-03"
+  },
+  {
+   "mo": "MO-09",
+   "nuevo": "ME-01"
+  },
+  {
+   "mo": "MO-10",
+   "nuevo": "MP-01"
+  },
+  {
+   "mo": "MO-11",
+   "nuevo": "con tarea abierta con fecha futura al cierre: ME-02 (3 meses o menos) o ME-01 (más de 3); sin ella: MP-01"
+  },
+  {
+   "mo": "MO-12",
+   "nuevo": "misma regla que MO-11"
+  },
+  {
+   "mo": "MO-13",
+   "nuevo": "misma regla que MO-11"
+  },
+  {
+   "mo": "MO-14",
+   "nuevo": "MD-07"
+  },
+  {
+   "mo": "MO-15",
+   "nuevo": "MD-05"
+  },
+  {
+   "mo": "MO-16",
+   "nuevo": "MD-04"
+  },
+  {
+   "mo": "MO-17",
+   "nuevo": "MD-08"
+  },
+  {
+   "mo": "MO-18",
+   "nuevo": "MP-04"
+  },
+  {
+   "mo": "MO-19",
+   "nuevo": "MP-02"
+  },
+  {
+   "mo": "MO-20",
+   "nuevo": "ME-04"
+  },
+  {
+   "mo": "MO-21",
+   "nuevo": "ME-02"
+  },
+  {
+   "mo": "MO-22",
+   "nuevo": "MP-10"
+  },
+  {
+   "mo": "MO-23",
+   "nuevo": "MP-03"
+  },
+  {
+   "mo": "MO-24",
+   "nuevo": "MP-07"
+  },
+  {
+   "mo": "MO-25",
+   "nuevo": "MP-06"
+  },
+  {
+   "mo": "MO-26",
+   "nuevo": "MP-05"
+  },
+  {
+   "mo": "MO-27",
+   "nuevo": "MP-05"
+  },
+  {
+   "mo": "MO-28",
+   "nuevo": "MP-05"
+  },
+  {
+   "mo": "MO-29",
+   "nuevo": "MP-05"
+  },
+  {
+   "mo": "MO-30",
+   "nuevo": "MP-08"
+  },
+  {
+   "mo": "MO-31",
+   "nuevo": "MP-09"
+  },
+  {
+   "mo": "MO-32",
+   "nuevo": "retirado: no se cierra (flujo de walk-in); histórico «atendido en piso»"
+  },
+  {
+   "mo": "MO-33",
+   "nuevo": "retirado: no se cierra (R123); si no quiere ninguna agencia, MD-07; el histórico conserva su id para RB-77"
+  },
+  {
+   "mo": "MO-34",
+   "nuevo": "MD-06"
+  },
+  {
+   "mo": "MO-35",
+   "nuevo": "MD-06"
+  },
+  {
+   "mo": "MO-36",
+   "nuevo": "MD-06"
+  },
+  {
+   "mo": "MO-37",
+   "nuevo": "MD-06"
+  },
+  {
+   "mo": "MO-38",
+   "nuevo": "MD-09"
+  }
+ ],
+ "casos_control": [
+  {
+   "caso": "clic a WhatsApp: solo mandó el texto predeterminado del anuncio y nunca respondió a la llamada ni a los 3 intentos",
+   "motivo": "MD-01",
+   "hechos": [
+    "nunca"
+   ],
+   "arbol": "MD-01"
+  },
+  {
+   "caso": "primer mensaje: solo un sticker; después nada a la llamada ni a los intentos",
+   "motivo": "MD-01",
+   "hechos": [
+    "nunca"
+   ],
+   "arbol": "MD-01"
+  },
+  {
+   "caso": "cotizado: «No me escriban más; a lo mejor compro el año que entra»",
+   "motivo": "MP-11 + candado",
+   "hechos": [
+    "mas_3m",
+    "solo_candado",
+    "candado"
+   ],
+   "arbol": "MP-11 + candado"
+  },
+  {
+   "caso": "gestionable: «Ya me compré un seminuevo con un particular»",
+   "motivo": "MP-04",
+   "hechos": [
+    "otro_dist"
+   ],
+   "arbol": "MP-04"
+  },
+  {
+   "caso": "preguntó el precio y aclara «es para la empresa, necesitamos 4»",
+   "motivo": "MD-09",
+   "hechos": [
+    "flotilla"
+   ],
+   "arbol": "MD-09"
+  },
+  {
+   "caso": "sin proceso, dueño del número: «No me escriban, yo no llené nada»",
+   "motivo": "MD-07 + candado",
+   "hechos": [
+    "no_interes",
+    "candado"
+   ],
+   "arbol": "MD-07 + candado"
+  },
+  {
+   "caso": "asistido: «No me escriban, ya compré en Mazda»",
+   "motivo": "MP-04 + candado",
+   "hechos": [
+    "otro_dist",
+    "candado"
+   ],
+   "arbol": "MP-04 + candado"
+  },
+  {
+   "caso": "solo dijo «hola» y luego «Ya no me escriban»",
+   "motivo": "MD-07 + candado",
+   "hechos": [
+    "no_interes",
+    "candado"
+   ],
+   "arbol": "MD-07 + candado"
+  },
+  {
+   "caso": "escribió «quiero info del Kicks» y luego «Ya no me escriban»",
+   "motivo": "MP-11 + candado",
+   "hechos": [
+    "solo_candado",
+    "candado"
+   ],
+   "arbol": "MP-11 + candado"
+  },
+  {
+   "caso": "asignado: «Ya no me interesa, no me vuelvan a escribir»",
+   "motivo": "MP-02 + candado",
+   "hechos": [
+    "desiste",
+    "candado"
+   ],
+   "arbol": "MP-02 + candado"
+  },
+  {
+   "caso": "cotizado: «Está más barato en Toyota, lo voy a pensar» y se calla",
+   "motivo": "MP-03",
+   "hechos": [
+    "oferta"
+   ],
+   "arbol": "MP-03"
+  },
+  {
+   "caso": "rescate: «Todavía no, en enero cuando cobre»",
+   "motivo": "ME-02",
+   "hechos": [
+    "menos_3m"
+   ],
+   "arbol": "ME-02"
+  },
+  {
+   "caso": "rescate: «Todavía no, en junio»",
+   "motivo": "ME-01",
+   "hechos": [
+    "mas_3m"
+   ],
+   "arbol": "ME-01"
+  },
+  {
+   "caso": "rescate: «Todavía no, en unos meses» sin fecha y vence el plazo",
+   "motivo": "MP-10",
+   "hechos": [
+    "falto"
+   ],
+   "arbol": "MP-10"
+  },
+  {
+   "caso": "factura cancelada y «ya no quiero el auto»",
+   "motivo": "MP-09",
+   "hechos": [
+    "factura",
+    "desiste"
+   ],
+   "arbol": "MP-09"
+  },
+  {
+   "caso": "crédito aprobado al día 60 sin factura",
+   "motivo": "MP-08",
+   "hechos": [
+    "anf"
+   ],
+   "arbol": "MP-08"
+  },
+  {
+   "caso": "Instagram: «¿cuánto el Kicks?» (su primer mensaje), luego contesta «Hermosillo» y se calla",
+   "motivo": "MP-01",
+   "hechos": [],
+   "arbol": "MP-01"
+  },
+  {
+   "caso": "Instagram: «¿cuánto el Kicks?» (su primer mensaje) y nunca responde a nuestros mensajes",
+   "motivo": "MD-01",
+   "hechos": [
+    "nunca"
+   ],
+   "arbol": "MD-01"
+  },
+  {
+   "caso": "cotizado: «No me escriban hasta enero, ahí cobro el aguinaldo»",
+   "motivo": "ME-02",
+   "hechos": [
+    "menos_3m"
+   ],
+   "arbol": "ME-02"
+  },
+  {
+   "caso": "cotizado: «No me escriban hasta junio»",
+   "motivo": "ME-01",
+   "hechos": [
+    "mas_3m"
+   ],
+   "arbol": "ME-01"
+  },
+  {
+   "caso": "solo reaccionó con 👍 a nuestro mensaje y nunca escribió",
+   "motivo": "MD-01",
+   "hechos": [
+    "nunca"
+   ],
+   "arbol": "MD-01"
+  },
+  {
+   "caso": "respondió solo con un sticker y se calló 3 días hábiles",
+   "motivo": "MD-02",
+   "hechos": [
+    "callo"
+   ],
+   "arbol": "MD-02"
+  },
+  {
+   "caso": "con proceso: «ya compré» y la verificación no lo encuentra en Gran Auto",
+   "motivo": "MP-04",
+   "hechos": [
+    "otro_dist"
+   ],
+   "arbol": "MP-04"
+  },
+  {
+   "caso": "formulario con el Kicks elegido en una opción, contesta «hola» y se calla 3 días hábiles",
+   "motivo": "MD-02",
+   "hechos": [
+    "callo"
+   ],
+   "arbol": "MD-02"
+  },
+  {
+   "caso": "anuncio de clic a WhatsApp con texto predeterminado, contesta 😊 y se calla 3 días hábiles",
+   "motivo": "MD-02",
+   "hechos": [
+    "callo"
+   ],
+   "arbol": "MD-02"
+  },
+  {
+   "caso": "escribe él «¿Precio del Versa?», contesta 😊 a la IA y se calla",
+   "motivo": "MP-01",
+   "hechos": [],
+   "arbol": "MP-01"
+  },
+  {
+   "caso": "escribe él «¿Precio del Versa?» y nunca responde a la llamada ni a los 3 intentos",
+   "motivo": "MD-01",
+   "hechos": [
+    "nunca"
+   ],
+   "arbol": "MD-01"
+  },
+  {
+   "caso": "cotizado: «Después de las fiestas lo vemos, ahorita no me escriban» (Retomar el 7-ene)",
+   "motivo": "ME-02",
+   "hechos": [
+    "menos_3m",
+    "pausa"
+   ],
+   "arbol": "ME-02"
+  },
+  {
+   "caso": "rechazado: «Me rechazaron, ya no lo voy a intentar. No me escriban hasta enero»",
+   "motivo": "MP-05 + pausa",
+   "hechos": [
+    "rechazo",
+    "pausa",
+    "menos_3m"
+   ],
+   "arbol": "MP-05 + pausa"
+  },
+  {
+   "caso": "rechazado: «En enero me liberan el buró y lo intentamos otra vez»",
+   "motivo": "ME-02",
+   "hechos": [
+    "menos_3m"
+   ],
+   "arbol": "ME-02"
+  },
+  {
+   "caso": "con proceso: «Ya compré», «en otra agencia Nissan, con su asesor»",
+   "motivo": "MP-04",
+   "hechos": [
+    "otro_dist"
+   ],
+   "arbol": "MP-04"
+  },
+  {
+   "caso": "reacciona con 👍 a un intento y una hora después escribe «ok», sin preguntar por un auto, y se calla",
+   "motivo": "MD-02",
+   "hechos": [
+    "callo"
+   ],
+   "arbol": "MD-02"
+  },
+  {
+   "caso": "En espera con pausa hasta enero; en diciembre le llega una campaña por error: «Ya no me escriban nunca»",
+   "motivo": "MP-11 + candado",
+   "hechos": [
+    "solo_candado",
+    "candado"
+   ],
+   "arbol": "MP-11 + candado"
+  },
+  {
+   "caso": "cotizado: «Ya no lo quiero, no me escriban hasta enero»",
+   "motivo": "MP-02 + pausa",
+   "hechos": [
+    "desiste",
+    "pausa",
+    "menos_3m"
+   ],
+   "arbol": "MP-02 + pausa"
+  },
+  {
+   "caso": "formulario con el Kicks, llamada: pregunta por voz «¿cuánto a 48 meses?», el EBDC lo perfila y luego se calla 3 días hábiles",
+   "motivo": "MP-01",
+   "hechos": [],
+   "arbol": "MP-01"
+  },
+  {
+   "caso": "igual, pero el EBDC solo deja una nota libre «preguntó precio»: cuenta por el perfil capturado y por el campo obligatorio de la llamada",
+   "motivo": "MP-01",
+   "hechos": [],
+   "arbol": "MP-01"
+  },
+  {
+   "caso": "formulario con texto libre «¿Lo tienen a crédito con 10 % de enganche?», contesta «hola» y se calla",
+   "motivo": "MP-01",
+   "hechos": [],
+   "arbol": "MP-01"
+  },
+  {
+   "caso": "anuncio: «Hola, quiero información del Kicks. ¿Lo tienen en gris?», luego 😊 y se calla",
+   "motivo": "MP-01",
+   "hechos": [],
+   "arbol": "MP-01"
+  },
+  {
+   "caso": "anuncio: «hola quiero informacion del kicks!!» (solo cambió la forma), luego 😊 y se calla",
+   "motivo": "MD-02",
+   "hechos": [
+    "callo"
+   ],
+   "arbol": "MD-02"
+  },
+  {
+   "caso": "cotizado: «Ya compré en Mazda. No me escriban nunca, si acaso en diciembre les aviso»",
+   "motivo": "MP-04 + candado",
+   "hechos": [
+    "otro_dist",
+    "candado"
+   ],
+   "arbol": "MP-04 + candado"
+  },
+  {
+   "caso": "asistido: «Ya no quiero comprar. No me escriban hasta enero»",
+   "motivo": "MP-02 + pausa",
+   "hechos": [
+    "desiste",
+    "pausa",
+    "menos_3m"
+   ],
+   "arbol": "MP-02 + pausa"
+  },
+  {
+   "caso": "cotizado: «No me escriban nunca. Quizá en enero»",
+   "motivo": "MP-11 + candado",
+   "hechos": [
+    "solo_candado",
+    "candado"
+   ],
+   "arbol": "MP-11 + candado"
+  },
+  {
+   "caso": "16-dic, rechazado: «En marzo me liberan el buró y lo intento otra vez» (16-mar, 3 meses justos)",
+   "motivo": "ME-02",
+   "hechos": [
+    "menos_3m"
+   ],
+   "arbol": "ME-02"
+  },
+  {
+   "caso": "llamada con conversación, pregunta el precio por voz, el EBDC deja vacío el interés de la llamada (bloqueado) y lo marca Sí al día 4; el cliente se calla",
+   "motivo": "MP-01",
+   "hechos": [],
+   "arbol": "MP-01"
+  },
+  {
+   "caso": "contesta a la IA «a crédito, tengo 20 mil de enganche, a 48 meses», la IA lo cotiza y se calla",
+   "motivo": "MP-01",
+   "hechos": [],
+   "arbol": "MP-01"
+  },
+  {
+   "caso": "acepta con «sí» la cita que le ofreció la IA, falta y termina el rescate sin respuesta",
+   "motivo": "MP-10",
+   "hechos": [
+    "falto"
+   ],
+   "arbol": "MP-10"
+  },
+  {
+   "caso": "escribe «Me interesa el Kicks» y se calla 3 días hábiles",
+   "motivo": "MP-01",
+   "hechos": [],
+   "arbol": "MP-01"
+  },
+  {
+   "caso": "texto libre del formulario «Kicks gris» (modelo y color), contesta «hola» y se calla",
+   "motivo": "MP-01",
+   "hechos": [],
+   "arbol": "MP-01"
+  },
+  {
+   "caso": "cotizado: «No me escriban por WhatsApp hasta enero, si sale una promoción llámenme» (además Canal preferido = Llamada, llamadas de promoción permitidas)",
+   "motivo": "ME-02",
+   "hechos": [
+    "menos_3m"
+   ],
+   "arbol": "ME-02"
+  },
+  {
+   "caso": "cotizado: «Ya no me escriban, en todo caso yo les marco en enero»",
+   "motivo": "MP-11 + candado",
+   "hechos": [
+    "solo_candado",
+    "candado"
+   ],
+   "arbol": "MP-11 + candado"
+  },
+  {
+   "caso": "llamada «voy manejando» y media hora después por WhatsApp «Ya, dime el precio del Versa», luego se calla",
+   "motivo": "MP-01",
+   "hechos": [],
+   "arbol": "MP-01"
+  },
+  {
+   "caso": "formulario con Kicks, llamada de 40 s: «No me interesa, yo no llené nada» (el EBDC copió Auto del formulario)",
+   "motivo": "MD-07",
+   "hechos": [
+    "no_interes"
+   ],
+   "arbol": "MD-07"
+  },
+  {
+   "caso": "formulario: «hola»; el EBDC le manda una cotización que no pidió y marca Cotizado; se calla 3 días hábiles",
+   "motivo": "MD-02",
+   "hechos": [
+    "callo"
+   ],
+   "arbol": "MD-02"
+  },
+  {
+   "caso": "WhatsApp: «hola»; la IA le da el precio de promoción sin que pregunte; se calla",
+   "motivo": "MD-02",
+   "hechos": [
+    "callo"
+   ],
+   "arbol": "MD-02"
+  },
+  {
+   "caso": "contesta «A crédito» a «¿Cómo piensas pagar?» y se calla",
+   "motivo": "MP-01",
+   "hechos": [],
+   "arbol": "MP-01"
+  },
+  {
+   "caso": "contesta «No sé todavía» a «¿Cómo piensas pagar?» y se calla",
+   "motivo": "MD-02",
+   "hechos": [
+    "callo"
+   ],
+   "arbol": "MD-02"
+  },
+  {
+   "caso": "WhatsApp orgánico: «Quiero info del Kicks», responde «ok» y se calla",
+   "motivo": "MP-01",
+   "hechos": [],
+   "arbol": "MP-01"
+  },
+  {
+   "caso": "cerrado MD-02; al día siguiente el EBDC marca interés en la llamada = Sí y el cliente ya no conversa: el coordinador anula (C10) y reclasifica",
+   "motivo": "MP-01",
+   "hechos": [],
+   "arbol": "MP-01"
+  },
+  {
+   "caso": "cotizado: «Yo les aviso cuando esté listo» (sin pedir que no le escribamos) y vence el plazo de su etapa",
+   "motivo": "MP-01",
+   "hechos": [],
+   "arbol": "MP-01"
+  }
+ ],
+ "cobertura_cj": [
+  {
+   "de": "N-E1-10",
+   "a": "N-E1-24",
+   "casos": [
+    {
+     "caso": "lead abierto con el mismo teléfono",
+     "motivo": "MD-10",
+     "hechos": [
+      "dup"
+     ],
+     "arbol": "MD-10"
+    }
+   ]
+  },
+  {
+   "de": "N-E1-11",
+   "a": "N-E2-16",
+   "casos": [
+    {
+     "caso": "candado heredado y no da consentimiento",
+     "motivo": "MD-07 + candado",
+     "hechos": [
+      "no_interes",
+      "candado"
+     ],
+     "arbol": "MD-07 + candado"
+    }
+   ]
+  },
+  {
+   "de": "N-E1-13",
+   "a": "N-E2-18",
+   "casos": [
+    {
+     "caso": "spam o prueba interna",
+     "motivo": "MD-05",
+     "hechos": [
+      "spam"
+     ],
+     "arbol": "MD-05"
+    },
+    {
+     "caso": "contesta otra persona (número equivocado)",
+     "motivo": "MD-04",
+     "hechos": [
+      "ajeno"
+     ],
+     "arbol": "MD-04"
+    }
+   ]
+  },
+  {
+   "de": "N-E1-15",
+   "a": "N-E2-15",
+   "casos": [
+    {
+     "caso": "servicio o refacciones",
+     "motivo": "MD-06",
+     "hechos": [
+      "posventa"
+     ],
+     "arbol": "MD-06"
+    }
+   ]
+  },
+  {
+   "de": "N-E2-04",
+   "a": "N-E2-15",
+   "casos": [
+    {
+     "caso": "servicio o refacciones",
+     "motivo": "MD-06",
+     "hechos": [
+      "posventa"
+     ],
+     "arbol": "MD-06"
+    }
+   ]
+  },
+  {
+   "de": "N-E2-06",
+   "a": "N-E2-15",
+   "casos": [
+    {
+     "caso": "servicio o refacciones",
+     "motivo": "MD-06",
+     "hechos": [
+      "posventa"
+     ],
+     "arbol": "MD-06"
+    }
+   ]
+  },
+  {
+   "de": "N-E1-21",
+   "a": "N-E1-26",
+   "casos": [
+    {
+     "caso": "sin WhatsApp y segunda llamada fallida",
+     "motivo": "MD-03",
+     "hechos": [
+      "sin_canal"
+     ],
+     "arbol": "MD-03"
+    }
+   ]
+  },
+  {
+   "de": "N-E1-22",
+   "a": "N-E1-25",
+   "casos": [
+    {
+     "caso": "veredicto C1b",
+     "motivo": "MD-01",
+     "hechos": [
+      "nunca"
+     ],
+     "arbol": "MD-01"
+    }
+   ]
+  },
+  {
+   "de": "N-E2-06",
+   "a": "N-E2-18",
+   "casos": [
+    {
+     "caso": "spam",
+     "motivo": "MD-05",
+     "hechos": [
+      "spam"
+     ],
+     "arbol": "MD-05"
+    },
+    {
+     "caso": "contesta otra persona",
+     "motivo": "MD-04",
+     "hechos": [
+      "ajeno"
+     ],
+     "arbol": "MD-04"
+    },
+    {
+     "caso": "no le interesa o «yo no llené nada»",
+     "motivo": "MD-07",
+     "hechos": [
+      "no_interes"
+     ],
+     "arbol": "MD-07"
+    },
+    {
+     "caso": "ya compró auto",
+     "motivo": "MD-08",
+     "hechos": [
+      "ya_compro"
+     ],
+     "arbol": "MD-08"
+    }
+   ]
+  },
+  {
+   "de": "N-E2-07",
+   "a": "N-E2-18",
+   "casos": [
+    {
+     "caso": "prefiere un distribuidor de otra ciudad, antes del proceso",
+     "motivo": "MD-07",
+     "hechos": [
+      "no_interes"
+     ],
+     "arbol": "MD-07"
+    }
+   ]
+  },
+  {
+   "de": "N-E2-08",
+   "a": "N-E2-13",
+   "casos": [
+    {
+     "caso": "busca seminuevo",
+     "motivo": "ME-03",
+     "hechos": [
+      "seminuevo"
+     ],
+     "arbol": "ME-03"
+    }
+   ]
+  },
+  {
+   "de": "N-E2-09",
+   "a": "N-E2-16",
+   "casos": [
+    {
+     "caso": "el dueño del dato pide no ser contactado, sin proceso",
+     "motivo": "MD-07 + candado",
+     "hechos": [
+      "no_interes",
+      "candado"
+     ],
+     "arbol": "MD-07 + candado"
+    }
+   ]
+  },
+  {
+   "de": "N-E2-09",
+   "a": "N-E2-14",
+   "casos": [
+    {
+     "caso": "pide no ser contactado sin otra causa (aunque diga que quizá compre después)",
+     "motivo": "MP-11 + candado",
+     "hechos": [
+      "solo_candado",
+      "candado"
+     ],
+     "arbol": "MP-11 + candado"
+    },
+    {
+     "caso": "pide no ser contactado y dice que ya compró fuera",
+     "motivo": "MP-04 + candado",
+     "hechos": [
+      "otro_dist",
+      "candado"
+     ],
+     "arbol": "MP-04 + candado"
+    },
+    {
+     "caso": "pide no ser contactado y dice que ya no quiere comprar",
+     "motivo": "MP-02 + candado",
+     "hechos": [
+      "desiste",
+      "candado"
+     ],
+     "arbol": "MP-02 + candado"
+    }
+   ]
+  },
+  {
+   "de": "N-E2-09",
+   "a": "N-E3-05",
+   "casos": [
+    {
+     "caso": "«no me escriban hasta» una fecha en 3 meses o menos (pausa, no candado)",
+     "motivo": "ME-02",
+     "hechos": [
+      "menos_3m"
+     ],
+     "arbol": "ME-02"
+    },
+    {
+     "caso": "«no me escriban hasta» una fecha a más de 3 meses",
+     "motivo": "ME-01",
+     "hechos": [
+      "mas_3m"
+     ],
+     "arbol": "ME-01"
+    }
+   ]
+  },
+  {
+   "de": "N-E2-11",
+   "a": "N-E2-17",
+   "casos": [
+    {
+     "caso": "contestó sin preguntar por un auto, 3 días hábiles",
+     "motivo": "MD-02",
+     "hechos": [
+      "callo"
+     ],
+     "arbol": "MD-02"
+    }
+   ]
+  },
+  {
+   "de": "N-E1-27",
+   "a": "N-E1-25",
+   "casos": [
+    {
+     "caso": "chat social sin teléfono que nunca respondió, 3 días hábiles",
+     "motivo": "MD-01",
+     "hechos": [
+      "nunca"
+     ],
+     "arbol": "MD-01"
+    }
+   ]
+  },
+  {
+   "de": "N-E2-26",
+   "a": "N-E2-27",
+   "casos": [
+    {
+     "caso": "flotilla",
+     "motivo": "MD-09",
+     "hechos": [
+      "flotilla"
+     ],
+     "arbol": "MD-09"
+    }
+   ]
+  },
+  {
+   "de": "N-E3-04",
+   "a": "N-E3-05",
+   "casos": [
+    {
+     "caso": "evento en 3 meses o menos",
+     "motivo": "ME-02",
+     "hechos": [
+      "menos_3m"
+     ],
+     "arbol": "ME-02"
+    },
+    {
+     "caso": "más de 3 meses",
+     "motivo": "ME-01",
+     "hechos": [
+      "mas_3m"
+     ],
+     "arbol": "ME-01"
+    }
+   ]
+  },
+  {
+   "de": "N-E3-04",
+   "a": "N-E3-06",
+   "casos": [
+    {
+     "caso": "no sabemos qué espera y se calló",
+     "motivo": "MP-01",
+     "hechos": [],
+     "arbol": "MP-01"
+    }
+   ]
+  },
+  {
+   "de": "N-E4-02",
+   "a": "N-E4-08",
+   "casos": [
+    {
+     "caso": "compra en más de 3 meses",
+     "motivo": "ME-01",
+     "hechos": [
+      "mas_3m"
+     ],
+     "arbol": "ME-01"
+    }
+   ]
+  },
+  {
+   "de": "N-E4-05",
+   "a": "N-E4-10",
+   "casos": [
+    {
+     "caso": "pide no ser contactado sin otra causa (aunque diga que quizá compre después)",
+     "motivo": "MP-11 + candado",
+     "hechos": [
+      "solo_candado",
+      "candado"
+     ],
+     "arbol": "MP-11 + candado"
+    },
+    {
+     "caso": "pide no ser contactado y dice que ya compró fuera",
+     "motivo": "MP-04 + candado",
+     "hechos": [
+      "otro_dist",
+      "candado"
+     ],
+     "arbol": "MP-04 + candado"
+    },
+    {
+     "caso": "pide no ser contactado y dice que ya no quiere comprar",
+     "motivo": "MP-02 + candado",
+     "hechos": [
+      "desiste",
+      "candado"
+     ],
+     "arbol": "MP-02 + candado"
+    }
+   ]
+  },
+  {
+   "de": "N-E4-06",
+   "a": "N-E4-09",
+   "casos": [
+    {
+     "caso": "evento en 3 meses o menos",
+     "motivo": "ME-02",
+     "hechos": [
+      "menos_3m"
+     ],
+     "arbol": "ME-02"
+    },
+    {
+     "caso": "más de 3 meses",
+     "motivo": "ME-01",
+     "hechos": [
+      "mas_3m"
+     ],
+     "arbol": "ME-01"
+    }
+   ]
+  },
+  {
+   "de": "N-E4-06",
+   "a": "N-E4-10",
+   "casos": [
+    {
+     "caso": "no responde al final de la cadencia",
+     "motivo": "MP-01",
+     "hechos": [],
+     "arbol": "MP-01"
+    },
+    {
+     "caso": "rechaza el precio o las condiciones",
+     "motivo": "MP-03",
+     "hechos": [
+      "oferta"
+     ],
+     "arbol": "MP-03"
+    },
+    {
+     "caso": "se va con otro distribuidor",
+     "motivo": "MP-04",
+     "hechos": [
+      "otro_dist"
+     ],
+     "arbol": "MP-04"
+    },
+    {
+     "caso": "ya no quiere comprar",
+     "motivo": "MP-02",
+     "hechos": [
+      "desiste"
+     ],
+     "arbol": "MP-02"
+    }
+   ]
+  },
+  {
+   "de": "N-E4-07",
+   "a": "N-E4-09",
+   "casos": [
+    {
+     "caso": "evento en 3 meses o menos",
+     "motivo": "ME-02",
+     "hechos": [
+      "menos_3m"
+     ],
+     "arbol": "ME-02"
+    },
+    {
+     "caso": "más de 3 meses",
+     "motivo": "ME-01",
+     "hechos": [
+      "mas_3m"
+     ],
+     "arbol": "ME-01"
+    }
+   ]
+  },
+  {
+   "de": "N-E4-07",
+   "a": "N-E4-10",
+   "casos": [
+    {
+     "caso": "se calló",
+     "motivo": "MP-01",
+     "hechos": [],
+     "arbol": "MP-01"
+    },
+    {
+     "caso": "rechaza la oferta",
+     "motivo": "MP-03",
+     "hechos": [
+      "oferta"
+     ],
+     "arbol": "MP-03"
+    },
+    {
+     "caso": "se va con otro distribuidor",
+     "motivo": "MP-04",
+     "hechos": [
+      "otro_dist"
+     ],
+     "arbol": "MP-04"
+    },
+    {
+     "caso": "desiste",
+     "motivo": "MP-02",
+     "hechos": [
+      "desiste"
+     ],
+     "arbol": "MP-02"
+    }
+   ]
+  },
+  {
+   "de": "N-E5-14",
+   "a": "N-E5-29",
+   "casos": [
+    {
+     "caso": "evento en 3 meses o menos",
+     "motivo": "ME-02",
+     "hechos": [
+      "menos_3m"
+     ],
+     "arbol": "ME-02"
+    },
+    {
+     "caso": "más de 3 meses",
+     "motivo": "ME-01",
+     "hechos": [
+      "mas_3m"
+     ],
+     "arbol": "ME-01"
+    }
+   ]
+  },
+  {
+   "de": "N-E5-15",
+   "a": "N-E5-29",
+   "casos": [
+    {
+     "caso": "evento en 3 meses o menos",
+     "motivo": "ME-02",
+     "hechos": [
+      "menos_3m"
+     ],
+     "arbol": "ME-02"
+    },
+    {
+     "caso": "más de 3 meses",
+     "motivo": "ME-01",
+     "hechos": [
+      "mas_3m"
+     ],
+     "arbol": "ME-01"
+    }
+   ]
+  },
+  {
+   "de": "N-E5-15",
+   "a": "N-E5-30",
+   "casos": [
+    {
+     "caso": "hubo faltas",
+     "motivo": "MP-10",
+     "hechos": [
+      "falto"
+     ],
+     "arbol": "MP-10"
+    },
+    {
+     "caso": "se calló",
+     "motivo": "MP-01",
+     "hechos": [],
+     "arbol": "MP-01"
+    }
+   ]
+  },
+  {
+   "de": "N-E5-16",
+   "a": "N-E5-29",
+   "casos": [
+    {
+     "caso": "evento en 3 meses o menos",
+     "motivo": "ME-02",
+     "hechos": [
+      "menos_3m"
+     ],
+     "arbol": "ME-02"
+    },
+    {
+     "caso": "más de 3 meses",
+     "motivo": "ME-01",
+     "hechos": [
+      "mas_3m"
+     ],
+     "arbol": "ME-01"
+    }
+   ]
+  },
+  {
+   "de": "N-E5-16",
+   "a": "N-E5-30",
+   "casos": [
+    {
+     "caso": "ya no quiere",
+     "motivo": "MP-02",
+     "hechos": [
+      "desiste"
+     ],
+     "arbol": "MP-02"
+    },
+    {
+     "caso": "se va con otro distribuidor",
+     "motivo": "MP-04",
+     "hechos": [
+      "otro_dist"
+     ],
+     "arbol": "MP-04"
+    }
+   ]
+  },
+  {
+   "de": "N-E5-20",
+   "a": "N-E5-30",
+   "casos": [
+    {
+     "caso": "tercera falta",
+     "motivo": "MP-10",
+     "hechos": [
+      "falto"
+     ],
+     "arbol": "MP-10"
+    },
+    {
+     "caso": "ya no le interesa",
+     "motivo": "MP-02",
+     "hechos": [
+      "desiste"
+     ],
+     "arbol": "MP-02"
+    }
+   ]
+  },
+  {
+   "de": "N-E5-20",
+   "a": "N-E5-28",
+   "casos": [
+    {
+     "caso": "3 días hábiles sin reagenda",
+     "motivo": "ME-04",
+     "hechos": [
+      "rescate"
+     ],
+     "arbol": "ME-04"
+    }
+   ]
+  },
+  {
+   "de": "N-E5-25",
+   "a": "N-E5-29",
+   "casos": [
+    {
+     "caso": "evento en 3 meses o menos",
+     "motivo": "ME-02",
+     "hechos": [
+      "menos_3m"
+     ],
+     "arbol": "ME-02"
+    },
+    {
+     "caso": "más de 3 meses",
+     "motivo": "ME-01",
+     "hechos": [
+      "mas_3m"
+     ],
+     "arbol": "ME-01"
+    }
+   ]
+  },
+  {
+   "de": "N-E5-25",
+   "a": "N-E5-30",
+   "casos": [
+    {
+     "caso": "no avanza y no sabemos qué espera",
+     "motivo": "MP-01",
+     "hechos": [],
+     "arbol": "MP-01"
+    }
+   ]
+  },
+  {
+   "de": "N-E6-04",
+   "a": "N-E6-06",
+   "casos": [
+    {
+     "caso": "evento en 3 meses o menos",
+     "motivo": "ME-02",
+     "hechos": [
+      "menos_3m"
+     ],
+     "arbol": "ME-02"
+    },
+    {
+     "caso": "más de 3 meses",
+     "motivo": "ME-01",
+     "hechos": [
+      "mas_3m"
+     ],
+     "arbol": "ME-01"
+    }
+   ]
+  },
+  {
+   "de": "N-E6-04",
+   "a": "N-E6-07",
+   "casos": [
+    {
+     "caso": "se va con otro distribuidor",
+     "motivo": "MP-04",
+     "hechos": [
+      "otro_dist"
+     ],
+     "arbol": "MP-04"
+    },
+    {
+     "caso": "ya no quiere",
+     "motivo": "MP-02",
+     "hechos": [
+      "desiste"
+     ],
+     "arbol": "MP-02"
+    },
+    {
+     "caso": "rechaza la oferta",
+     "motivo": "MP-03",
+     "hechos": [
+      "oferta"
+     ],
+     "arbol": "MP-03"
+    },
+    {
+     "caso": "no cumple requisitos",
+     "motivo": "MP-06",
+     "hechos": [
+      "requisito"
+     ],
+     "arbol": "MP-06"
+    },
+    {
+     "caso": "pide no ser contactado sin otra causa (aunque diga que quizá compre después)",
+     "motivo": "MP-11 + candado",
+     "hechos": [
+      "solo_candado",
+      "candado"
+     ],
+     "arbol": "MP-11 + candado"
+    },
+    {
+     "caso": "pide no ser contactado y dice que ya compró fuera",
+     "motivo": "MP-04 + candado",
+     "hechos": [
+      "otro_dist",
+      "candado"
+     ],
+     "arbol": "MP-04 + candado"
+    },
+    {
+     "caso": "pide no ser contactado y dice que ya no quiere comprar",
+     "motivo": "MP-02 + candado",
+     "hechos": [
+      "desiste",
+      "candado"
+     ],
+     "arbol": "MP-02 + candado"
+    }
+   ]
+  },
+  {
+   "de": "N-E6-05",
+   "a": "N-E6-06",
+   "casos": [
+    {
+     "caso": "evento en 3 meses o menos",
+     "motivo": "ME-02",
+     "hechos": [
+      "menos_3m"
+     ],
+     "arbol": "ME-02"
+    },
+    {
+     "caso": "más de 3 meses",
+     "motivo": "ME-01",
+     "hechos": [
+      "mas_3m"
+     ],
+     "arbol": "ME-01"
+    }
+   ]
+  },
+  {
+   "de": "N-E6-05",
+   "a": "N-E6-07",
+   "casos": [
+    {
+     "caso": "no sabemos qué espera y no contesta",
+     "motivo": "MP-01",
+     "hechos": [],
+     "arbol": "MP-01"
+    }
+   ]
+  },
+  {
+   "de": "N-E7-01",
+   "a": "N-E7-05",
+   "casos": [
+    {
+     "caso": "evento en 3 meses o menos",
+     "motivo": "ME-02",
+     "hechos": [
+      "menos_3m"
+     ],
+     "arbol": "ME-02"
+    },
+    {
+     "caso": "más de 3 meses",
+     "motivo": "ME-01",
+     "hechos": [
+      "mas_3m"
+     ],
+     "arbol": "ME-01"
+    }
+   ]
+  },
+  {
+   "de": "N-E7-01",
+   "a": "N-E7-06",
+   "casos": [
+    {
+     "caso": "ya no quiere",
+     "motivo": "MP-02",
+     "hechos": [
+      "desiste"
+     ],
+     "arbol": "MP-02"
+    },
+    {
+     "caso": "pide no ser contactado sin otra causa (aunque diga que quizá compre después)",
+     "motivo": "MP-11 + candado",
+     "hechos": [
+      "solo_candado",
+      "candado"
+     ],
+     "arbol": "MP-11 + candado"
+    },
+    {
+     "caso": "pide no ser contactado y dice que ya compró fuera",
+     "motivo": "MP-04 + candado",
+     "hechos": [
+      "otro_dist",
+      "candado"
+     ],
+     "arbol": "MP-04 + candado"
+    },
+    {
+     "caso": "pide no ser contactado y dice que ya no quiere comprar",
+     "motivo": "MP-02 + candado",
+     "hechos": [
+      "desiste",
+      "candado"
+     ],
+     "arbol": "MP-02 + candado"
+    }
+   ]
+  },
+  {
+   "de": "N-E7-02",
+   "a": "N-E7-06",
+   "casos": [
+    {
+     "caso": "pide no ser contactado sin otra causa (aunque diga que quizá compre después)",
+     "motivo": "MP-11 + candado",
+     "hechos": [
+      "solo_candado",
+      "candado"
+     ],
+     "arbol": "MP-11 + candado"
+    },
+    {
+     "caso": "pide no ser contactado y dice que ya compró fuera",
+     "motivo": "MP-04 + candado",
+     "hechos": [
+      "otro_dist",
+      "candado"
+     ],
+     "arbol": "MP-04 + candado"
+    },
+    {
+     "caso": "pide no ser contactado y dice que ya no quiere comprar",
+     "motivo": "MP-02 + candado",
+     "hechos": [
+      "desiste",
+      "candado"
+     ],
+     "arbol": "MP-02 + candado"
+    }
+   ]
+  },
+  {
+   "de": "N-E7-03",
+   "a": "N-E7-05",
+   "casos": [
+    {
+     "caso": "junta el enganche con fecha en 3 meses o menos",
+     "motivo": "ME-02",
+     "hechos": [
+      "menos_3m"
+     ],
+     "arbol": "ME-02"
+    },
+    {
+     "caso": "más de 3 meses",
+     "motivo": "ME-01",
+     "hechos": [
+      "mas_3m"
+     ],
+     "arbol": "ME-01"
+    }
+   ]
+  },
+  {
+   "de": "N-E7-03",
+   "a": "N-E7-06",
+   "casos": [
+    {
+     "caso": "no junta el enganche",
+     "motivo": "MP-07",
+     "hechos": [
+      "enganche"
+     ],
+     "arbol": "MP-07"
+    },
+    {
+     "caso": "no consigue el aval u otro requisito",
+     "motivo": "MP-06",
+     "hechos": [
+      "requisito"
+     ],
+     "arbol": "MP-06"
+    }
+   ]
+  },
+  {
+   "de": "N-E7-04",
+   "a": "N-E7-05",
+   "casos": [
+    {
+     "caso": "evento en 3 meses o menos",
+     "motivo": "ME-02",
+     "hechos": [
+      "menos_3m"
+     ],
+     "arbol": "ME-02"
+    },
+    {
+     "caso": "más de 3 meses",
+     "motivo": "ME-01",
+     "hechos": [
+      "mas_3m"
+     ],
+     "arbol": "ME-01"
+    }
+   ]
+  },
+  {
+   "de": "N-E7-04",
+   "a": "N-E7-06",
+   "casos": [
+    {
+     "caso": "rechazo sin alternativa que acepte (también por tiempo)",
+     "motivo": "MP-05",
+     "hechos": [
+      "rechazo"
+     ],
+     "arbol": "MP-05"
+    },
+    {
+     "caso": "ya no quiere",
+     "motivo": "MP-02",
+     "hechos": [
+      "desiste"
+     ],
+     "arbol": "MP-02"
+    },
+    {
+     "caso": "pide no ser contactado sin otra causa (aunque diga que quizá compre después)",
+     "motivo": "MP-11 + candado",
+     "hechos": [
+      "solo_candado",
+      "candado"
+     ],
+     "arbol": "MP-11 + candado"
+    },
+    {
+     "caso": "pide no ser contactado y dice que ya compró fuera",
+     "motivo": "MP-04 + candado",
+     "hechos": [
+      "otro_dist",
+      "candado"
+     ],
+     "arbol": "MP-04 + candado"
+    },
+    {
+     "caso": "pide no ser contactado y dice que ya no quiere comprar",
+     "motivo": "MP-02 + candado",
+     "hechos": [
+      "desiste",
+      "candado"
+     ],
+     "arbol": "MP-02 + candado"
+    }
+   ]
+  },
+  {
+   "de": "N-E8-01",
+   "a": "N-E8-06",
+   "casos": [
+    {
+     "caso": "evento en 3 meses o menos",
+     "motivo": "ME-02",
+     "hechos": [
+      "menos_3m"
+     ],
+     "arbol": "ME-02"
+    },
+    {
+     "caso": "más de 3 meses",
+     "motivo": "ME-01",
+     "hechos": [
+      "mas_3m"
+     ],
+     "arbol": "ME-01"
+    }
+   ]
+  },
+  {
+   "de": "N-E8-01",
+   "a": "N-E8-07",
+   "casos": [
+    {
+     "caso": "desiste",
+     "motivo": "MP-02",
+     "hechos": [
+      "desiste"
+     ],
+     "arbol": "MP-02"
+    },
+    {
+     "caso": "se va con otro distribuidor",
+     "motivo": "MP-04",
+     "hechos": [
+      "otro_dist"
+     ],
+     "arbol": "MP-04"
+    },
+    {
+     "caso": "pide no ser contactado sin otra causa (aunque diga que quizá compre después)",
+     "motivo": "MP-11 + candado",
+     "hechos": [
+      "solo_candado",
+      "candado"
+     ],
+     "arbol": "MP-11 + candado"
+    },
+    {
+     "caso": "pide no ser contactado y dice que ya compró fuera",
+     "motivo": "MP-04 + candado",
+     "hechos": [
+      "otro_dist",
+      "candado"
+     ],
+     "arbol": "MP-04 + candado"
+    },
+    {
+     "caso": "pide no ser contactado y dice que ya no quiere comprar",
+     "motivo": "MP-02 + candado",
+     "hechos": [
+      "desiste",
+      "candado"
+     ],
+     "arbol": "MP-02 + candado"
+    }
+   ]
+  },
+  {
+   "de": "N-E8-02",
+   "a": "N-E8-07",
+   "casos": [
+    {
+     "caso": "ya no quiere esperar la unidad y se queda sin auto",
+     "motivo": "MP-02",
+     "hechos": [
+      "desiste"
+     ],
+     "arbol": "MP-02"
+    },
+    {
+     "caso": "ya no quiere esperar y compra fuera del grupo",
+     "motivo": "MP-04",
+     "hechos": [
+      "otro_dist"
+     ],
+     "arbol": "MP-04"
+    }
+   ]
+  },
+  {
+   "de": "N-E8-03",
+   "a": "N-E8-07",
+   "casos": [
+    {
+     "caso": "día 60 sin factura",
+     "motivo": "MP-08",
+     "hechos": [
+      "anf"
+     ],
+     "arbol": "MP-08"
+    }
+   ]
+  },
+  {
+   "de": "N-E8-04",
+   "a": "N-E8-07",
+   "casos": [
+    {
+     "caso": "devuelve el apartado y ya no quiere",
+     "motivo": "MP-02",
+     "hechos": [
+      "desiste"
+     ],
+     "arbol": "MP-02"
+    },
+    {
+     "caso": "devuelve el apartado para comprar con otro distribuidor",
+     "motivo": "MP-04",
+     "hechos": [
+      "otro_dist"
+     ],
+     "arbol": "MP-04"
+    },
+    {
+     "caso": "30 días sin factura y se calló",
+     "motivo": "MP-01",
+     "hechos": [],
+     "arbol": "MP-01"
+    }
+   ]
+  },
+  {
+   "de": "N-E9-02",
+   "a": "N-E9-06",
+   "casos": [
+    {
+     "caso": "factura cancelada y se va",
+     "motivo": "MP-09",
+     "hechos": [
+      "factura"
+     ],
+     "arbol": "MP-09"
+    }
+   ]
+  },
+  {
+   "de": "N-E5-08",
+   "a": "N-E5-30",
+   "casos": [
+    {
+     "caso": "pide no ser contactado sin otra causa (aunque diga que quizá compre después)",
+     "motivo": "MP-11 + candado",
+     "hechos": [
+      "solo_candado",
+      "candado"
+     ],
+     "arbol": "MP-11 + candado"
+    },
+    {
+     "caso": "pide no ser contactado y dice que ya compró fuera",
+     "motivo": "MP-04 + candado",
+     "hechos": [
+      "otro_dist",
+      "candado"
+     ],
+     "arbol": "MP-04 + candado"
+    },
+    {
+     "caso": "pide no ser contactado y dice que ya no quiere comprar",
+     "motivo": "MP-02 + candado",
+     "hechos": [
+      "desiste",
+      "candado"
+     ],
+     "arbol": "MP-02 + candado"
+    }
+   ]
+  },
+  {
+   "de": "N-E5-09",
+   "a": "N-E5-30",
+   "casos": [
+    {
+     "caso": "pide no ser contactado sin otra causa (aunque diga que quizá compre después)",
+     "motivo": "MP-11 + candado",
+     "hechos": [
+      "solo_candado",
+      "candado"
+     ],
+     "arbol": "MP-11 + candado"
+    },
+    {
+     "caso": "pide no ser contactado y dice que ya compró fuera",
+     "motivo": "MP-04 + candado",
+     "hechos": [
+      "otro_dist",
+      "candado"
+     ],
+     "arbol": "MP-04 + candado"
+    },
+    {
+     "caso": "pide no ser contactado y dice que ya no quiere comprar",
+     "motivo": "MP-02 + candado",
+     "hechos": [
+      "desiste",
+      "candado"
+     ],
+     "arbol": "MP-02 + candado"
+    }
+   ]
+  },
+  {
+   "de": "N-E5-10",
+   "a": "N-E5-30",
+   "casos": [
+    {
+     "caso": "pide no ser contactado sin otra causa (aunque diga que quizá compre después)",
+     "motivo": "MP-11 + candado",
+     "hechos": [
+      "solo_candado",
+      "candado"
+     ],
+     "arbol": "MP-11 + candado"
+    },
+    {
+     "caso": "pide no ser contactado y dice que ya compró fuera",
+     "motivo": "MP-04 + candado",
+     "hechos": [
+      "otro_dist",
+      "candado"
+     ],
+     "arbol": "MP-04 + candado"
+    },
+    {
+     "caso": "pide no ser contactado y dice que ya no quiere comprar",
+     "motivo": "MP-02 + candado",
+     "hechos": [
+      "desiste",
+      "candado"
+     ],
+     "arbol": "MP-02 + candado"
+    }
+   ]
+  },
+  {
+   "de": "N-E5-11",
+   "a": "N-E5-30",
+   "casos": [
+    {
+     "caso": "pide no ser contactado sin otra causa (aunque diga que quizá compre después)",
+     "motivo": "MP-11 + candado",
+     "hechos": [
+      "solo_candado",
+      "candado"
+     ],
+     "arbol": "MP-11 + candado"
+    },
+    {
+     "caso": "pide no ser contactado y dice que ya compró fuera",
+     "motivo": "MP-04 + candado",
+     "hechos": [
+      "otro_dist",
+      "candado"
+     ],
+     "arbol": "MP-04 + candado"
+    },
+    {
+     "caso": "pide no ser contactado y dice que ya no quiere comprar",
+     "motivo": "MP-02 + candado",
+     "hechos": [
+      "desiste",
+      "candado"
+     ],
+     "arbol": "MP-02 + candado"
+    }
+   ]
+  },
+  {
+   "de": "N-E5-12",
+   "a": "N-E5-30",
+   "casos": [
+    {
+     "caso": "pide no ser contactado sin otra causa (aunque diga que quizá compre después)",
+     "motivo": "MP-11 + candado",
+     "hechos": [
+      "solo_candado",
+      "candado"
+     ],
+     "arbol": "MP-11 + candado"
+    },
+    {
+     "caso": "pide no ser contactado y dice que ya compró fuera",
+     "motivo": "MP-04 + candado",
+     "hechos": [
+      "otro_dist",
+      "candado"
+     ],
+     "arbol": "MP-04 + candado"
+    },
+    {
+     "caso": "pide no ser contactado y dice que ya no quiere comprar",
+     "motivo": "MP-02 + candado",
+     "hechos": [
+      "desiste",
+      "candado"
+     ],
+     "arbol": "MP-02 + candado"
+    }
+   ]
+  },
+  {
+   "de": "N-E5-13",
+   "a": "N-E5-30",
+   "casos": [
+    {
+     "caso": "pide no ser contactado sin otra causa (aunque diga que quizá compre después)",
+     "motivo": "MP-11 + candado",
+     "hechos": [
+      "solo_candado",
+      "candado"
+     ],
+     "arbol": "MP-11 + candado"
+    },
+    {
+     "caso": "pide no ser contactado y dice que ya compró fuera",
+     "motivo": "MP-04 + candado",
+     "hechos": [
+      "otro_dist",
+      "candado"
+     ],
+     "arbol": "MP-04 + candado"
+    },
+    {
+     "caso": "pide no ser contactado y dice que ya no quiere comprar",
+     "motivo": "MP-02 + candado",
+     "hechos": [
+      "desiste",
+      "candado"
+     ],
+     "arbol": "MP-02 + candado"
+    }
+   ]
+  },
+  {
+   "de": "N-E5-19",
+   "a": "N-E5-30",
+   "casos": [
+    {
+     "caso": "pide no ser contactado sin otra causa (aunque diga que quizá compre después)",
+     "motivo": "MP-11 + candado",
+     "hechos": [
+      "solo_candado",
+      "candado"
+     ],
+     "arbol": "MP-11 + candado"
+    },
+    {
+     "caso": "pide no ser contactado y dice que ya compró fuera",
+     "motivo": "MP-04 + candado",
+     "hechos": [
+      "otro_dist",
+      "candado"
+     ],
+     "arbol": "MP-04 + candado"
+    },
+    {
+     "caso": "pide no ser contactado y dice que ya no quiere comprar",
+     "motivo": "MP-02 + candado",
+     "hechos": [
+      "desiste",
+      "candado"
+     ],
+     "arbol": "MP-02 + candado"
+    }
+   ]
+  },
+  {
+   "de": "N-E5-22",
+   "a": "N-E5-30",
+   "casos": [
+    {
+     "caso": "pide no ser contactado sin otra causa (aunque diga que quizá compre después)",
+     "motivo": "MP-11 + candado",
+     "hechos": [
+      "solo_candado",
+      "candado"
+     ],
+     "arbol": "MP-11 + candado"
+    },
+    {
+     "caso": "pide no ser contactado y dice que ya compró fuera",
+     "motivo": "MP-04 + candado",
+     "hechos": [
+      "otro_dist",
+      "candado"
+     ],
+     "arbol": "MP-04 + candado"
+    },
+    {
+     "caso": "pide no ser contactado y dice que ya no quiere comprar",
+     "motivo": "MP-02 + candado",
+     "hechos": [
+      "desiste",
+      "candado"
+     ],
+     "arbol": "MP-02 + candado"
+    }
+   ]
+  },
+  {
+   "de": "N-E5-26",
+   "a": "N-E5-30",
+   "casos": [
+    {
+     "caso": "pide no ser contactado sin otra causa (aunque diga que quizá compre después)",
+     "motivo": "MP-11 + candado",
+     "hechos": [
+      "solo_candado",
+      "candado"
+     ],
+     "arbol": "MP-11 + candado"
+    },
+    {
+     "caso": "pide no ser contactado y dice que ya compró fuera",
+     "motivo": "MP-04 + candado",
+     "hechos": [
+      "otro_dist",
+      "candado"
+     ],
+     "arbol": "MP-04 + candado"
+    },
+    {
+     "caso": "pide no ser contactado y dice que ya no quiere comprar",
+     "motivo": "MP-02 + candado",
+     "hechos": [
+      "desiste",
+      "candado"
+     ],
+     "arbol": "MP-02 + candado"
+    }
+   ]
+  },
+  {
+   "de": "N-E3-05",
+   "a": "N-E3-06",
+   "casos": [
+    {
+     "caso": "«Ya no me interesa» a la retoma",
+     "motivo": "MP-02",
+     "hechos": [
+      "desiste"
+     ],
+     "arbol": "MP-02"
+    }
+   ]
+  },
+  {
+   "de": "N-E4-08",
+   "a": "N-E4-10",
+   "casos": [
+    {
+     "caso": "«Ya no me interesa» a la retoma",
+     "motivo": "MP-02",
+     "hechos": [
+      "desiste"
+     ],
+     "arbol": "MP-02"
+    }
+   ]
+  },
+  {
+   "de": "N-E4-09",
+   "a": "N-E4-10",
+   "casos": [
+    {
+     "caso": "«Ya no me interesa» a la retoma",
+     "motivo": "MP-02",
+     "hechos": [
+      "desiste"
+     ],
+     "arbol": "MP-02"
+    }
+   ]
+  },
+  {
+   "de": "N-E2-13",
+   "a": "N-E3-06",
+   "casos": [
+    {
+     "caso": "«Ya no me interesa» a la retoma de seminuevos",
+     "motivo": "MP-02",
+     "hechos": [
+      "desiste"
+     ],
+     "arbol": "MP-02"
+    }
+   ]
+  },
+  {
+   "de": "N-E5-28",
+   "a": "N-E5-29",
+   "casos": [
+    {
+     "caso": "«Todavía no» con fecha en 3 meses o menos",
+     "motivo": "ME-02",
+     "hechos": [
+      "menos_3m"
+     ],
+     "arbol": "ME-02"
+    },
+    {
+     "caso": "«Todavía no» con fecha a más de 3 meses",
+     "motivo": "ME-01",
+     "hechos": [
+      "mas_3m"
+     ],
+     "arbol": "ME-01"
+    }
+   ]
+  },
+  {
+   "de": "N-E5-28",
+   "a": "N-E5-30",
+   "casos": [
+    {
+     "caso": "«Ya no me interesa»",
+     "motivo": "MP-02",
+     "hechos": [
+      "desiste"
+     ],
+     "arbol": "MP-02"
+    },
+    {
+     "caso": "día 14 + 48 h sin respuesta",
+     "motivo": "MP-10",
+     "hechos": [
+      "falto"
+     ],
+     "arbol": "MP-10"
+    },
+    {
+     "caso": "«Todavía no» sin fecha y vence el día 14 + 48 h",
+     "motivo": "MP-10",
+     "hechos": [
+      "falto"
+     ],
+     "arbol": "MP-10"
+    }
+   ]
+  },
+  {
+   "de": "N-E5-29",
+   "a": "N-E5-30",
+   "casos": [
+    {
+     "caso": "«Ya no me interesa» a la retoma",
+     "motivo": "MP-02",
+     "hechos": [
+      "desiste"
+     ],
+     "arbol": "MP-02"
+    }
+   ]
+  },
+  {
+   "de": "N-E6-06",
+   "a": "N-E6-07",
+   "casos": [
+    {
+     "caso": "«Ya no me interesa» a la retoma",
+     "motivo": "MP-02",
+     "hechos": [
+      "desiste"
+     ],
+     "arbol": "MP-02"
+    }
+   ]
+  },
+  {
+   "de": "N-E7-05",
+   "a": "N-E7-06",
+   "casos": [
+    {
+     "caso": "«Ya no me interesa» a la retoma",
+     "motivo": "MP-02",
+     "hechos": [
+      "desiste"
+     ],
+     "arbol": "MP-02"
+    }
+   ]
+  },
+  {
+   "de": "N-E8-06",
+   "a": "N-E8-07",
+   "casos": [
+    {
+     "caso": "desiste",
+     "motivo": "MP-02",
+     "hechos": [
+      "desiste"
+     ],
+     "arbol": "MP-02"
+    }
+   ]
+  },
+  {
+   "de": "N-E5-30",
+   "a": "N-E5-28",
+   "casos": [
+    {
+     "caso": "«Todavía no» tardío SIN fecha",
+     "motivo": "ME-04",
+     "hechos": [
+      "rescate"
+     ],
+     "arbol": "ME-04"
+    }
+   ]
+  },
+  {
+   "de": "N-E5-30",
+   "a": "N-E5-29",
+   "casos": [
+    {
+     "caso": "«Todavía no» tardío con fecha en 3 meses o menos",
+     "motivo": "ME-02",
+     "hechos": [
+      "menos_3m"
+     ],
+     "arbol": "ME-02"
+    },
+    {
+     "caso": "«Todavía no» tardío con fecha a más de 3 meses",
+     "motivo": "ME-01",
+     "hechos": [
+      "mas_3m"
+     ],
+     "arbol": "ME-01"
+    }
+   ]
+  }
+ ]
+}

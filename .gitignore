@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+fuente/pruebas/*.png
+fuente/inventario/anexos_v2.json
